@@ -1,0 +1,18 @@
+---
+- name: Restart ssh
+  ansible.builtin.systemd_service:
+    name: ssh
+    state: restarted
+
+- name: Restart fail2ban
+  ansible.builtin.systemd_service:
+    name: fail2ban
+    state: restarted
+
+- name: Load audit rules
+  ansible.builtin.command: augenrules --load
+  changed_when: true
+
+- name: Restart auditd
+  ansible.builtin.command: service auditd restart  # noqa: command-instead-of-module  auditd refuses systemctl restart
+  changed_when: true

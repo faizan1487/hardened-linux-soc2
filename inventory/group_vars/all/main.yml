@@ -1,0 +1,7 @@
+---
+# Wazuh version used for manager, agent and (full profile) the Docker images. Manager and agent must match.
+wazuh_version: "4.14.11"
+wazuh_manager_address: "{{ hostvars[groups['wazuh_manager'][0]]['ansible_host'] }}"
+wazuh_enrollment_password: "{{ vault_wazuh_enrollment_password }}"
+
+luks_recovery_passphrase: "{{ vault_luks_recovery_passphrase }}"

@@ -1,0 +1,27 @@
+---
+- name: Install the audit rules
+  ansible.builtin.copy:
+    src: audit-soc2.rules
+    dest: /etc/audit/rules.d/50-soc2.rules
+    owner: root
+    group: root
+    mode: "0640"
+  notify: Load audit rules
+
+- name: Keep audit logs from filling the disk
+  ansible.builtin.lineinfile:
+    path: /etc/audit/auditd.conf
+    regexp: "^{{ item.key }} ="
+    line: "{{ item.key }} = {{ item.value }}"
+  loop:
+    - { key: max_log_file, value: "50" }
+    - { key: num_logs, value: "5" }
+    - { key: max_log_file_action, value: "ROTATE" }
+    - { key: space_left_action, value: "SYSLOG" }
+  notify: Restart auditd
+
+- name: Enable and start auditd
+  ansible.builtin.systemd_service:
+    name: auditd
+    enabled: true
+    state: started

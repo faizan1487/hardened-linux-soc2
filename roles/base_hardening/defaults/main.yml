@@ -1,0 +1,88 @@
+---
+# Ports allowed in through the firewall. Everything else inbound is denied.
+base_hardening_allowed_tcp_ports:
+  - 22
+
+# SSH
+base_hardening_ssh_allow_groups:
+  - sudo
+base_hardening_ssh_ciphers:
+  - chacha20-poly1305@openssh.com
+  - aes256-gcm@openssh.com
+  - aes128-gcm@openssh.com
+  - aes256-ctr
+  - aes128-ctr
+base_hardening_ssh_macs:
+  - hmac-sha2-512-etm@openssh.com
+  - hmac-sha2-256-etm@openssh.com
+base_hardening_ssh_kex:
+  - sntrup761x25519-sha512@openssh.com
+  - curve25519-sha256
+  - curve25519-sha256@libssh.org
+  - diffie-hellman-group16-sha512
+  - diffie-hellman-group18-sha512
+
+# fail2ban: ban an address for 1 hour after 5 failures in 10 minutes.
+base_hardening_fail2ban_maxretry: 5
+base_hardening_fail2ban_findtime: 10m
+base_hardening_fail2ban_bantime: 1h
+base_hardening_fail2ban_ignoreip:
+  - 127.0.0.1/8
+  - ::1
+  - "{{ admin_ip | default('127.0.0.1') }}"
+
+# Password policy (CIS 5.3 / 5.4)
+base_hardening_pass_max_days: 365
+base_hardening_pass_min_days: 1
+base_hardening_pass_warn_age: 7
+base_hardening_pwquality_minlen: 14
+
+# Packages that should not be on a server (CIS 2.x)
+base_hardening_removed_packages:
+  - telnet
+  - inetutils-telnet
+  - rsh-client
+  - talk
+  - nis
+  - ftp
+  - tnftp
+
+# Services stopped and masked when present
+base_hardening_disabled_services:
+  - avahi-daemon.service
+  - cups.service
+  - rpcbind.service
+  - ModemManager.service
+  - apport.service
+  - multipathd.service
+  - multipathd.socket
+
+# Kernel parameters (CIS 3.3 and 1.5)
+base_hardening_sysctl:
+  net.ipv4.ip_forward: 0
+  net.ipv4.conf.all.send_redirects: 0
+  net.ipv4.conf.default.send_redirects: 0
+  net.ipv4.conf.all.accept_redirects: 0
+  net.ipv4.conf.default.accept_redirects: 0
+  net.ipv4.conf.all.secure_redirects: 0
+  net.ipv4.conf.default.secure_redirects: 0
+  net.ipv4.conf.all.accept_source_route: 0
+  net.ipv4.conf.default.accept_source_route: 0
+  net.ipv4.conf.all.rp_filter: 1
+  net.ipv4.conf.default.rp_filter: 1
+  net.ipv4.conf.all.log_martians: 1
+  net.ipv4.conf.default.log_martians: 1
+  net.ipv4.icmp_echo_ignore_broadcasts: 1
+  net.ipv4.icmp_ignore_bogus_error_responses: 1
+  net.ipv4.tcp_syncookies: 1
+  net.ipv6.conf.all.accept_redirects: 0
+  net.ipv6.conf.default.accept_redirects: 0
+  net.ipv6.conf.all.accept_ra: 0
+  net.ipv6.conf.default.accept_ra: 0
+  kernel.randomize_va_space: 2
+  kernel.kptr_restrict: 2
+  kernel.dmesg_restrict: 1
+  kernel.yama.ptrace_scope: 1
+  fs.suid_dumpable: 0
+  fs.protected_hardlinks: 1
+  fs.protected_symlinks: 1

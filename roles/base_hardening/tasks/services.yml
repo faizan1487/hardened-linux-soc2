@@ -1,0 +1,12 @@
+---
+- name: Gather service facts
+  ansible.builtin.service_facts:
+
+- name: Stop and mask services this server does not use
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    state: stopped
+    enabled: false
+    masked: true
+  loop: "{{ base_hardening_disabled_services }}"
+  when: item in ansible_facts.services

@@ -1,0 +1,52 @@
+---
+- name: Install baseline security packages
+  ansible.builtin.apt:
+    name:
+      - ufw
+      - fail2ban
+      - python3-systemd
+      - auditd
+      - audispd-plugins
+      - unattended-upgrades
+      - apt-listchanges
+      - chrony
+      - libpam-pwquality
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Remove packages a server does not need
+  ansible.builtin.apt:
+    name: "{{ base_hardening_removed_packages }}"
+    state: absent
+    purge: true
+
+- name: SSH hardening
+  ansible.builtin.import_tasks: ssh.yml
+
+- name: Firewall
+  ansible.builtin.import_tasks: firewall.yml
+
+- name: Fail2ban
+  ansible.builtin.import_tasks: fail2ban.yml
+
+- name: Automatic security updates
+  ansible.builtin.import_tasks: updates.yml
+
+- name: Auditd
+  ansible.builtin.import_tasks: auditd.yml
+
+- name: Time sync
+  ansible.builtin.import_tasks: time.yml
+
+- name: Password and sudo policy
+  ansible.builtin.import_tasks: accounts.yml
+
+- name: Unused services
+  ansible.builtin.import_tasks: services.yml
+
+- name: Kernel parameters
+  ansible.builtin.import_tasks: sysctl.yml
+
+- name: File permissions
+  ansible.builtin.import_tasks: permissions.yml

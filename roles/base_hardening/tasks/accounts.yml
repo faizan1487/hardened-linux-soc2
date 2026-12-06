@@ -1,0 +1,72 @@
+---
+- name: Set password ageing for new accounts
+  ansible.builtin.lineinfile:
+    path: /etc/login.defs
+    regexp: "^{{ item.key }}\\s"
+    line: "{{ item.key }}\t{{ item.value }}"
+  loop:
+    - { key: PASS_MAX_DAYS, value: "{{ base_hardening_pass_max_days }}" }
+    - { key: PASS_MIN_DAYS, value: "{{ base_hardening_pass_min_days }}" }
+    - { key: PASS_WARN_AGE, value: "{{ base_hardening_pass_warn_age }}" }
+    - { key: UMASK, value: "027" }
+    - { key: ENCRYPT_METHOD, value: "YESCRYPT" }
+
+- name: Create the pwquality drop-in folder
+  ansible.builtin.file:
+    path: /etc/security/pwquality.conf.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Set password strength rules
+  ansible.builtin.copy:
+    dest: /etc/security/pwquality.conf.d/50-hardening.conf
+    content: |
+      # {{ ansible_managed }}
+      minlen = {{ base_hardening_pwquality_minlen }}
+      minclass = 4
+      maxrepeat = 3
+      dictcheck = 1
+      enforce_for_root
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Lock accounts after 5 failed password attempts
+  ansible.builtin.copy:
+    dest: /etc/security/faillock.conf
+    content: |
+      # {{ ansible_managed }}
+      deny = 5
+      unlock_time = 900
+      fail_interval = 900
+      audit
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Set the sudo policy
+  ansible.builtin.copy:
+    dest: /etc/sudoers.d/10-hardening
+    content: |
+      # {{ ansible_managed }}
+      Defaults use_pty
+      Defaults logfile="/var/log/sudo.log"
+      Defaults log_input, log_output
+      Defaults timestamp_timeout=5
+      Defaults passwd_tries=3
+    owner: root
+    group: root
+    mode: "0440"
+    validate: /usr/sbin/visudo -cf %s
+
+- name: Disable core dumps for all users
+  ansible.builtin.copy:
+    dest: /etc/security/limits.d/10-hardening.conf
+    content: |
+      # {{ ansible_managed }}
+      * hard core 0
+    owner: root
+    group: root
+    mode: "0644"

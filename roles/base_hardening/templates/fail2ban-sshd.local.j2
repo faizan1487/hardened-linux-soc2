@@ -1,0 +1,13 @@
+# {{ ansible_managed }}
+[DEFAULT]
+banaction = ufw
+ignoreip = {{ base_hardening_fail2ban_ignoreip | unique | join(' ') }}
+
+[sshd]
+enabled = true
+backend = systemd
+mode = normal
+port = ssh
+maxretry = {{ base_hardening_fail2ban_maxretry }}
+findtime = {{ base_hardening_fail2ban_findtime }}
+bantime = {{ base_hardening_fail2ban_bantime }}
