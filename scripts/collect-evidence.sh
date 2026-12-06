@@ -71,6 +71,13 @@ on web1 "lynis audit system --quick --no-colors --cronjob >/dev/null 2>&1"
 } > "$dir/lynis-score.txt"
 echo "    lynis-score.txt"
 
+log "Saving the latest Wazuh CIS benchmark (SCA) score"
+alerts_since "1970-01-01" '.agent.name=="web1" and .data.sca.type=="summary"' | tail -n 1 \
+  | jq '{collected: $at, policy: .data.sca.policy, score_percent: .data.sca.score, passed: .data.sca.passed,
+         failed: .data.sca.failed, invalid: .data.sca.invalid, scanned_at: .timestamp}' --arg at "$collected_at" \
+  > "$dir/wazuh-sca-score.json"
+echo "    wazuh-sca-score.json ($(jq -r '.score_percent' "$dir/wazuh-sca-score.json")%)"
+
 log "Exporting the last 24 hours of web1 alerts (level 5 and above)"
 since="$(on wazuh "date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%S")"
 alerts_since "$since" '.agent.name=="web1" and .rule.level >= 5' | jq -s '.' > "$dir/recent-alerts.json"
