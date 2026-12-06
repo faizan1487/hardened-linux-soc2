@@ -26,7 +26,7 @@ grep -q "$ATTACKER_IP" "$SIM_OUT/ssh-bruteforce-fail2ban.txt" || die "fail2ban d
 ok "fail2ban banned $ATTACKER_IP"
 
 log "Confirming the attacker can no longer reach SSH"
-if multipass exec attacker -- timeout 5 bash -c "echo > /dev/tcp/$WEB1_IP/22" 2>/dev/null; then
+if multipass exec attacker -- nc -z -w 3 "$WEB1_IP" 22 2>/dev/null; then
   warn "Port 22 still answers from the attacker"
 else
   ok "Port 22 is blocked for the attacker"
