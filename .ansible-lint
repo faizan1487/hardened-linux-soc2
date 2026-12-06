@@ -1,0 +1,9 @@
+---
+profile: production
+exclude_paths:
+  - .lab/
+  - .venv/
+  - evidence/
+  - inventory/group_vars/all/vault.yml
+  - files/wazuh-docker/
+offline: false

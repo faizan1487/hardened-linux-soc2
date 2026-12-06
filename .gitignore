@@ -1,0 +1,20 @@
+# Lab SSH keys, generated inventory and VM state
+.lab/
+inventory/hosts.ini
+
+# Ansible vault password and the real (encrypted) vault file
+.vault-pass
+*.vault-pass
+inventory/group_vars/all/vault.yml
+
+# Private keys and secrets, wherever they land
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.retry
+
+# Local tooling
+.venv/
+__pycache__/
+.DS_Store
