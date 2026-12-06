@@ -1,0 +1,6 @@
+---
+- name: Install the demo web server
+  hosts: targets
+  become: true
+  roles:
+    - webserver

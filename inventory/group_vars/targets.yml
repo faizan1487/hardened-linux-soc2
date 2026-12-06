@@ -1,0 +1,5 @@
+---
+# web1 serves HTTP, so open 80 as well as SSH.
+base_hardening_allowed_tcp_ports:
+  - 22
+  - 80

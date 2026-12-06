@@ -1,0 +1,6 @@
+---
+- name: Install and register the Wazuh agent
+  hosts: targets
+  become: true
+  roles:
+    - wazuh_agent

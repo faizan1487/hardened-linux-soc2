@@ -1,0 +1,7 @@
+---
+- name: Harden the target servers and encrypt the data volume
+  hosts: targets
+  become: true
+  roles:
+    - base_hardening
+    - encryption

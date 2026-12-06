@@ -1,0 +1,13 @@
+---
+# Everything, in order: Wazuh manager, web server, hardening + encryption, Wazuh agents.
+- name: Wazuh manager
+  ansible.builtin.import_playbook: manager.yml
+
+- name: Web server
+  ansible.builtin.import_playbook: web.yml
+
+- name: Hardening
+  ansible.builtin.import_playbook: harden.yml
+
+- name: Wazuh agents
+  ansible.builtin.import_playbook: agents.yml

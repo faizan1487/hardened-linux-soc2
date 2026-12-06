@@ -19,5 +19,6 @@ rules:
 
 ignore: |
   .lab/
+  .ansible/
   .venv/
   inventory/group_vars/all/vault.yml
