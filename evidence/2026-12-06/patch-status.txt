@@ -1,0 +1,29 @@
+# Collected: 2026-12-06T11:21:31Z
+# Host: web1
+# Command: lsb_release -ds; uname -r; echo; echo '--- pending updates (simulated)'; apt-get -s -o Debug::NoLocking=1 upgrade 2>/dev/null | grep -c '^Inst' || true; apt-get -s -o Debug::NoLocking=1 upgrade 2>/dev/null | grep '^Inst' | grep -i security || echo 'no pending security updates'; echo; echo '--- unattended-upgrades'; systemctl is-enabled unattended-upgrades; cat /etc/apt/apt.conf.d/20auto-upgrades; echo; tail -n 20 /var/log/unattended-upgrades/unattended-upgrades.log 2>/dev/null || echo 'no unattended-upgrades log yet'; echo; test -f /var/run/reboot-required && echo 'REBOOT REQUIRED' || echo 'no reboot required'
+
+Ubuntu 24.04.5 LTS
+6.8.0-151-generic
+
+--- pending updates (simulated)
+23
+no pending security updates
+
+--- unattended-upgrades
+enabled
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Download-Upgradeable-Packages "1";
+APT::Periodic::Unattended-Upgrade "1";
+APT::Periodic::AutocleanInterval "7";
+
+2026-12-06 10:56:13,018 INFO Enabled logging to syslog via daemon facility 
+2026-12-06 10:56:13,029 WARNING Could not figure out development release: Distribution data outdated. Please check for an update for distro-info-data. See /usr/share/doc/distro-info-data/README.Debian for details.
+2026-12-06 10:56:13,029 INFO Starting unattended upgrades script
+2026-12-06 10:56:13,030 INFO Allowed origins are: o=Ubuntu,a=noble, o=Ubuntu,a=noble-security, o=UbuntuESMApps,a=noble-apps-security, o=UbuntuESM,a=noble-infra-security, o=Ubuntu,a=noble-security, o=UbuntuESMApps,a=noble-apps-security, o=UbuntuESM,a=noble-infra-security
+2026-12-06 10:56:13,030 INFO Initial blacklist: 
+2026-12-06 10:56:13,030 INFO Initial whitelist (not strict): 
+2026-12-06 10:57:10,763 INFO Packages that will be upgraded: apt apt-utils bind9-dnsutils bind9-host bind9-libs bsdextrautils bsdutils ca-certificates distro-info-data eject fdisk git git-man jq krb5-locales libapt-pkg6.0t64 libblkid1 libbrotli1 libc-bin libc-dev-bin libc-devtools libc6 libc6-dev libdw1t64 libelf1t64 libevent-core-2.1-7t64 libexpat1 libfdisk1 libgpgme11t64 libgssapi-krb5-2 libgstreamer1.0-0 libheif-plugin-aomdec libheif-plugin-aomenc libheif1 libicu74 libjq1 libk5crypto3 libkrb5-3 libkrb5support0 liblzma5 libmount1 libmspack0t64 libnghttp2-14 libnss3 libpcap0.8t64 libpcre2-8-0 libperl5.38t64 libpython3.12-minimal libpython3.12-stdlib libpython3.12t64 libsasl2-2 libsasl2-modules libsasl2-modules-db libslang2 libsmartcols1 libsqlite3-0 libssh-4 libssl3t64 libtiff6 libuuid1 linux-headers-generic linux-headers-virtual linux-image-virtual linux-libc-dev linux-tools-common linux-virtual locales mount needrestart openssl perl perl-base perl-modules-5.38 python3-jwt python3-oauthlib python3-pyasn1 python3-twisted python3.12 python3.12-minimal rsync rsyslog sosreport util-linux uuid-runtime xz-utils zlib1g
+2026-12-06 10:57:10,767 INFO Writing dpkg log to /var/log/unattended-upgrades/unattended-upgrades-dpkg.log
+2026-12-06 11:14:40,573 INFO All upgrades installed
+
+no reboot required

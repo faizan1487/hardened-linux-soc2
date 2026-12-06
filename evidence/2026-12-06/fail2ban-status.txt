@@ -1,0 +1,31 @@
+# Collected: 2026-12-06T11:21:31Z
+# Host: web1
+# Command: fail2ban-client status; echo; fail2ban-client status sshd; echo; cat /etc/fail2ban/jail.d/sshd.local
+
+Status
+|- Number of jail:	1
+`- Jail list:	sshd
+
+Status for the jail: sshd
+|- Filter
+|  |- Currently failed:	1
+|  |- Total failed:	6
+|  `- Journal matches:	_SYSTEMD_UNIT=sshd.service + _COMM=sshd
+`- Actions
+   |- Currently banned:	0
+   |- Total banned:	1
+   `- Banned IP list:	
+
+# Ansible managed
+[DEFAULT]
+banaction = ufw
+ignoreip = 127.0.0.1/8 ::1 192.168.252.1
+
+[sshd]
+enabled = true
+backend = systemd
+mode = normal
+port = ssh
+maxretry = 5
+findtime = 10m
+bantime = 1h

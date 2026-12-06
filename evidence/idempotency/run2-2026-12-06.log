@@ -1,0 +1,339 @@
+/opt/homebrew/Cellar/ansible/15.1.0/libexec/lib/python3.15/site-packages/ansible/_internal/_ssh/_ssh_agent.py:17: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+
+PLAY [Install the Wazuh manager] ***********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [wazuh]
+
+TASK [wazuh_repo : Download the Wazuh signing key] *****************************
+ok: [wazuh]
+
+TASK [wazuh_repo : Remove the old one-line repository file, if an earlier run made one] ***
+ok: [wazuh]
+
+TASK [wazuh_repo : Add the Wazuh apt repository] *******************************
+ok: [wazuh]
+
+TASK [wazuh_manager : Install wazuh-manager and jq] ****************************
+ok: [wazuh]
+
+TASK [wazuh_manager : Hold wazuh-manager at the pinned version] ****************
+ok: [wazuh]
+
+TASK [wazuh_manager : Require the enrollment password for new agents] **********
+ok: [wazuh]
+
+TASK [wazuh_manager : Turn off modules that need the Wazuh indexer] ************
+ok: [wazuh] => (item=vulnerability-detection)
+ok: [wazuh] => (item=indexer)
+
+TASK [wazuh_manager : Write the enrollment password] ***************************
+ok: [wazuh]
+
+TASK [wazuh_manager : Install the lab's custom rules] **************************
+ok: [wazuh]
+
+TASK [wazuh_manager : Install the lab's custom decoders] ***********************
+ok: [wazuh]
+
+TASK [wazuh_manager : Enable and start wazuh-manager] **************************
+ok: [wazuh]
+
+TASK [wazuh_manager : Install Docker and git] **********************************
+skipping: [wazuh]
+
+TASK [wazuh_manager : Raise vm.max_map_count for the indexer] ******************
+skipping: [wazuh]
+
+TASK [wazuh_manager : Check out wazuh-docker at the pinned version] ************
+skipping: [wazuh]
+
+TASK [wazuh_manager : Generate the indexer TLS certificates once] **************
+skipping: [wazuh]
+
+TASK [wazuh_manager : Require the enrollment password for new agents] **********
+skipping: [wazuh]
+
+TASK [wazuh_manager : Create the folder for lab files] *************************
+skipping: [wazuh]
+
+TASK [wazuh_manager : Write the lab files that the compose override mounts] ****
+skipping: [wazuh] => (item=None) 
+skipping: [wazuh] => (item=None) 
+skipping: [wazuh] => (item=(censored due to no_log)) 
+skipping: [wazuh] => (item=None) 
+skipping: [wazuh]
+
+TASK [wazuh_manager : Start the stack] *****************************************
+skipping: [wazuh]
+
+PLAY [Install the demo web server] *********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [web1]
+
+TASK [webserver : Install nginx] ***********************************************
+ok: [web1]
+
+TASK [webserver : Hide the nginx version and add security headers] *************
+ok: [web1]
+
+TASK [webserver : Publish the demo page] ***************************************
+ok: [web1]
+
+TASK [webserver : Enable and start nginx] **************************************
+ok: [web1]
+
+PLAY [Harden the target servers and encrypt the data volume] *******************
+
+TASK [Gathering Facts] *********************************************************
+ok: [web1]
+
+TASK [base_hardening : Install baseline security packages] *********************
+ok: [web1]
+
+TASK [base_hardening : Remove packages a server does not need] *****************
+ok: [web1]
+
+TASK [base_hardening : Set the login banner] ***********************************
+ok: [web1] => (item=/etc/issue.net)
+ok: [web1] => (item=/etc/issue)
+
+TASK [base_hardening : Install the SSH hardening drop-in (first file wins in sshd)] ***
+ok: [web1]
+
+TASK [base_hardening : Restrict sshd_config permissions] ***********************
+ok: [web1]
+
+TASK [base_hardening : Deny all incoming traffic by default] *******************
+ok: [web1]
+
+TASK [base_hardening : Allow outgoing traffic by default] **********************
+ok: [web1]
+
+TASK [base_hardening : Allow only the needed TCP ports] ************************
+ok: [web1] => (item=22)
+ok: [web1] => (item=80)
+
+TASK [base_hardening : Log blocked packets] ************************************
+ok: [web1]
+
+TASK [base_hardening : Enable the firewall] ************************************
+ok: [web1]
+
+TASK [base_hardening : Configure the fail2ban sshd jail] ***********************
+ok: [web1]
+
+TASK [base_hardening : Enable and start fail2ban] ******************************
+ok: [web1]
+
+TASK [base_hardening : Turn on daily unattended upgrades] **********************
+ok: [web1]
+
+TASK [base_hardening : Limit unattended upgrades to security updates and log them] ***
+ok: [web1]
+
+TASK [base_hardening : Enable the unattended-upgrades service] *****************
+ok: [web1]
+
+TASK [base_hardening : Install the audit rules] ********************************
+ok: [web1]
+
+TASK [base_hardening : Keep audit logs from filling the disk] ******************
+ok: [web1] => (item={'key': 'max_log_file', 'value': '50'})
+ok: [web1] => (item={'key': 'num_logs', 'value': '5'})
+ok: [web1] => (item={'key': 'max_log_file_action', 'value': 'ROTATE'})
+ok: [web1] => (item={'key': 'space_left_action', 'value': 'SYSLOG'})
+
+TASK [base_hardening : Enable and start auditd] ********************************
+ok: [web1]
+
+TASK [base_hardening : Enable and start chrony] ********************************
+ok: [web1]
+
+TASK [base_hardening : Set password ageing for new accounts] *******************
+ok: [web1] => (item={'key': 'PASS_MAX_DAYS', 'value': 365})
+ok: [web1] => (item={'key': 'PASS_MIN_DAYS', 'value': 1})
+ok: [web1] => (item={'key': 'PASS_WARN_AGE', 'value': 7})
+ok: [web1] => (item={'key': 'UMASK', 'value': '027'})
+ok: [web1] => (item={'key': 'ENCRYPT_METHOD', 'value': 'YESCRYPT'})
+
+TASK [base_hardening : Create the pwquality drop-in folder] ********************
+ok: [web1]
+
+TASK [base_hardening : Set password strength rules] ****************************
+ok: [web1]
+
+TASK [base_hardening : Lock accounts after 5 failed password attempts] *********
+ok: [web1]
+
+TASK [base_hardening : Set the sudo policy] ************************************
+ok: [web1]
+
+TASK [base_hardening : Disable core dumps for all users] ***********************
+ok: [web1]
+
+TASK [base_hardening : Gather service facts] ***********************************
+ok: [web1]
+
+TASK [base_hardening : Stop and mask services this server does not use] ********
+skipping: [web1] => (item=avahi-daemon.service) 
+skipping: [web1] => (item=cups.service) 
+skipping: [web1] => (item=rpcbind.service) 
+ok: [web1] => (item=ModemManager.service)
+ok: [web1] => (item=apport.service)
+ok: [web1] => (item=multipathd.service)
+skipping: [web1] => (item=multipathd.socket) 
+
+TASK [base_hardening : Set hardened kernel parameters] *************************
+ok: [web1] => (item={'key': 'net.ipv4.ip_forward', 'value': 0})
+ok: [web1] => (item={'key': 'net.ipv4.conf.all.send_redirects', 'value': 0})
+ok: [web1] => (item={'key': 'net.ipv4.conf.default.send_redirects', 'value': 0})
+ok: [web1] => (item={'key': 'net.ipv4.conf.all.accept_redirects', 'value': 0})
+ok: [web1] => (item={'key': 'net.ipv4.conf.default.accept_redirects', 'value': 0})
+ok: [web1] => (item={'key': 'net.ipv4.conf.all.secure_redirects', 'value': 0})
+ok: [web1] => (item={'key': 'net.ipv4.conf.default.secure_redirects', 'value': 0})
+ok: [web1] => (item={'key': 'net.ipv4.conf.all.accept_source_route', 'value': 0})
+ok: [web1] => (item={'key': 'net.ipv4.conf.default.accept_source_route', 'value': 0})
+ok: [web1] => (item={'key': 'net.ipv4.conf.all.rp_filter', 'value': 1})
+ok: [web1] => (item={'key': 'net.ipv4.conf.default.rp_filter', 'value': 1})
+ok: [web1] => (item={'key': 'net.ipv4.conf.all.log_martians', 'value': 1})
+ok: [web1] => (item={'key': 'net.ipv4.conf.default.log_martians', 'value': 1})
+ok: [web1] => (item={'key': 'net.ipv4.icmp_echo_ignore_broadcasts', 'value': 1})
+ok: [web1] => (item={'key': 'net.ipv4.icmp_ignore_bogus_error_responses', 'value': 1})
+ok: [web1] => (item={'key': 'net.ipv4.tcp_syncookies', 'value': 1})
+ok: [web1] => (item={'key': 'net.ipv6.conf.all.accept_redirects', 'value': 0})
+ok: [web1] => (item={'key': 'net.ipv6.conf.default.accept_redirects', 'value': 0})
+ok: [web1] => (item={'key': 'net.ipv6.conf.all.accept_ra', 'value': 0})
+ok: [web1] => (item={'key': 'net.ipv6.conf.default.accept_ra', 'value': 0})
+ok: [web1] => (item={'key': 'kernel.randomize_va_space', 'value': 2})
+ok: [web1] => (item={'key': 'kernel.kptr_restrict', 'value': 2})
+ok: [web1] => (item={'key': 'kernel.dmesg_restrict', 'value': 1})
+ok: [web1] => (item={'key': 'kernel.yama.ptrace_scope', 'value': 1})
+ok: [web1] => (item={'key': 'fs.suid_dumpable', 'value': 0})
+ok: [web1] => (item={'key': 'fs.protected_hardlinks', 'value': 1})
+ok: [web1] => (item={'key': 'fs.protected_symlinks', 'value': 1})
+ok: [web1] => (item={'key': 'fs.protected_fifos', 'value': 2})
+ok: [web1] => (item={'key': 'fs.protected_regular', 'value': 2})
+ok: [web1] => (item={'key': 'kernel.core_uses_pid', 'value': 1})
+ok: [web1] => (item={'key': 'kernel.sysrq', 'value': 0})
+ok: [web1] => (item={'key': 'dev.tty.ldisc_autoload', 'value': 0})
+ok: [web1] => (item={'key': 'net.core.bpf_jit_harden', 'value': 2})
+
+TASK [base_hardening : Block kernel modules the server does not need] **********
+ok: [web1]
+
+TASK [base_hardening : Turn on sysstat data collection] ************************
+ok: [web1]
+
+TASK [base_hardening : Enable process accounting and sysstat] ******************
+ok: [web1] => (item=acct)
+ok: [web1] => (item=sysstat)
+
+TASK [base_hardening : Secure account files (CIS 7.1)] *************************
+ok: [web1] => (item={'path': '/etc/passwd', 'group': 'root', 'mode': '0644'})
+ok: [web1] => (item={'path': '/etc/passwd-', 'group': 'root', 'mode': '0644'})
+ok: [web1] => (item={'path': '/etc/group', 'group': 'root', 'mode': '0644'})
+ok: [web1] => (item={'path': '/etc/group-', 'group': 'root', 'mode': '0644'})
+ok: [web1] => (item={'path': '/etc/shadow', 'group': 'shadow', 'mode': '0640'})
+ok: [web1] => (item={'path': '/etc/shadow-', 'group': 'shadow', 'mode': '0640'})
+ok: [web1] => (item={'path': '/etc/gshadow', 'group': 'shadow', 'mode': '0640'})
+ok: [web1] => (item={'path': '/etc/gshadow-', 'group': 'shadow', 'mode': '0640'})
+
+TASK [base_hardening : Secure cron (CIS 2.4)] **********************************
+ok: [web1] => (item={'path': '/etc/crontab', 'mode': '0600'})
+ok: [web1] => (item={'path': '/etc/cron.hourly', 'mode': '0700'})
+ok: [web1] => (item={'path': '/etc/cron.daily', 'mode': '0700'})
+ok: [web1] => (item={'path': '/etc/cron.weekly', 'mode': '0700'})
+ok: [web1] => (item={'path': '/etc/cron.monthly', 'mode': '0700'})
+ok: [web1] => (item={'path': '/etc/cron.d', 'mode': '0700'})
+
+TASK [base_hardening : Only root may use cron and at] **************************
+ok: [web1] => (item=/etc/cron.allow)
+ok: [web1] => (item=/etc/at.allow)
+
+TASK [encryption : Install cryptsetup] *****************************************
+ok: [web1]
+
+TASK [encryption : Create the key and image folders (root only)] ***************
+ok: [web1] => (item=/etc/luks-keys)
+ok: [web1] => (item=/var/lib/luks)
+
+TASK [encryption : Generate a random 4096-bit key file] ************************
+ok: [web1]
+
+TASK [encryption : Lock down the key file] *************************************
+ok: [web1]
+
+TASK [encryption : Create the backing image file] ******************************
+ok: [web1]
+
+TASK [encryption : Check whether the image is already LUKS] ********************
+ok: [web1]
+
+TASK [encryption : Format the image as LUKS2 with the key file] ****************
+skipping: [web1]
+
+TASK [encryption : Check whether the recovery passphrase already opens the volume] ***
+ok: [web1]
+
+TASK [encryption : Add the recovery passphrase from the vault to a second key slot] ***
+skipping: [web1]
+
+TASK [encryption : Unlock the volume at boot] **********************************
+ok: [web1]
+
+TASK [encryption : Open the volume now] ****************************************
+ok: [web1]
+
+TASK [encryption : Create an ext4 filesystem inside the volume] ****************
+ok: [web1]
+
+TASK [encryption : Mount the volume at /srv/data] ******************************
+ok: [web1]
+
+TASK [encryption : Restrict access to the data folder] *************************
+ok: [web1]
+
+PLAY [Install and register the Wazuh agent] ************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [web1]
+
+TASK [wazuh_repo : Download the Wazuh signing key] *****************************
+ok: [web1]
+
+TASK [wazuh_repo : Remove the old one-line repository file, if an earlier run made one] ***
+ok: [web1]
+
+TASK [wazuh_repo : Add the Wazuh apt repository] *******************************
+ok: [web1]
+
+TASK [wazuh_agent : Install wazuh-agent] ***************************************
+ok: [web1]
+
+TASK [wazuh_agent : Hold wazuh-agent at the manager's version] *****************
+ok: [web1]
+
+TASK [wazuh_agent : Write the enrollment password] *****************************
+ok: [web1]
+
+TASK [wazuh_agent : Configure the agent (manager address, FIM, logs)] **********
+ok: [web1]
+
+TASK [wazuh_agent : Enable and start wazuh-agent] ******************************
+ok: [web1]
+
+TASK [wazuh_agent : Apply config changes before checking registration] *********
+
+TASK [wazuh_agent : Wait until the agent has enrolled with the manager] ********
+ok: [web1]
+
+TASK [wazuh_agent : Wait until the agent is connected] *************************
+ok: [web1]
+
+PLAY RECAP *********************************************************************
+wazuh                      : ok=12   changed=0    unreachable=0    failed=0    skipped=8    rescued=0    ignored=0   
+web1                       : ok=63   changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+

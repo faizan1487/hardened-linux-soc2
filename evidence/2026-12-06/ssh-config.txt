@@ -1,0 +1,49 @@
+# Collected: 2026-12-06T11:21:31Z
+# Host: web1
+# Command: sshd -T | grep -Ei '^(permitrootlogin|passwordauthentication|kbdinteractiveauthentication|pubkeyauthentication|authenticationmethods|allowgroups|maxauthtries|ciphers|macs|kexalgorithms|x11forwarding|allowtcpforwarding|loglevel|banner|clientaliveinterval)\b'; echo; echo '--- /etc/ssh/sshd_config.d/00-hardening.conf'; cat /etc/ssh/sshd_config.d/00-hardening.conf
+
+maxauthtries 3
+clientaliveinterval 300
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication no
+x11forwarding no
+allowtcpforwarding no
+ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes128-ctr
+macs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com
+banner /etc/issue.net
+kexalgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512
+loglevel VERBOSE
+allowgroups sudo
+authenticationmethods publickey
+
+--- /etc/ssh/sshd_config.d/00-hardening.conf
+# Ansible managed
+# CIS Ubuntu 24.04 section 5.1. Files in sshd_config.d are read in order and the first value wins,
+# so this 00- file overrides cloud-init's 50-cloud-init.conf.
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+PermitEmptyPasswords no
+AuthenticationMethods publickey
+AllowGroups sudo
+MaxAuthTries 3
+MaxSessions 2
+TCPKeepAlive no
+MaxStartups 10:30:60
+LoginGraceTime 30
+ClientAliveInterval 300
+ClientAliveCountMax 2
+X11Forwarding no
+AllowTcpForwarding no
+AllowAgentForwarding no
+PermitUserEnvironment no
+HostbasedAuthentication no
+IgnoreRhosts yes
+LogLevel VERBOSE
+Banner /etc/issue.net
+Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes128-ctr
+MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com
+KexAlgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512

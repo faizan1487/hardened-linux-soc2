@@ -1,0 +1,80 @@
+# Collected: 2026-12-06T11:21:31Z
+# Host: web1
+# Command: cryptsetup status srvdata; echo; cryptsetup luksDump /var/lib/luks/data.img | grep -Ev '^\s+(Salt|Digest):'; echo; findmnt /srv/data; echo; grep srvdata /etc/crypttab; echo; ls -l /etc/luks-keys/
+
+/dev/mapper/srvdata is active and is in use.
+  type:    LUKS2
+  cipher:  aes-xts-plain64
+  keysize: 512 bits
+  key location: keyring
+  device:  /dev/loop0
+  loop:    /var/lib/luks/data.img
+  sector size:  4096
+  offset:  32768 sectors
+  size:    491520 sectors
+  mode:    read/write
+  flags:   discards 
+
+LUKS header information
+Version:       	2
+Epoch:         	4
+Metadata area: 	16384 [bytes]
+Keyslots area: 	16744448 [bytes]
+UUID:          	fe2c78c8-a4ed-4067-b281-bd33f60adf01
+Label:         	(no label)
+Subsystem:     	(no subsystem)
+Flags:       	(no flags)
+
+Data segments:
+  0: crypt
+	offset: 16777216 [bytes]
+	length: (whole device)
+	cipher: aes-xts-plain64
+	sector: 4096 [bytes]
+
+Keyslots:
+  0: luks2
+	Key:        512 bits
+	Priority:   normal
+	Cipher:     aes-xts-plain64
+	Cipher key: 512 bits
+	PBKDF:      argon2id
+	Time cost:  15
+	Memory:     129160
+	Threads:    1
+	            ae 5b bf 59 51 99 5d 8a 21 d9 b1 02 b9 68 24 a2 
+	AF stripes: 4000
+	AF hash:    sha256
+	Area offset:32768 [bytes]
+	Area length:258048 [bytes]
+	Digest ID:  0
+  1: luks2
+	Key:        512 bits
+	Priority:   normal
+	Cipher:     aes-xts-plain64
+	Cipher key: 512 bits
+	PBKDF:      argon2id
+	Time cost:  24
+	Memory:     100188
+	Threads:    1
+	            57 35 0e 39 1b d9 59 57 e9 bd 49 a8 15 f1 41 40 
+	AF stripes: 4000
+	AF hash:    sha256
+	Area offset:290816 [bytes]
+	Area length:258048 [bytes]
+	Digest ID:  0
+Tokens:
+Digests:
+  0: pbkdf2
+	Hash:       sha256
+	Iterations: 190511
+	            28 26 e3 9b 16 b7 2e 72 dc 4f 49 b4 96 c1 17 77 
+	            54 f0 e2 76 92 b9 65 70 3d 73 12 bf 27 9f c4 a4 
+
+TARGET    SOURCE              FSTYPE OPTIONS
+/srv/data /dev/mapper/srvdata ext4   rw,nosuid,nodev,noexec,relatime
+
+srvdata /var/lib/luks/data.img /etc/luks-keys/data.key luks,discard
+
+total 4
+-r-------- 1 root root 512 Dec  6 10:33 data.key

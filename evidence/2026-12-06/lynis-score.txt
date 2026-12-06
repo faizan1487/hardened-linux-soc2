@@ -1,0 +1,9 @@
+# Collected: 2026-12-06T11:21:31Z
+# Host: web1
+# Command: lynis audit system --quick; values from /var/log/lynis-report.dat
+
+report_datetime_start=2026-12-06 11:21:38
+lynis_version=3.0.9
+hardening_index=83
+warnings=1
+suggestions=24

@@ -1,0 +1,34 @@
+# Collected: 2026-12-06T11:21:31Z
+# Host: web1
+# Command: systemctl list-units --type=service --state=running --no-pager --no-legend; echo; echo '--- listening sockets'; ss -tlnpH
+
+  auditd.service               loaded active running Security Auditing Service
+  chrony.service               loaded active running chrony, an NTP client/server
+  cron.service                 loaded active running Regular background program processing daemon
+  dbus.service                 loaded active running D-Bus System Message Bus
+  fail2ban.service             loaded active running Fail2Ban Service
+  getty@tty1.service           loaded active running Getty on tty1
+  networkd-dispatcher.service  loaded active running Dispatcher daemon for systemd-networkd
+  nginx.service                loaded active running A high performance web server and a reverse proxy server
+  packagekit.service           loaded active running PackageKit Daemon
+  polkit.service               loaded active running Authorization Manager
+  rsyslog.service              loaded active running System Logging Service
+  serial-getty@ttyAMA0.service loaded active running Serial Getty on ttyAMA0
+  ssh.service                  loaded active running OpenBSD Secure Shell server
+  systemd-journald.service     loaded active running Journal Service
+  systemd-logind.service       loaded active running User Login Management
+  systemd-networkd.service     loaded active running Network Configuration
+  systemd-resolved.service     loaded active running Network Name Resolution
+  systemd-udevd.service        loaded active running Rule-based Manager for Device Events and Files
+  udisks2.service              loaded active running Disk Manager
+  unattended-upgrades.service  loaded active running Unattended Upgrades Shutdown
+  user@1000.service            loaded active running User Manager for UID 1000
+  wazuh-agent.service          loaded active running Wazuh agent
+
+--- listening sockets
+LISTEN 0      511          0.0.0.0:80 0.0.0.0:* users:(("nginx",pid=763,fd=5),("nginx",pid=760,fd=5))  
+LISTEN 0      4096         0.0.0.0:22 0.0.0.0:* users:(("sshd",pid=4375,fd=3),("systemd",pid=1,fd=159))
+LISTEN 0      4096   127.0.0.53%lo:53 0.0.0.0:* users:(("systemd-resolve",pid=475,fd=15))              
+LISTEN 0      4096      127.0.0.54:53 0.0.0.0:* users:(("systemd-resolve",pid=475,fd=17))              
+LISTEN 0      511             [::]:80    [::]:* users:(("nginx",pid=763,fd=6),("nginx",pid=760,fd=6))  
+LISTEN 0      4096            [::]:22    [::]:* users:(("sshd",pid=4375,fd=4),("systemd",pid=1,fd=160))

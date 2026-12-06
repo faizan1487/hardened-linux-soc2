@@ -1,0 +1,524 @@
+[
+  {
+    "timestamp": "2026-12-06T11:19:16.251+0000",
+    "rule": {
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "id": "5710",
+      "mitre": {
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ],
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ]
+      },
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "gdpr": [
+        "IV_35.7.d",
+        "IV_32.2"
+      ],
+      "gpg13": [
+        "7.1"
+      ],
+      "hipaa": [
+        "164.312.b"
+      ],
+      "nist_800_53": [
+        "AU.14",
+        "AC.7",
+        "AU.6"
+      ],
+      "pci_dss": [
+        "10.2.4",
+        "10.2.5",
+        "10.6.1"
+      ],
+      "tsc": [
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796555956.7860114",
+    "full_log": "2026-12-06T11:19:15.922733+00:00 web1 sshd[45922]: Invalid user admin1 from 192.168.252.4 port 39110",
+    "predecoder": {
+      "program_name": "sshd",
+      "timestamp": "2026-12-06T11:19:15.922733+00:00"
+    },
+    "decoder": {
+      "parent": "sshd",
+      "name": "sshd"
+    },
+    "data": {
+      "srcip": "192.168.252.4",
+      "srcport": "39110",
+      "srcuser": "admin1"
+    },
+    "location": "/var/log/auth.log"
+  },
+  {
+    "timestamp": "2026-12-06T11:19:18.308+0000",
+    "rule": {
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "id": "5710",
+      "mitre": {
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ],
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ]
+      },
+      "firedtimes": 2,
+      "mail": false,
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "gdpr": [
+        "IV_35.7.d",
+        "IV_32.2"
+      ],
+      "gpg13": [
+        "7.1"
+      ],
+      "hipaa": [
+        "164.312.b"
+      ],
+      "nist_800_53": [
+        "AU.14",
+        "AC.7",
+        "AU.6"
+      ],
+      "pci_dss": [
+        "10.2.4",
+        "10.2.5",
+        "10.6.1"
+      ],
+      "tsc": [
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796555958.7860651",
+    "full_log": "2026-12-06T11:19:16.418747+00:00 web1 sshd[45924]: Invalid user admin2 from 192.168.252.4 port 39120",
+    "predecoder": {
+      "program_name": "sshd",
+      "timestamp": "2026-12-06T11:19:16.418747+00:00"
+    },
+    "decoder": {
+      "parent": "sshd",
+      "name": "sshd"
+    },
+    "data": {
+      "srcip": "192.168.252.4",
+      "srcport": "39120",
+      "srcuser": "admin2"
+    },
+    "location": "/var/log/auth.log"
+  },
+  {
+    "timestamp": "2026-12-06T11:19:18.314+0000",
+    "rule": {
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "id": "5710",
+      "mitre": {
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ],
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ]
+      },
+      "firedtimes": 3,
+      "mail": false,
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "gdpr": [
+        "IV_35.7.d",
+        "IV_32.2"
+      ],
+      "gpg13": [
+        "7.1"
+      ],
+      "hipaa": [
+        "164.312.b"
+      ],
+      "nist_800_53": [
+        "AU.14",
+        "AC.7",
+        "AU.6"
+      ],
+      "pci_dss": [
+        "10.2.4",
+        "10.2.5",
+        "10.6.1"
+      ],
+      "tsc": [
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796555958.7861188",
+    "full_log": "2026-12-06T11:19:16.950148+00:00 web1 sshd[45926]: Invalid user admin3 from 192.168.252.4 port 39126",
+    "predecoder": {
+      "program_name": "sshd",
+      "timestamp": "2026-12-06T11:19:16.950148+00:00"
+    },
+    "decoder": {
+      "parent": "sshd",
+      "name": "sshd"
+    },
+    "data": {
+      "srcip": "192.168.252.4",
+      "srcport": "39126",
+      "srcuser": "admin3"
+    },
+    "location": "/var/log/auth.log"
+  },
+  {
+    "timestamp": "2026-12-06T11:19:18.330+0000",
+    "rule": {
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "id": "5710",
+      "mitre": {
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ],
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ]
+      },
+      "firedtimes": 4,
+      "mail": false,
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "gdpr": [
+        "IV_35.7.d",
+        "IV_32.2"
+      ],
+      "gpg13": [
+        "7.1"
+      ],
+      "hipaa": [
+        "164.312.b"
+      ],
+      "nist_800_53": [
+        "AU.14",
+        "AC.7",
+        "AU.6"
+      ],
+      "pci_dss": [
+        "10.2.4",
+        "10.2.5",
+        "10.6.1"
+      ],
+      "tsc": [
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796555958.7861725",
+    "full_log": "2026-12-06T11:19:18.191373+00:00 web1 sshd[45930]: Invalid user admin5 from 192.168.252.4 port 39142",
+    "predecoder": {
+      "program_name": "sshd",
+      "timestamp": "2026-12-06T11:19:18.191373+00:00"
+    },
+    "decoder": {
+      "parent": "sshd",
+      "name": "sshd"
+    },
+    "data": {
+      "srcip": "192.168.252.4",
+      "srcport": "39142",
+      "srcuser": "admin5"
+    },
+    "location": "/var/log/auth.log"
+  },
+  {
+    "timestamp": "2026-12-06T11:19:18.330+0000",
+    "rule": {
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "id": "5710",
+      "mitre": {
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ],
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ]
+      },
+      "firedtimes": 5,
+      "mail": false,
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "gdpr": [
+        "IV_35.7.d",
+        "IV_32.2"
+      ],
+      "gpg13": [
+        "7.1"
+      ],
+      "hipaa": [
+        "164.312.b"
+      ],
+      "nist_800_53": [
+        "AU.14",
+        "AC.7",
+        "AU.6"
+      ],
+      "pci_dss": [
+        "10.2.4",
+        "10.2.5",
+        "10.6.1"
+      ],
+      "tsc": [
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796555958.7862262",
+    "full_log": "2026-12-06T11:19:17.522683+00:00 web1 sshd[45928]: Invalid user admin4 from 192.168.252.4 port 39138",
+    "predecoder": {
+      "program_name": "sshd",
+      "timestamp": "2026-12-06T11:19:17.522683+00:00"
+    },
+    "decoder": {
+      "parent": "sshd",
+      "name": "sshd"
+    },
+    "data": {
+      "srcip": "192.168.252.4",
+      "srcport": "39138",
+      "srcuser": "admin4"
+    },
+    "location": "/var/log/auth.log"
+  },
+  {
+    "timestamp": "2026-12-06T11:19:20.347+0000",
+    "rule": {
+      "level": 5,
+      "description": "sshd: Attempt to login using a non-existent user",
+      "id": "5710",
+      "mitre": {
+        "id": [
+          "T1110.001",
+          "T1021.004"
+        ],
+        "tactic": [
+          "Credential Access",
+          "Lateral Movement"
+        ],
+        "technique": [
+          "Password Guessing",
+          "SSH"
+        ]
+      },
+      "firedtimes": 6,
+      "mail": false,
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failed",
+        "invalid_login"
+      ],
+      "gdpr": [
+        "IV_35.7.d",
+        "IV_32.2"
+      ],
+      "gpg13": [
+        "7.1"
+      ],
+      "hipaa": [
+        "164.312.b"
+      ],
+      "nist_800_53": [
+        "AU.14",
+        "AC.7",
+        "AU.6"
+      ],
+      "pci_dss": [
+        "10.2.4",
+        "10.2.5",
+        "10.6.1"
+      ],
+      "tsc": [
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796555960.7864256",
+    "full_log": "2026-12-06T11:19:18.752819+00:00 web1 sshd[45932]: Invalid user admin6 from 192.168.252.4 port 39144",
+    "predecoder": {
+      "program_name": "sshd",
+      "timestamp": "2026-12-06T11:19:18.752819+00:00"
+    },
+    "decoder": {
+      "parent": "sshd",
+      "name": "sshd"
+    },
+    "data": {
+      "srcip": "192.168.252.4",
+      "srcport": "39144",
+      "srcuser": "admin6"
+    },
+    "location": "/var/log/auth.log"
+  },
+  {
+    "timestamp": "2026-12-06T11:19:20.348+0000",
+    "rule": {
+      "level": 10,
+      "description": "fail2ban banned 192.168.252.4 (jail: sshd)",
+      "id": "100120",
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "local",
+        "fail2ban",
+        "soc2",
+        "active_response"
+      ],
+      "tsc": [
+        "CC6.6",
+        "CC7.4"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796555960.7864793",
+    "full_log": "2026-12-06 11:19:18,574 fail2ban.actions        [718]: NOTICE  [sshd] Ban 192.168.252.4",
+    "predecoder": {
+      "timestamp": "2026-12-06 11:19:18,574"
+    },
+    "decoder": {
+      "name": "fail2ban"
+    },
+    "data": {
+      "action": "Ban",
+      "srcip": "192.168.252.4",
+      "extra_data": "sshd"
+    },
+    "location": "/var/log/fail2ban.log"
+  }
+]

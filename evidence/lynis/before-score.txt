@@ -1,0 +1,7 @@
+scan: before
+date_utc: 2026-12-06T10:27:44Z
+host: web1
+lynis_version: 3.0.9
+hardening_index: 59
+warnings: 3
+suggestions: 47

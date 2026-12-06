@@ -1,0 +1,40 @@
+# Collected: 2026-12-06T11:21:31Z
+# Host: web1
+# Command: systemctl is-active wazuh-agent; dpkg-query -W wazuh-agent; cat /var/ossec/var/run/wazuh-agentd.state; echo; grep -A6 '<syscheck>' /var/ossec/etc/ossec.conf; grep '<directories' /var/ossec/etc/ossec.conf
+
+active
+wazuh-agent	4.14.11-1
+# State file for wazuh-agentd
+
+# Agent status:
+# - pending:      waiting to get connected.
+# - connected:    connection established with manager in the last 10 seconds.
+# - disconnected: connection lost or no ACK received in the last 60 seconds.
+status='connected'
+
+# Last time a keepalive was sent
+last_keepalive='2026-12-06 11:21:32'
+
+# Last time a control message was received
+last_ack='2026-12-06 11:21:33'
+
+# Number of generated events
+msg_count='605'
+
+# Number of messages (events + control messages) sent to the manager
+msg_sent='611'
+
+# Number of events currently buffered
+# Empty if anti-flooding mechanism is disabled
+msg_buffer='0'
+
+  <syscheck>
+    <disabled>no</disabled>
+    <frequency>43200</frequency>
+    <scan_on_start>yes</scan_on_start>
+    <directories realtime="yes" check_all="yes" report_changes="yes">/etc</directories>
+    <directories realtime="yes" check_all="yes">/usr/bin</directories>
+    <directories realtime="yes" check_all="yes">/srv/data</directories>
+    <directories realtime="yes" check_all="yes" report_changes="yes">/etc</directories>
+    <directories realtime="yes" check_all="yes">/usr/bin</directories>
+    <directories realtime="yes" check_all="yes">/srv/data</directories>

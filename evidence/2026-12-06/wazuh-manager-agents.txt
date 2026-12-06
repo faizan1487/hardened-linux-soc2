@@ -1,0 +1,11 @@
+# Collected: 2026-12-06T11:21:31Z
+# Host: wazuh (manager)
+# Command: /var/ossec/bin/agent_control -l
+
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: wazuh (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: web1, IP: any, Active
+
+List of agentless devices:
+

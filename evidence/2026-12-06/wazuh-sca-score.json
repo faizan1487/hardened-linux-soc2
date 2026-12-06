@@ -1,0 +1,9 @@
+{
+  "collected": "2026-12-06T11:21:31Z",
+  "policy": "CIS Ubuntu Linux 24.04 LTS Benchmark v1.0.0.",
+  "score_percent": "63",
+  "passed": "172",
+  "failed": "98",
+  "invalid": "9",
+  "scanned_at": "2026-12-06T11:21:20.857+0000"
+}
