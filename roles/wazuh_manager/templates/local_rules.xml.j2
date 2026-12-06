@@ -2,24 +2,28 @@
 <!-- Custom rules for the hardened-linux-soc2 lab. IDs 100100-100199.
      tsc_* groups put the rule under Security operations > TSC in the dashboard. -->
 
-<!-- auditd keys set by roles/base_hardening/files/audit-soc2.rules. 80700 is Wazuh's base auditd rule. -->
+<!-- auditd keys set by roles/base_hardening/files/audit-soc2.rules. 80700 is Wazuh's base auditd rule.
+     SYSCALL only: rule-load records (CONFIG_CHANGE) have no file or program and stay with built-in 80705. -->
 <group name="local,audit,soc2,">
   <rule id="100100" level="10">
     <if_sid>80700</if_sid>
+    <field name="audit.type">^SYSCALL$</field>
     <field name="audit.key">^identity$</field>
-    <description>auditd: account database changed ($(audit.file.name)) by $(audit.exe)</description>
+    <description>auditd: account database changed ($(audit.changed_file)) by $(audit.command) ($(audit.exe))</description>
     <group>audit_identity,tsc_CC6.2,tsc_CC6.3,tsc_CC7.2,</group>
   </rule>
 
   <rule id="100101" level="10">
     <if_sid>80700</if_sid>
+    <field name="audit.type">^SYSCALL$</field>
     <field name="audit.key">^scope$</field>
-    <description>auditd: sudo rules changed ($(audit.file.name)) by $(audit.exe)</description>
+    <description>auditd: sudo rules changed ($(audit.changed_file)) by $(audit.command) ($(audit.exe))</description>
     <group>audit_privilege,tsc_CC6.3,tsc_CC7.2,</group>
   </rule>
 
   <rule id="100102" level="3">
     <if_sid>80700</if_sid>
+    <field name="audit.type">^SYSCALL$</field>
     <field name="audit.key">^sudo_use$</field>
     <description>auditd: sudo was run by auid $(audit.auid)</description>
     <group>audit_privilege,tsc_CC6.3,tsc_CC7.2,</group>
@@ -27,36 +31,41 @@
 
   <rule id="100103" level="8">
     <if_sid>80700</if_sid>
+    <field name="audit.type">^SYSCALL$</field>
     <field name="audit.key">^sshd_config$</field>
-    <description>auditd: SSH server configuration changed ($(audit.file.name))</description>
+    <description>auditd: SSH server configuration changed ($(audit.changed_file)) by $(audit.command) ($(audit.exe))</description>
     <group>audit_config,tsc_CC7.1,tsc_CC8.1,</group>
   </rule>
 
   <rule id="100104" level="5">
     <if_sid>80700</if_sid>
+    <field name="audit.type">^SYSCALL$</field>
     <field name="audit.key">^time_change$</field>
-    <description>auditd: system time or timezone changed by $(audit.exe)</description>
+    <description>auditd: system time or timezone changed by $(audit.command) ($(audit.exe))</description>
     <group>audit_config,tsc_CC7.2,</group>
   </rule>
 
   <rule id="100105" level="8">
     <if_sid>80700</if_sid>
+    <field name="audit.type">^SYSCALL$</field>
     <field name="audit.key">^modules$</field>
-    <description>auditd: kernel module loaded or removed by $(audit.exe)</description>
+    <description>auditd: kernel module loaded or removed by $(audit.command) ($(audit.exe))</description>
     <group>audit_config,tsc_CC6.8,tsc_CC7.2,</group>
   </rule>
 
   <rule id="100106" level="5">
     <if_sid>80700</if_sid>
+    <field name="audit.type">^SYSCALL$</field>
     <field name="audit.key">^system_locale$</field>
-    <description>auditd: hostname or network config changed ($(audit.file.name))</description>
+    <description>auditd: hostname or network config changed ($(audit.changed_file)) by $(audit.command) ($(audit.exe))</description>
     <group>audit_config,tsc_CC8.1,</group>
   </rule>
 
   <rule id="100107" level="3">
     <if_sid>80700</if_sid>
+    <field name="audit.type">^SYSCALL$</field>
     <field name="audit.key">^etc_changes$</field>
-    <description>auditd: file under /etc written ($(audit.file.name)) by $(audit.exe)</description>
+    <description>auditd: file under /etc written ($(audit.changed_file)) by $(audit.command) ($(audit.exe))</description>
     <group>audit_config,tsc_CC8.1,</group>
   </rule>
 </group>

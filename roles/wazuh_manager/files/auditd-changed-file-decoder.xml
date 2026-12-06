@@ -1,0 +1,7 @@
+
+<!-- Added by hardened-linux-soc2. Tools that rename a temp copy into place (useradd, visudo, sed -i) log the parent folder first; this keeps the first file written, or else the first file deleted. -->
+<decoder name="auditd-syscall">
+  <parent>auditd</parent>
+  <regex type="pcre2">(?|.*?type=PATH msg=audit\(\S+\): item=\d+ name="([^"]+)" inode=\S+ dev=\S+ mode=0100\d+ ouid=\S+ ogid=\S+ rdev=\S+ nametype=(?:NORMAL|CREATE)|.*?type=PATH msg=audit\(\S+\): item=\d+ name="([^"]+)" inode=\S+ dev=\S+ mode=0100\d+ ouid=\S+ ogid=\S+ rdev=\S+ nametype=DELETE)</regex>
+  <order>audit.changed_file</order>
+</decoder>

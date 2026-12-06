@@ -1,3 +1,5 @@
 ---
 wazuh_manager_docker_dir: /opt/wazuh-docker
 wazuh_manager_indexer_heap: 1g
+# End of the stock PATH-file decoder in 0040-auditd_decoders.xml; the changed-file decoder is inserted right after it.
+wazuh_manager_auditd_anchor: "<order>audit.file.name, audit.file.inode, audit.file.mode</order>\n</decoder>\n"

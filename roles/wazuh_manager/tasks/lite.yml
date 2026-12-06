@@ -58,6 +58,35 @@
     mode: "0660"
   notify: Restart wazuh-manager
 
+# Wazuh only chains same-name decoders from one file, so the stock auditd file is replaced by a patched copy of itself.
+- name: Read the stock auditd decoders
+  ansible.builtin.slurp:
+    src: /var/ossec/ruleset/decoders/0040-auditd_decoders.xml
+  register: wazuh_manager_auditd_stock
+
+- name: Check the stock auditd decoders still have the PATH-file decoder
+  ansible.builtin.assert:
+    that: wazuh_manager_auditd_anchor in (wazuh_manager_auditd_stock.content | b64decode)
+    quiet: true
+
+- name: Install the auditd decoders with the changed-file decoder added
+  ansible.builtin.copy:
+    dest: /var/ossec/etc/decoders/auditd_decoders.xml
+    content: >-
+      {{ (wazuh_manager_auditd_stock.content | b64decode)
+         | replace(wazuh_manager_auditd_anchor, wazuh_manager_auditd_anchor ~ lookup('ansible.builtin.file', 'auditd-changed-file-decoder.xml') ~ '\n') }}
+    owner: wazuh
+    group: wazuh
+    mode: "0660"
+  notify: Restart wazuh-manager
+
+- name: Load the patched auditd decoders instead of the stock file
+  ansible.builtin.lineinfile:
+    path: /var/ossec/etc/ossec.conf
+    insertafter: "<decoder_dir>ruleset/decoders</decoder_dir>"
+    line: "    <decoder_exclude>ruleset/decoders/0040-auditd_decoders.xml</decoder_exclude>"
+  notify: Restart wazuh-manager
+
 - name: Enable and start wazuh-manager
   ansible.builtin.systemd_service:
     name: wazuh-manager
