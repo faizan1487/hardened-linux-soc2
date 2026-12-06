@@ -1,0 +1,7 @@
+---
+encryption_image: /var/lib/luks/data.img
+encryption_image_size: 256M
+encryption_keyfile: /etc/luks-keys/data.key
+encryption_mapper_name: srvdata
+encryption_mount_point: /srv/data
+encryption_recovery_passphrase: "{{ luks_recovery_passphrase }}"

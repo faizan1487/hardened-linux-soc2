@@ -1,0 +1,107 @@
+---
+# The data volume is a LUKS2 container in a file. systemd-cryptsetup attaches the file as a loop
+# device at boot from /etc/crypttab, so no separate loop-device unit is needed.
+- name: Install cryptsetup
+  ansible.builtin.apt:
+    name: cryptsetup
+    state: present
+
+- name: Create the key and image folders (root only)
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+  loop:
+    - "{{ encryption_keyfile | dirname }}"
+    - "{{ encryption_image | dirname }}"
+
+- name: Generate a random 4096-bit key file
+  ansible.builtin.command: dd if=/dev/urandom of={{ encryption_keyfile }} bs=512 count=1 status=none
+  args:
+    creates: "{{ encryption_keyfile }}"
+
+- name: Lock down the key file
+  ansible.builtin.file:
+    path: "{{ encryption_keyfile }}"
+    owner: root
+    group: root
+    mode: "0400"
+
+- name: Create the backing image file
+  ansible.builtin.command: fallocate -l {{ encryption_image_size }} {{ encryption_image }}
+  args:
+    creates: "{{ encryption_image }}"
+
+- name: Check whether the image is already LUKS
+  ansible.builtin.command: cryptsetup isLuks {{ encryption_image }}
+  register: encryption_is_luks
+  changed_when: false
+  failed_when: encryption_is_luks.rc not in [0, 1]
+
+- name: Format the image as LUKS2 with the key file
+  ansible.builtin.command: >-
+    cryptsetup luksFormat --type luks2 --batch-mode
+    --cipher aes-xts-plain64 --key-size 512 --pbkdf argon2id
+    --key-file {{ encryption_keyfile }} {{ encryption_image }}
+  when: encryption_is_luks.rc != 0
+  changed_when: true
+
+- name: Check whether the recovery passphrase already opens the volume
+  ansible.builtin.command: cryptsetup open --test-passphrase --key-file - {{ encryption_image }}
+  args:
+    stdin: "{{ encryption_recovery_passphrase }}"
+    stdin_add_newline: false
+  register: encryption_recovery_ok
+  changed_when: false
+  failed_when: false
+  no_log: true
+
+- name: Add the recovery passphrase from the vault to a second key slot
+  ansible.builtin.command: >-
+    cryptsetup luksAddKey --batch-mode --key-file {{ encryption_keyfile }}
+    {{ encryption_image }} /dev/stdin
+  args:
+    stdin: "{{ encryption_recovery_passphrase }}"
+    stdin_add_newline: false
+  when: encryption_recovery_ok.rc != 0
+  changed_when: true
+  no_log: true
+
+- name: Unlock the volume at boot
+  ansible.builtin.lineinfile:
+    path: /etc/crypttab
+    regexp: "^{{ encryption_mapper_name }}\\s"
+    line: "{{ encryption_mapper_name }} {{ encryption_image }} {{ encryption_keyfile }} luks,discard"
+    create: true
+    owner: root
+    group: root
+    mode: "0600"
+
+- name: Open the volume now
+  ansible.builtin.command: >-
+    cryptsetup open --key-file {{ encryption_keyfile }}
+    {{ encryption_image }} {{ encryption_mapper_name }}
+  args:
+    creates: /dev/mapper/{{ encryption_mapper_name }}
+
+- name: Create an ext4 filesystem inside the volume
+  community.general.filesystem:
+    dev: /dev/mapper/{{ encryption_mapper_name }}
+    fstype: ext4
+
+- name: Mount the volume at {{ encryption_mount_point }}
+  ansible.posix.mount:
+    path: "{{ encryption_mount_point }}"
+    src: /dev/mapper/{{ encryption_mapper_name }}
+    fstype: ext4
+    opts: defaults,nodev,nosuid,noexec
+    state: mounted
+
+- name: Restrict access to the data folder
+  ansible.builtin.file:
+    path: "{{ encryption_mount_point }}"
+    owner: root
+    group: root
+    mode: "0750"
