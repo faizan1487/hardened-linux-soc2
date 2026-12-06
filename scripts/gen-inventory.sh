@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Build inventory/hosts.ini from the running Multipass VMs.
+# shellcheck source=lib/common.sh
 source "$(dirname "$0")/lib/common.sh"
 
 require multipass jq

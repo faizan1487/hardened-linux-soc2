@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Delete the lab VMs and the generated inventory. Keeps evidence/, the vault and the SSH key.
+# shellcheck source=lib/common.sh
 source "$(dirname "$0")/lib/common.sh"
 
 require multipass

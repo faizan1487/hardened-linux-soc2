@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Create the lab VMs with Multipass and write the Ansible inventory.
 # Usage: LAB_PROFILE=lite|full scripts/lab-up.sh
+# shellcheck source=lib/common.sh
 source "$(dirname "$0")/lib/common.sh"
 
 require multipass jq ssh-keygen ansible-vault
@@ -59,7 +60,7 @@ launch attacker 1 512M 4G
 "$REPO_ROOT/scripts/vault-init.sh"
 
 log "Waiting for SSH on all hosts"
-cd "$REPO_ROOT"
+cd "$REPO_ROOT" || exit 1
 for _ in $(seq 1 30); do
   if ansible all -m ansible.builtin.ping -o >/dev/null 2>&1; then
     ansible all -m ansible.builtin.ping -o

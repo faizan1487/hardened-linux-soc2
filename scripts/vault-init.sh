@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Create the vault password file and an encrypted vault with random secrets, if missing.
+# shellcheck source=lib/common.sh
 source "$(dirname "$0")/lib/common.sh"
 
 require ansible-vault openssl

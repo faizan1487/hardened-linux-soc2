@@ -5,7 +5,9 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 LAB_DIR="$REPO_ROOT/.lab"
 LAB_PROFILE="${LAB_PROFILE:-$(cat "$LAB_DIR/profile" 2>/dev/null || echo lite)}"
+# shellcheck disable=SC2034  # used by the scripts that source this file
 VMS=(wazuh web1 attacker)
+# shellcheck disable=SC2034
 MIN_FREE_DISK_GB=8
 
 log()  { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
