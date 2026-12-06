@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Change /etc/hosts on web1 and expect a Wazuh FIM alert (rule 550, integrity checksum changed).
+# Change /etc/hosts on web1. Expect Wazuh FIM rule 550 (integrity checksum changed) and
+# custom rule 100106 (auditd key system_locale).
 # shellcheck source=lib.sh
 source "$(dirname "$0")/lib.sh"
 
@@ -14,10 +15,12 @@ marker="# soc2-tamper-test $(date -u +%s)"
 log "Appending a line to /etc/hosts on web1"
 on web1 "echo '$marker' >> /etc/hosts"
 
-log "Waiting for the FIM alert"
-filter='.agent.name=="web1" and .syscheck.path=="/etc/hosts" and (.rule.id=="550" or .rule.id=="100106")'
+log "Waiting for the FIM alert (550) and the auditd alert (100106)"
 wait_for_alert "$since" '.agent.name=="web1" and .rule.id=="550" and .syscheck.path=="/etc/hosts"' 120 >/dev/null \
   || die "No FIM alert (550) for /etc/hosts"
+wait_for_alert "$since" '.agent.name=="web1" and .rule.id=="100106" and .data.audit.file.name=="/etc/hosts"' 60 >/dev/null \
+  || die "No auditd alert (100106) for /etc/hosts"
+filter='.agent.name=="web1" and ((.rule.id=="550" and .syscheck.path=="/etc/hosts") or (.rule.id=="100106" and .data.audit.file.name=="/etc/hosts"))'
 save_alerts file-tamper "$since" "$filter"
 
 log "Restoring /etc/hosts"
