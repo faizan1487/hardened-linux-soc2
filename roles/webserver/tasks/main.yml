@@ -10,7 +10,7 @@
   ansible.builtin.copy:
     dest: /etc/nginx/conf.d/10-security.conf
     content: |
-      # {{ ansible_managed }}
+      # Managed by Ansible (hardened-linux-soc2)
       server_tokens off;
       add_header X-Content-Type-Options "nosniff" always;
       add_header X-Frame-Options "DENY" always;

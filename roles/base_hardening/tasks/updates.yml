@@ -15,7 +15,7 @@
   ansible.builtin.copy:
     dest: /etc/apt/apt.conf.d/52unattended-upgrades-local
     content: |
-      // {{ ansible_managed }}
+      // Managed by Ansible (hardened-linux-soc2)
       Unattended-Upgrade::Allowed-Origins {
         "${distro_id}:${distro_codename}-security";
         "${distro_id}ESMApps:${distro_codename}-apps-security";

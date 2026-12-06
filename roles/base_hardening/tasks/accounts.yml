@@ -23,7 +23,7 @@
   ansible.builtin.copy:
     dest: /etc/security/pwquality.conf.d/50-hardening.conf
     content: |
-      # {{ ansible_managed }}
+      # Managed by Ansible (hardened-linux-soc2)
       minlen = {{ base_hardening_pwquality_minlen }}
       minclass = 4
       maxrepeat = 3
@@ -37,7 +37,7 @@
   ansible.builtin.copy:
     dest: /etc/security/faillock.conf
     content: |
-      # {{ ansible_managed }}
+      # Managed by Ansible (hardened-linux-soc2)
       deny = 5
       unlock_time = 900
       fail_interval = 900
@@ -50,7 +50,7 @@
   ansible.builtin.copy:
     dest: /etc/sudoers.d/10-hardening
     content: |
-      # {{ ansible_managed }}
+      # Managed by Ansible (hardened-linux-soc2)
       Defaults use_pty
       Defaults logfile="/var/log/sudo.log"
       Defaults log_input, log_output
@@ -65,7 +65,7 @@
   ansible.builtin.copy:
     dest: /etc/security/limits.d/10-hardening.conf
     content: |
-      # {{ ansible_managed }}
+      # Managed by Ansible (hardened-linux-soc2)
       * hard core 0
     owner: root
     group: root
