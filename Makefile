@@ -1,5 +1,4 @@
 SHELL := /bin/bash
-export ANSIBLE_VAULT_PASSWORD_FILE := $(CURDIR)/.vault-pass
 LAB_PROFILE ?= lite
 export LAB_PROFILE
 

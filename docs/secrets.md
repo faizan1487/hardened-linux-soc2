@@ -12,7 +12,7 @@ not committed.
 1. `make lab-up` calls `scripts/vault-init.sh`. If they don't exist yet, it creates:
    - `.vault-pass`: a random vault password (git-ignored, mode 0600);
    - `inventory/group_vars/all/vault.yml`: random values for the secrets above, encrypted with `ansible-vault` (also git-ignored).
-2. The Makefile exports `ANSIBLE_VAULT_PASSWORD_FILE=.vault-pass`, so playbooks decrypt the vault automatically.
+2. The scripts behind `make` export `ANSIBLE_VAULT_PASSWORD_FILE=.vault-pass` (in `scripts/lib/common.sh`), so playbooks decrypt the vault automatically.
 3. `inventory/group_vars/all/main.yml` maps the vault values to readable names. Tasks that use them have `no_log: true`, so they never appear in Ansible output.
 
 ## Common commands

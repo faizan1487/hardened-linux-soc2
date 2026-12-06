@@ -58,6 +58,7 @@ launch attacker 1 512M 4G
 
 "$REPO_ROOT/scripts/gen-inventory.sh"
 "$REPO_ROOT/scripts/vault-init.sh"
+export ANSIBLE_VAULT_PASSWORD_FILE="$REPO_ROOT/.vault-pass"
 
 log "Waiting for SSH on all hosts"
 cd "$REPO_ROOT" || exit 1
