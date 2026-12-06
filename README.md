@@ -85,7 +85,23 @@ Then open:
 ## Before/after Lynis scores (web1)
 
 <!-- LYNIS-SCORES -->
-_Filled in after the first full run._
+Measured on 2026-12-06 on the lite profile (Lynis 3.0.9, Wazuh 4.14.11, Ubuntu 24.04.5).
+
+| Check | Before | After | Change |
+|---|---|---|---|
+| **Lynis hardening index** | **59** | **83** | +24 |
+| Lynis warnings | 3 | 1 | −2 |
+| Lynis suggestions | 47 | 24 | −23 |
+| Wazuh SCA, CIS Ubuntu 24.04 v1.0.0 | 62% (first scan, after pass 1) | 63% (172 pass / 98 fail) | +1 |
+
+**Sources:** `evidence/lynis/before-score.txt`, `evidence/lynis/after-score.txt`, `evidence/latest/wazuh-sca-score.json`.
+
+**Why the two scores differ.**
+- The Wazuh CIS score covers all of CIS (Levels 1 and 2, including items like separate partitions and the audit config), so it stays lower.
+- Wazuh's first CIS scan only ran after hardening pass 1, when the agent was installed. So there is no true "before" CIS score.
+
+**The one Lynis warning left (PKGS-7388)** is a false positive. Lynis 3.0.9 does not read Ubuntu 24.04's new
+`ubuntu.sources` file format, so it misses the security repository. The security updates are installed.
 <!-- /LYNIS-SCORES -->
 
 What was left unfixed, and why: [docs/hardening-notes.md](docs/hardening-notes.md).
@@ -130,6 +146,9 @@ No secrets are in the repo. `make lab-up` creates a random vault password (`.vau
     here because the Mac used has 8 GB.
   - The full profile keeps wazuh-docker's default dashboard credentials. Change them before any use outside the lab.
 - **Lite also means no CVE scan.** Wazuh vulnerability detection needs the indexer, so it is turned off in lite mode.
+- **Patching was triggered once by hand.** The configured `unattended-upgrade` job was run once during the demo
+  instead of waiting for its daily timer, and web1 was rebooted for the new kernel. `/srv/data` unlocked and mounted
+  by itself after the reboot.
 - **One target server.** Only `web1` is hardened. The Wazuh VM and the attacker VM are left at Ubuntu defaults.
 - **The LUKS key file lives on the same server** so the volume opens at boot. This protects a copied disk image,
   not a running or stolen server. Production would use a TPM, Clevis/Tang or a cloud KMS.
