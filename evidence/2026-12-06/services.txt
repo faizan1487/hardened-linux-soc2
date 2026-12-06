@@ -1,4 +1,4 @@
-# Collected: 2026-12-06T11:21:31Z
+# Collected: 2026-12-06T14:25:19Z
 # Host: web1
 # Command: systemctl list-units --type=service --state=running --no-pager --no-legend; echo; echo '--- listening sockets'; ss -tlnpH
 
@@ -7,6 +7,7 @@
   cron.service                 loaded active running Regular background program processing daemon
   dbus.service                 loaded active running D-Bus System Message Bus
   fail2ban.service             loaded active running Fail2Ban Service
+  fwupd.service                loaded active running Firmware update daemon
   getty@tty1.service           loaded active running Getty on tty1
   networkd-dispatcher.service  loaded active running Dispatcher daemon for systemd-networkd
   nginx.service                loaded active running A high performance web server and a reverse proxy server

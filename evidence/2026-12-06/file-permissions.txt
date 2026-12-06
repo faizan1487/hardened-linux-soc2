@@ -1,4 +1,4 @@
-# Collected: 2026-12-06T11:21:31Z
+# Collected: 2026-12-06T14:25:19Z
 # Host: web1
 # Command: stat -c '%A %U:%G %n' /etc/passwd /etc/shadow /etc/group /etc/gshadow /etc/ssh/sshd_config /etc/crontab /etc/cron.d /etc/sudoers.d/10-hardening /etc/luks-keys/data.key
 

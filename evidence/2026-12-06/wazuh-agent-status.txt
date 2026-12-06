@@ -1,4 +1,4 @@
-# Collected: 2026-12-06T11:21:31Z
+# Collected: 2026-12-06T14:25:19Z
 # Host: web1
 # Command: systemctl is-active wazuh-agent; dpkg-query -W wazuh-agent; cat /var/ossec/var/run/wazuh-agentd.state; echo; grep -A6 '<syscheck>' /var/ossec/etc/ossec.conf; grep '<directories' /var/ossec/etc/ossec.conf
 
@@ -13,16 +13,16 @@ wazuh-agent	4.14.11-1
 status='connected'
 
 # Last time a keepalive was sent
-last_keepalive='2026-12-06 11:21:32'
+last_keepalive='2026-12-06 14:25:15'
 
 # Last time a control message was received
-last_ack='2026-12-06 11:21:33'
+last_ack='2026-12-06 14:25:15'
 
 # Number of generated events
-msg_count='605'
+msg_count='4513'
 
 # Number of messages (events + control messages) sent to the manager
-msg_sent='611'
+msg_sent='5615'
 
 # Number of events currently buffered
 # Empty if anti-flooding mechanism is disabled

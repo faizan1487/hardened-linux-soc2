@@ -1,4 +1,4 @@
-# Collected: 2026-12-06T11:21:31Z
+# Collected: 2026-12-06T14:25:19Z
 # Host: web1
 # Command: grep -E '^(PASS_MAX_DAYS|PASS_MIN_DAYS|PASS_WARN_AGE|UMASK|ENCRYPT_METHOD)' /etc/login.defs; echo; cat /etc/security/pwquality.conf.d/50-hardening.conf; echo; cat /etc/sudoers.d/10-hardening; echo; echo '--- members of sudo'; getent group sudo
 

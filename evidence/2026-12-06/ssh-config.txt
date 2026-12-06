@@ -1,4 +1,4 @@
-# Collected: 2026-12-06T11:21:31Z
+# Collected: 2026-12-06T14:25:19Z
 # Host: web1
 # Command: sshd -T | grep -Ei '^(permitrootlogin|passwordauthentication|kbdinteractiveauthentication|pubkeyauthentication|authenticationmethods|allowgroups|maxauthtries|ciphers|macs|kexalgorithms|x11forwarding|allowtcpforwarding|loglevel|banner|clientaliveinterval)\b'; echo; echo '--- /etc/ssh/sshd_config.d/00-hardening.conf'; cat /etc/ssh/sshd_config.d/00-hardening.conf
 

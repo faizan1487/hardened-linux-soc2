@@ -1,6 +1,6 @@
 [
   {
-    "timestamp": "2026-12-06T11:19:46.978+0000",
+    "timestamp": "2026-12-06T14:22:09.377+0000",
     "rule": {
       "level": 8,
       "description": "New group added to the system.",
@@ -48,11 +48,11 @@
     "manager": {
       "name": "wazuh"
     },
-    "id": "1796555986.7937946",
-    "full_log": "2026-12-06T11:19:45.971277+00:00 web1 useradd[46330]: new group: name=soc2-intruder, GID=1001",
+    "id": "1796566929.8786406",
+    "full_log": "2026-12-06T14:22:07.055660+00:00 web1 useradd[127172]: new group: name=soc2-intruder, GID=1001",
     "predecoder": {
       "program_name": "useradd",
-      "timestamp": "2026-12-06T11:19:45.971277+00:00"
+      "timestamp": "2026-12-06T14:22:07.055660+00:00"
     },
     "decoder": {
       "name": "useradd"
@@ -60,7 +60,7 @@
     "location": "/var/log/auth.log"
   },
   {
-    "timestamp": "2026-12-06T11:19:46.980+0000",
+    "timestamp": "2026-12-06T14:22:09.380+0000",
     "rule": {
       "level": 8,
       "description": "New user added to the system.",
@@ -119,11 +119,11 @@
     "manager": {
       "name": "wazuh"
     },
-    "id": "1796555986.7938435",
-    "full_log": "2026-12-06T11:19:45.971713+00:00 web1 useradd[46330]: new user: name=soc2-intruder, UID=1001, GID=1001, home=/home/soc2-intruder, shell=/bin/bash, from=none",
+    "id": "1796566929.8786896",
+    "full_log": "2026-12-06T14:22:07.055728+00:00 web1 useradd[127172]: new user: name=soc2-intruder, UID=1001, GID=1001, home=/home/soc2-intruder, shell=/bin/bash, from=none",
     "predecoder": {
       "program_name": "useradd",
-      "timestamp": "2026-12-06T11:19:45.971713+00:00"
+      "timestamp": "2026-12-06T14:22:07.055728+00:00"
     },
     "decoder": {
       "parent": "useradd",
@@ -139,10 +139,10 @@
     "location": "/var/log/auth.log"
   },
   {
-    "timestamp": "2026-12-06T11:19:47.077+0000",
+    "timestamp": "2026-12-06T14:22:09.477+0000",
     "rule": {
       "level": 10,
-      "description": "auditd: account database changed (/etc/group) by /usr/sbin/useradd",
+      "description": "auditd: account database changed (/etc/group) by useradd (/usr/sbin/useradd)",
       "id": "100100",
       "firedtimes": 1,
       "mail": false,
@@ -166,8 +166,8 @@
     "manager": {
       "name": "wazuh"
     },
-    "id": "1796555987.7959705",
-    "full_log": "type=SYSCALL msg=audit(1796555985.954:3177): arch=c00000b7 syscall=56 success=yes exit=5 a0=ffffffffffffff9c a1=b02a9ac709d0 a2=8902 a3=0 items=1 ppid=46328 pid=46330 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=16 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796555985.954:3177): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796555985.954:3177): item=0 name=\"/etc/group\" inode=25978 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796555985.954:3177): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
+    "id": "1796566929.8798867",
+    "full_log": "type=SYSCALL msg=audit(1796566927.006:4232): arch=c00000b7 syscall=56 success=yes exit=5 a0=ffffffffffffff9c a1=b4465b6409d0 a2=8902 a3=0 items=1 ppid=127170 pid=127172 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=77 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566927.006:4232): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566927.006:4232): item=0 name=\"/etc/group\" inode=7621 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796566927.006:4232): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
     "decoder": {
       "parent": "auditd",
       "name": "auditd"
@@ -175,13 +175,13 @@
     "data": {
       "audit": {
         "type": "SYSCALL",
-        "id": "3177",
+        "id": "4232",
         "arch": "c00000b7",
         "syscall": "56",
         "success": "yes",
         "exit": "5",
-        "ppid": "46328",
-        "pid": "46330",
+        "ppid": "127170",
+        "pid": "127172",
         "auid": "1000",
         "uid": "0",
         "gid": "0",
@@ -192,25 +192,26 @@
         "sgid": "0",
         "fsgid": "0",
         "tty": "(none)",
-        "session": "16",
+        "session": "77",
         "command": "useradd",
         "exe": "/usr/sbin/useradd",
         "key": "identity",
         "cwd": "/home/ubuntu",
         "file": {
           "name": "/etc/group",
-          "inode": "25978",
+          "inode": "7621",
           "mode": "0100644"
-        }
+        },
+        "changed_file": "/etc/group"
       }
     },
     "location": "/var/log/audit/audit.log"
   },
   {
-    "timestamp": "2026-12-06T11:19:47.085+0000",
+    "timestamp": "2026-12-06T14:22:09.482+0000",
     "rule": {
       "level": 10,
-      "description": "auditd: account database changed (/etc/gshadow) by /usr/sbin/useradd",
+      "description": "auditd: account database changed (/etc/gshadow) by useradd (/usr/sbin/useradd)",
       "id": "100100",
       "firedtimes": 2,
       "mail": false,
@@ -234,8 +235,8 @@
     "manager": {
       "name": "wazuh"
     },
-    "id": "1796555987.7967302",
-    "full_log": "type=SYSCALL msg=audit(1796555985.957:3181): arch=c00000b7 syscall=56 success=yes exit=6 a0=ffffffffffffff9c a1=b02a9ac70e20 a2=8902 a3=0 items=1 ppid=46328 pid=46330 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=16 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796555985.957:3181): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796555985.957:3181): item=0 name=\"/etc/gshadow\" inode=26265 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PROCTITLE msg=audit(1796555985.957:3181): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
+    "id": "1796566929.8806678",
+    "full_log": "type=SYSCALL msg=audit(1796566927.012:4236): arch=c00000b7 syscall=56 success=yes exit=6 a0=ffffffffffffff9c a1=b4465b640e20 a2=8902 a3=0 items=1 ppid=127170 pid=127172 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=77 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566927.012:4236): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566927.012:4236): item=0 name=\"/etc/gshadow\" inode=7622 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PROCTITLE msg=audit(1796566927.012:4236): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
     "decoder": {
       "parent": "auditd",
       "name": "auditd"
@@ -243,13 +244,13 @@
     "data": {
       "audit": {
         "type": "SYSCALL",
-        "id": "3181",
+        "id": "4236",
         "arch": "c00000b7",
         "syscall": "56",
         "success": "yes",
         "exit": "6",
-        "ppid": "46328",
-        "pid": "46330",
+        "ppid": "127170",
+        "pid": "127172",
         "auid": "1000",
         "uid": "0",
         "gid": "0",
@@ -260,25 +261,26 @@
         "sgid": "0",
         "fsgid": "0",
         "tty": "(none)",
-        "session": "16",
+        "session": "77",
         "command": "useradd",
         "exe": "/usr/sbin/useradd",
         "key": "identity",
         "cwd": "/home/ubuntu",
         "file": {
           "name": "/etc/gshadow",
-          "inode": "26265",
+          "inode": "7622",
           "mode": "0100640"
-        }
+        },
+        "changed_file": "/etc/gshadow"
       }
     },
     "location": "/var/log/audit/audit.log"
   },
   {
-    "timestamp": "2026-12-06T11:19:47.099+0000",
+    "timestamp": "2026-12-06T14:22:09.497+0000",
     "rule": {
       "level": 10,
-      "description": "auditd: account database changed (/etc/passwd) by /usr/sbin/useradd",
+      "description": "auditd: account database changed (/etc/passwd) by useradd (/usr/sbin/useradd)",
       "id": "100100",
       "firedtimes": 3,
       "mail": false,
@@ -302,8 +304,8 @@
     "manager": {
       "name": "wazuh"
     },
-    "id": "1796555987.7980609",
-    "full_log": "type=SYSCALL msg=audit(1796555985.960:3188): arch=c00000b7 syscall=56 success=yes exit=5 a0=ffffffffffffff9c a1=b02a9ac70580 a2=8902 a3=0 items=1 ppid=46328 pid=46330 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=16 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796555985.960:3188): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796555985.960:3188): item=0 name=\"/etc/passwd\" inode=31167 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796555985.960:3188): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
+    "id": "1796566929.8820349",
+    "full_log": "type=SYSCALL msg=audit(1796566927.027:4243): arch=c00000b7 syscall=56 success=yes exit=5 a0=ffffffffffffff9c a1=b4465b640580 a2=8902 a3=0 items=1 ppid=127170 pid=127172 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=77 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566927.027:4243): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566927.027:4243): item=0 name=\"/etc/passwd\" inode=1321 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796566927.027:4243): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
     "decoder": {
       "parent": "auditd",
       "name": "auditd"
@@ -311,13 +313,13 @@
     "data": {
       "audit": {
         "type": "SYSCALL",
-        "id": "3188",
+        "id": "4243",
         "arch": "c00000b7",
         "syscall": "56",
         "success": "yes",
         "exit": "5",
-        "ppid": "46328",
-        "pid": "46330",
+        "ppid": "127170",
+        "pid": "127172",
         "auid": "1000",
         "uid": "0",
         "gid": "0",
@@ -328,25 +330,26 @@
         "sgid": "0",
         "fsgid": "0",
         "tty": "(none)",
-        "session": "16",
+        "session": "77",
         "command": "useradd",
         "exe": "/usr/sbin/useradd",
         "key": "identity",
         "cwd": "/home/ubuntu",
         "file": {
           "name": "/etc/passwd",
-          "inode": "31167",
+          "inode": "1321",
           "mode": "0100644"
-        }
+        },
+        "changed_file": "/etc/passwd"
       }
     },
     "location": "/var/log/audit/audit.log"
   },
   {
-    "timestamp": "2026-12-06T11:19:47.107+0000",
+    "timestamp": "2026-12-06T14:22:09.505+0000",
     "rule": {
       "level": 10,
-      "description": "auditd: account database changed (/etc/group) by /usr/sbin/useradd",
+      "description": "auditd: account database changed (/etc/group) by useradd (/usr/sbin/useradd)",
       "id": "100100",
       "firedtimes": 4,
       "mail": false,
@@ -370,8 +373,8 @@
     "manager": {
       "name": "wazuh"
     },
-    "id": "1796555987.7988189",
-    "full_log": "type=SYSCALL msg=audit(1796555985.961:3192): arch=c00000b7 syscall=56 success=yes exit=6 a0=ffffffffffffff9c a1=b02a9ac709d0 a2=8902 a3=0 items=1 ppid=46328 pid=46330 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=16 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796555985.961:3192): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796555985.961:3192): item=0 name=\"/etc/group\" inode=25978 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796555985.961:3192): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
+    "id": "1796566929.8828138",
+    "full_log": "type=SYSCALL msg=audit(1796566927.031:4247): arch=c00000b7 syscall=56 success=yes exit=6 a0=ffffffffffffff9c a1=b4465b6409d0 a2=8902 a3=0 items=1 ppid=127170 pid=127172 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=77 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566927.031:4247): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566927.031:4247): item=0 name=\"/etc/group\" inode=7621 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796566927.031:4247): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
     "decoder": {
       "parent": "auditd",
       "name": "auditd"
@@ -379,13 +382,13 @@
     "data": {
       "audit": {
         "type": "SYSCALL",
-        "id": "3192",
+        "id": "4247",
         "arch": "c00000b7",
         "syscall": "56",
         "success": "yes",
         "exit": "6",
-        "ppid": "46328",
-        "pid": "46330",
+        "ppid": "127170",
+        "pid": "127172",
         "auid": "1000",
         "uid": "0",
         "gid": "0",
@@ -396,25 +399,26 @@
         "sgid": "0",
         "fsgid": "0",
         "tty": "(none)",
-        "session": "16",
+        "session": "77",
         "command": "useradd",
         "exe": "/usr/sbin/useradd",
         "key": "identity",
         "cwd": "/home/ubuntu",
         "file": {
           "name": "/etc/group",
-          "inode": "25978",
+          "inode": "7621",
           "mode": "0100644"
-        }
+        },
+        "changed_file": "/etc/group"
       }
     },
     "location": "/var/log/audit/audit.log"
   },
   {
-    "timestamp": "2026-12-06T11:19:47.116+0000",
+    "timestamp": "2026-12-06T14:22:09.513+0000",
     "rule": {
       "level": 10,
-      "description": "auditd: account database changed (/etc/gshadow) by /usr/sbin/useradd",
+      "description": "auditd: account database changed (/etc/gshadow) by useradd (/usr/sbin/useradd)",
       "id": "100100",
       "firedtimes": 5,
       "mail": false,
@@ -438,8 +442,8 @@
     "manager": {
       "name": "wazuh"
     },
-    "id": "1796555987.7995786",
-    "full_log": "type=SYSCALL msg=audit(1796555985.963:3196): arch=c00000b7 syscall=56 success=yes exit=7 a0=ffffffffffffff9c a1=b02a9ac70e20 a2=8902 a3=0 items=1 ppid=46328 pid=46330 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=16 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796555985.963:3196): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796555985.963:3196): item=0 name=\"/etc/gshadow\" inode=26265 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PROCTITLE msg=audit(1796555985.963:3196): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
+    "id": "1796566929.8835949",
+    "full_log": "type=SYSCALL msg=audit(1796566927.036:4251): arch=c00000b7 syscall=56 success=yes exit=7 a0=ffffffffffffff9c a1=b4465b640e20 a2=8902 a3=0 items=1 ppid=127170 pid=127172 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=77 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566927.036:4251): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566927.036:4251): item=0 name=\"/etc/gshadow\" inode=7622 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PROCTITLE msg=audit(1796566927.036:4251): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
     "decoder": {
       "parent": "auditd",
       "name": "auditd"
@@ -447,13 +451,13 @@
     "data": {
       "audit": {
         "type": "SYSCALL",
-        "id": "3196",
+        "id": "4251",
         "arch": "c00000b7",
         "syscall": "56",
         "success": "yes",
         "exit": "7",
-        "ppid": "46328",
-        "pid": "46330",
+        "ppid": "127170",
+        "pid": "127172",
         "auid": "1000",
         "uid": "0",
         "gid": "0",
@@ -464,25 +468,26 @@
         "sgid": "0",
         "fsgid": "0",
         "tty": "(none)",
-        "session": "16",
+        "session": "77",
         "command": "useradd",
         "exe": "/usr/sbin/useradd",
         "key": "identity",
         "cwd": "/home/ubuntu",
         "file": {
           "name": "/etc/gshadow",
-          "inode": "26265",
+          "inode": "7622",
           "mode": "0100640"
-        }
+        },
+        "changed_file": "/etc/gshadow"
       }
     },
     "location": "/var/log/audit/audit.log"
   },
   {
-    "timestamp": "2026-12-06T11:19:47.141+0000",
+    "timestamp": "2026-12-06T14:22:09.538+0000",
     "rule": {
       "level": 10,
-      "description": "auditd: account database changed (/etc/shadow) by /usr/sbin/useradd",
+      "description": "auditd: account database changed (/etc/shadow) by useradd (/usr/sbin/useradd)",
       "id": "100100",
       "firedtimes": 6,
       "mail": false,
@@ -506,8 +511,8 @@
     "manager": {
       "name": "wazuh"
     },
-    "id": "1796555987.8018528",
-    "full_log": "type=SYSCALL msg=audit(1796555985.970:3208): arch=c00000b7 syscall=56 success=yes exit=10 a0=ffffffffffffff9c a1=b02a9ac70130 a2=8902 a3=0 items=1 ppid=46328 pid=46330 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=16 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796555985.970:3208): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796555985.970:3208): item=0 name=\"/etc/shadow\" inode=25973 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PROCTITLE msg=audit(1796555985.970:3208): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
+    "id": "1796566929.8859349",
+    "full_log": "type=SYSCALL msg=audit(1796566927.051:4263): arch=c00000b7 syscall=56 success=yes exit=10 a0=ffffffffffffff9c a1=b4465b640130 a2=8902 a3=0 items=1 ppid=127170 pid=127172 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=77 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566927.051:4263): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566927.051:4263): item=0 name=\"/etc/shadow\" inode=7618 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PROCTITLE msg=audit(1796566927.051:4263): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
     "decoder": {
       "parent": "auditd",
       "name": "auditd"
@@ -515,13 +520,13 @@
     "data": {
       "audit": {
         "type": "SYSCALL",
-        "id": "3208",
+        "id": "4263",
         "arch": "c00000b7",
         "syscall": "56",
         "success": "yes",
         "exit": "10",
-        "ppid": "46328",
-        "pid": "46330",
+        "ppid": "127170",
+        "pid": "127172",
         "auid": "1000",
         "uid": "0",
         "gid": "0",
@@ -532,25 +537,26 @@
         "sgid": "0",
         "fsgid": "0",
         "tty": "(none)",
-        "session": "16",
+        "session": "77",
         "command": "useradd",
         "exe": "/usr/sbin/useradd",
         "key": "identity",
         "cwd": "/home/ubuntu",
         "file": {
           "name": "/etc/shadow",
-          "inode": "25973",
+          "inode": "7618",
           "mode": "0100640"
-        }
+        },
+        "changed_file": "/etc/shadow"
       }
     },
     "location": "/var/log/audit/audit.log"
   },
   {
-    "timestamp": "2026-12-06T11:19:47.164+0000",
+    "timestamp": "2026-12-06T14:22:09.561+0000",
     "rule": {
       "level": 10,
-      "description": "auditd: account database changed (/etc/) by /usr/sbin/useradd",
+      "description": "auditd: account database changed (/etc/passwd) by useradd (/usr/sbin/useradd)",
       "id": "100100",
       "firedtimes": 7,
       "mail": false,
@@ -574,8 +580,8 @@
     "manager": {
       "name": "wazuh"
     },
-    "id": "1796555987.8030199",
-    "full_log": "type=SYSCALL msg=audit(1796555985.974:3219): arch=c00000b7 syscall=38 success=yes exit=0 a0=ffffffffffffff9c a1=ffffd299f038 a2=ffffffffffffff9c a3=b02a9ac70580 items=5 ppid=46328 pid=46330 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=16 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=renameat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796555985.974:3219): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796555985.974:3219): item=0 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796555985.974:3219): item=1 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796555985.974:3219): item=2 name=\"/etc/passwd+\" inode=7625 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796555985.974:3219): item=3 name=\"/etc/passwd\" inode=31167 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796555985.974:3219): item=4 name=\"/etc/passwd\" inode=7625 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796555985.974:3219): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
+    "id": "1796566929.8871204",
+    "full_log": "type=SYSCALL msg=audit(1796566927.069:4274): arch=c00000b7 syscall=38 success=yes exit=0 a0=ffffffffffffff9c a1=ffffd12f13c8 a2=ffffffffffffff9c a3=b4465b640580 items=5 ppid=127170 pid=127172 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=77 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=renameat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566927.069:4274): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566927.069:4274): item=0 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.069:4274): item=1 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.069:4274): item=2 name=\"/etc/passwd+\" inode=30994 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.069:4274): item=3 name=\"/etc/passwd\" inode=1321 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.069:4274): item=4 name=\"/etc/passwd\" inode=30994 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796566927.069:4274): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
     "decoder": {
       "parent": "auditd",
       "name": "auditd"
@@ -583,13 +589,13 @@
     "data": {
       "audit": {
         "type": "SYSCALL",
-        "id": "3219",
+        "id": "4274",
         "arch": "c00000b7",
         "syscall": "38",
         "success": "yes",
         "exit": "0",
-        "ppid": "46328",
-        "pid": "46330",
+        "ppid": "127170",
+        "pid": "127172",
         "auid": "1000",
         "uid": "0",
         "gid": "0",
@@ -600,7 +606,7 @@
         "sgid": "0",
         "fsgid": "0",
         "tty": "(none)",
-        "session": "16",
+        "session": "77",
         "command": "useradd",
         "exe": "/usr/sbin/useradd",
         "key": "identity",
@@ -614,16 +620,17 @@
           "name": "/etc/",
           "inode": "38",
           "mode": "040755"
-        }
+        },
+        "changed_file": "/etc/passwd"
       }
     },
     "location": "/var/log/audit/audit.log"
   },
   {
-    "timestamp": "2026-12-06T11:19:47.178+0000",
+    "timestamp": "2026-12-06T14:22:09.576+0000",
     "rule": {
       "level": 10,
-      "description": "auditd: account database changed (/etc/) by /usr/sbin/useradd",
+      "description": "auditd: account database changed (/etc/shadow) by useradd (/usr/sbin/useradd)",
       "id": "100100",
       "firedtimes": 8,
       "mail": false,
@@ -647,8 +654,8 @@
     "manager": {
       "name": "wazuh"
     },
-    "id": "1796555987.8042822",
-    "full_log": "type=SYSCALL msg=audit(1796555985.978:3226): arch=c00000b7 syscall=38 success=yes exit=0 a0=ffffffffffffff9c a1=ffffd299f038 a2=ffffffffffffff9c a3=b02a9ac70130 items=5 ppid=46328 pid=46330 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=16 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=renameat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796555985.978:3226): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796555985.978:3226): item=0 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796555985.978:3226): item=1 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796555985.978:3226): item=2 name=\"/etc/shadow+\" inode=7626 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PATH msg=audit(1796555985.978:3226): item=3 name=\"/etc/shadow\" inode=25973 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PATH msg=audit(1796555985.978:3226): item=4 name=\"/etc/shadow\" inode=7626 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PROCTITLE msg=audit(1796555985.978:3226): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
+    "id": "1796566929.8884014",
+    "full_log": "type=SYSCALL msg=audit(1796566927.079:4281): arch=c00000b7 syscall=38 success=yes exit=0 a0=ffffffffffffff9c a1=ffffd12f13c8 a2=ffffffffffffff9c a3=b4465b640130 items=5 ppid=127170 pid=127172 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=77 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=renameat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566927.079:4281): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566927.079:4281): item=0 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.079:4281): item=1 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.079:4281): item=2 name=\"/etc/shadow+\" inode=1321 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PATH msg=audit(1796566927.079:4281): item=3 name=\"/etc/shadow\" inode=7618 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PATH msg=audit(1796566927.079:4281): item=4 name=\"/etc/shadow\" inode=1321 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PROCTITLE msg=audit(1796566927.079:4281): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
     "decoder": {
       "parent": "auditd",
       "name": "auditd"
@@ -656,13 +663,13 @@
     "data": {
       "audit": {
         "type": "SYSCALL",
-        "id": "3226",
+        "id": "4281",
         "arch": "c00000b7",
         "syscall": "38",
         "success": "yes",
         "exit": "0",
-        "ppid": "46328",
-        "pid": "46330",
+        "ppid": "127170",
+        "pid": "127172",
         "auid": "1000",
         "uid": "0",
         "gid": "0",
@@ -673,7 +680,7 @@
         "sgid": "0",
         "fsgid": "0",
         "tty": "(none)",
-        "session": "16",
+        "session": "77",
         "command": "useradd",
         "exe": "/usr/sbin/useradd",
         "key": "identity",
@@ -687,16 +694,17 @@
           "name": "/etc/",
           "inode": "38",
           "mode": "040755"
-        }
+        },
+        "changed_file": "/etc/shadow"
       }
     },
     "location": "/var/log/audit/audit.log"
   },
   {
-    "timestamp": "2026-12-06T11:19:47.197+0000",
+    "timestamp": "2026-12-06T14:22:09.590+0000",
     "rule": {
       "level": 10,
-      "description": "auditd: account database changed (/etc/) by /usr/sbin/useradd",
+      "description": "auditd: account database changed (/etc/group) by useradd (/usr/sbin/useradd)",
       "id": "100100",
       "firedtimes": 9,
       "mail": false,
@@ -720,8 +728,8 @@
     "manager": {
       "name": "wazuh"
     },
-    "id": "1796555987.8055434",
-    "full_log": "type=SYSCALL msg=audit(1796555985.982:3233): arch=c00000b7 syscall=38 success=yes exit=0 a0=ffffffffffffff9c a1=ffffd299f008 a2=ffffffffffffff9c a3=b02a9ac709d0 items=5 ppid=46328 pid=46330 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=16 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=renameat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796555985.982:3233): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796555985.982:3233): item=0 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796555985.982:3233): item=1 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796555985.982:3233): item=2 name=\"/etc/group+\" inode=7627 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796555985.982:3233): item=3 name=\"/etc/group\" inode=25978 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796555985.982:3233): item=4 name=\"/etc/group\" inode=7627 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796555985.982:3233): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
+    "id": "1796566929.8896809",
+    "full_log": "type=SYSCALL msg=audit(1796566927.083:4288): arch=c00000b7 syscall=38 success=yes exit=0 a0=ffffffffffffff9c a1=ffffd12f1398 a2=ffffffffffffff9c a3=b4465b6409d0 items=5 ppid=127170 pid=127172 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=77 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=renameat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566927.083:4288): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566927.083:4288): item=0 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.083:4288): item=1 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.083:4288): item=2 name=\"/etc/group+\" inode=7618 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.083:4288): item=3 name=\"/etc/group\" inode=7621 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.083:4288): item=4 name=\"/etc/group\" inode=7618 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796566927.083:4288): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
     "decoder": {
       "parent": "auditd",
       "name": "auditd"
@@ -729,13 +737,13 @@
     "data": {
       "audit": {
         "type": "SYSCALL",
-        "id": "3233",
+        "id": "4288",
         "arch": "c00000b7",
         "syscall": "38",
         "success": "yes",
         "exit": "0",
-        "ppid": "46328",
-        "pid": "46330",
+        "ppid": "127170",
+        "pid": "127172",
         "auid": "1000",
         "uid": "0",
         "gid": "0",
@@ -746,7 +754,7 @@
         "sgid": "0",
         "fsgid": "0",
         "tty": "(none)",
-        "session": "16",
+        "session": "77",
         "command": "useradd",
         "exe": "/usr/sbin/useradd",
         "key": "identity",
@@ -760,16 +768,17 @@
           "name": "/etc/",
           "inode": "38",
           "mode": "040755"
-        }
+        },
+        "changed_file": "/etc/group"
       }
     },
     "location": "/var/log/audit/audit.log"
   },
   {
-    "timestamp": "2026-12-06T11:19:47.207+0000",
+    "timestamp": "2026-12-06T14:22:09.604+0000",
     "rule": {
       "level": 10,
-      "description": "auditd: account database changed (/etc/) by /usr/sbin/useradd",
+      "description": "auditd: account database changed (/etc/gshadow) by useradd (/usr/sbin/useradd)",
       "id": "100100",
       "firedtimes": 10,
       "mail": false,
@@ -793,8 +802,8 @@
     "manager": {
       "name": "wazuh"
     },
-    "id": "1796555987.8068054",
-    "full_log": "type=SYSCALL msg=audit(1796555985.986:3240): arch=c00000b7 syscall=38 success=yes exit=0 a0=ffffffffffffff9c a1=ffffd299f008 a2=ffffffffffffff9c a3=b02a9ac70e20 items=5 ppid=46328 pid=46330 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=16 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=renameat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796555985.986:3240): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796555985.986:3240): item=0 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796555985.986:3240): item=1 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796555985.986:3240): item=2 name=\"/etc/gshadow+\" inode=7628 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PATH msg=audit(1796555985.986:3240): item=3 name=\"/etc/gshadow\" inode=26265 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PATH msg=audit(1796555985.986:3240): item=4 name=\"/etc/gshadow\" inode=7628 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PROCTITLE msg=audit(1796555985.986:3240): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
+    "id": "1796566929.8909614",
+    "full_log": "type=SYSCALL msg=audit(1796566927.093:4295): arch=c00000b7 syscall=38 success=yes exit=0 a0=ffffffffffffff9c a1=ffffd12f1398 a2=ffffffffffffff9c a3=b4465b640e20 items=5 ppid=127170 pid=127172 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=77 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=renameat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566927.093:4295): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566927.093:4295): item=0 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.093:4295): item=1 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.093:4295): item=2 name=\"/etc/gshadow+\" inode=7621 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PATH msg=audit(1796566927.093:4295): item=3 name=\"/etc/gshadow\" inode=7622 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PATH msg=audit(1796566927.093:4295): item=4 name=\"/etc/gshadow\" inode=7621 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PROCTITLE msg=audit(1796566927.093:4295): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
     "decoder": {
       "parent": "auditd",
       "name": "auditd"
@@ -802,13 +811,13 @@
     "data": {
       "audit": {
         "type": "SYSCALL",
-        "id": "3240",
+        "id": "4295",
         "arch": "c00000b7",
         "syscall": "38",
         "success": "yes",
         "exit": "0",
-        "ppid": "46328",
-        "pid": "46330",
+        "ppid": "127170",
+        "pid": "127172",
         "auid": "1000",
         "uid": "0",
         "gid": "0",
@@ -819,7 +828,7 @@
         "sgid": "0",
         "fsgid": "0",
         "tty": "(none)",
-        "session": "16",
+        "session": "77",
         "command": "useradd",
         "exe": "/usr/sbin/useradd",
         "key": "identity",
@@ -833,7 +842,8 @@
           "name": "/etc/",
           "inode": "38",
           "mode": "040755"
-        }
+        },
+        "changed_file": "/etc/gshadow"
       }
     },
     "location": "/var/log/audit/audit.log"

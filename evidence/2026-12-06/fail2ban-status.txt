@@ -1,4 +1,4 @@
-# Collected: 2026-12-06T11:21:31Z
+# Collected: 2026-12-06T14:25:19Z
 # Host: web1
 # Command: fail2ban-client status; echo; fail2ban-client status sshd; echo; cat /etc/fail2ban/jail.d/sshd.local
 
@@ -8,7 +8,7 @@ Status
 
 Status for the jail: sshd
 |- Filter
-|  |- Currently failed:	1
+|  |- Currently failed:	0
 |  |- Total failed:	6
 |  `- Journal matches:	_SYSTEMD_UNIT=sshd.service + _COMM=sshd
 `- Actions

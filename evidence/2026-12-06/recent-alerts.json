@@ -108910,5 +108910,5796 @@
       }
     },
     "location": "sca"
+  },
+  {
+    "timestamp": "2026-12-06T14:21:00.109+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: sudo rules changed (/etc/sudoers.d/zz-audit-check) by touch (/usr/bin/touch)",
+      "id": "100101",
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_privilege"
+      ],
+      "tsc": [
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566860.8705236",
+    "full_log": "type=SYSCALL msg=audit(1796566858.824:4183): arch=c00000b7 syscall=56 success=yes exit=3 a0=ffffffffffffff9c a1=ffffd9043d2f a2=941 a3=1b6 items=2 ppid=127010 pid=127011 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=75 comm=\"touch\" exe=\"/usr/bin/touch\" subj=unconfined key=\"scope\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566858.824:4183): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566858.824:4183): item=0 name=\"/etc/sudoers.d/\" inode=1273 dev=08:01 mode=040750 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566858.824:4183): item=1 name=\"/etc/sudoers.d/zz-audit-check\" inode=7628 dev=08:01 mode=0100640 ouid=0 ogid=0 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796566858.824:4183): proctitle=746F756368002F6574632F7375646F6572732E642F7A7A2D61756469742D636865636B",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4183",
+        "arch": "c00000b7",
+        "syscall": "56",
+        "success": "yes",
+        "exit": "3",
+        "ppid": "127010",
+        "pid": "127011",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "75",
+        "command": "touch",
+        "exe": "/usr/bin/touch",
+        "key": "scope",
+        "cwd": "/home/ubuntu",
+        "directory": {
+          "name": "/etc/sudoers.d/",
+          "inode": "1273",
+          "mode": "040750"
+        },
+        "file": {
+          "name": "/etc/sudoers.d/zz-audit-check",
+          "inode": "7628",
+          "mode": "0100640"
+        },
+        "changed_file": "/etc/sudoers.d/zz-audit-check"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:21:00.112+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: sudo rules changed (/etc/sudoers.d/zz-audit-check) by chmod (/usr/bin/chmod)",
+      "id": "100101",
+      "firedtimes": 2,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_privilege"
+      ],
+      "tsc": [
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566860.8707232",
+    "full_log": "type=SYSCALL msg=audit(1796566858.829:4184): arch=c00000b7 syscall=53 success=yes exit=0 a0=ffffffffffffff9c a1=aad18d90c170 a2=120 a3=0 items=1 ppid=127010 pid=127012 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=75 comm=\"chmod\" exe=\"/usr/bin/chmod\" subj=unconfined key=\"scope\"\u001dARCH=aarch64 SYSCALL=fchmodat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566858.829:4184): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566858.829:4184): item=0 name=\"/etc/sudoers.d/zz-audit-check\" inode=7628 dev=08:01 mode=0100640 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796566858.829:4184): proctitle=63686D6F640030343430002F6574632F7375646F6572732E642F7A7A2D61756469742D636865636B",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4184",
+        "arch": "c00000b7",
+        "syscall": "53",
+        "success": "yes",
+        "exit": "0",
+        "ppid": "127010",
+        "pid": "127012",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "75",
+        "command": "chmod",
+        "exe": "/usr/bin/chmod",
+        "key": "scope",
+        "cwd": "/home/ubuntu",
+        "file": {
+          "name": "/etc/sudoers.d/zz-audit-check",
+          "inode": "7628",
+          "mode": "0100640"
+        },
+        "changed_file": "/etc/sudoers.d/zz-audit-check"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:21:00.114+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: sudo rules changed () by rm (/usr/bin/rm)",
+      "id": "100101",
+      "firedtimes": 3,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_privilege"
+      ],
+      "tsc": [
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566860.8708921",
+    "full_log": "type=SYSCALL msg=audit(1796566858.835:4185): arch=c00000b7 syscall=35 success=yes exit=0 a0=ffffff9c a1=af285b0eb140 a2=0 a3=0 items=2 ppid=127010 pid=127013 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=75 comm=\"rm\" exe=\"/usr/bin/rm\" subj=unconfined key=\"scope\"\u001dARCH=aarch64 SYSCALL=unlinkat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566858.835:4185): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566858.835:4185): item=0 name=\"/etc/sudoers.d/\" inode=1273 dev=08:01 mode=040750 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566858.835:4185): item=1 name=\"/etc/sudoers.d/zz-audit-check\" inode=7628 dev=08:01 mode=0100440 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796566858.835:4185): proctitle=726D002D66002F6574632F7375646F6572732E642F7A7A2D61756469742D636865636B",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4185",
+        "arch": "c00000b7",
+        "syscall": "35",
+        "success": "yes",
+        "exit": "0",
+        "ppid": "127010",
+        "pid": "127013",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "75",
+        "command": "rm",
+        "exe": "/usr/bin/rm",
+        "key": "scope",
+        "cwd": "/home/ubuntu",
+        "directory": {
+          "name": "/etc/sudoers.d/",
+          "inode": "1273",
+          "mode": "040750"
+        },
+        "file": {
+          "name": "/etc/sudoers.d/zz-audit-check",
+          "inode": "7628",
+          "mode": "0100440"
+        }
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:21:00.116+0000",
+    "rule": {
+      "level": 8,
+      "description": "auditd: SSH server configuration changed (/etc/ssh/sshd_config.d/zz-audit-check.conf) by touch (/usr/bin/touch)",
+      "id": "100103",
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_config"
+      ],
+      "tsc": [
+        "CC7.1",
+        "CC8.1"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566860.8710810",
+    "full_log": "type=SYSCALL msg=audit(1796566858.835:4186): arch=c00000b7 syscall=56 success=yes exit=3 a0=ffffffffffffff9c a1=ffffef286d22 a2=941 a3=1b6 items=2 ppid=127010 pid=127014 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=75 comm=\"touch\" exe=\"/usr/bin/touch\" subj=unconfined key=\"sshd_config\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566858.835:4186): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566858.835:4186): item=0 name=\"/etc/ssh/sshd_config.d/\" inode=1339 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566858.835:4186): item=1 name=\"/etc/ssh/sshd_config.d/zz-audit-check.conf\" inode=7628 dev=08:01 mode=0100640 ouid=0 ogid=0 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796566858.835:4186): proctitle=746F756368002F6574632F7373682F737368645F636F6E6669672E642F7A7A2D61756469742D636865636B2E636F6E66",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4186",
+        "arch": "c00000b7",
+        "syscall": "56",
+        "success": "yes",
+        "exit": "3",
+        "ppid": "127010",
+        "pid": "127014",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "75",
+        "command": "touch",
+        "exe": "/usr/bin/touch",
+        "key": "sshd_config",
+        "cwd": "/home/ubuntu",
+        "directory": {
+          "name": "/etc/ssh/sshd_config.d/",
+          "inode": "1339",
+          "mode": "040755"
+        },
+        "file": {
+          "name": "/etc/ssh/sshd_config.d/zz-audit-check.conf",
+          "inode": "7628",
+          "mode": "0100640"
+        },
+        "changed_file": "/etc/ssh/sshd_config.d/zz-audit-check.conf"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:21:00.117+0000",
+    "rule": {
+      "level": 8,
+      "description": "auditd: SSH server configuration changed () by rm (/usr/bin/rm)",
+      "id": "100103",
+      "firedtimes": 2,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_config"
+      ],
+      "tsc": [
+        "CC7.1",
+        "CC8.1"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566860.8712922",
+    "full_log": "type=SYSCALL msg=audit(1796566858.838:4187): arch=c00000b7 syscall=35 success=yes exit=0 a0=ffffff9c a1=b0c02c7ea140 a2=0 a3=0 items=2 ppid=127010 pid=127015 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=75 comm=\"rm\" exe=\"/usr/bin/rm\" subj=unconfined key=\"sshd_config\"\u001dARCH=aarch64 SYSCALL=unlinkat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566858.838:4187): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566858.838:4187): item=0 name=\"/etc/ssh/sshd_config.d/\" inode=1339 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566858.838:4187): item=1 name=\"/etc/ssh/sshd_config.d/zz-audit-check.conf\" inode=7628 dev=08:01 mode=0100640 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796566858.838:4187): proctitle=726D002D66002F6574632F7373682F737368645F636F6E6669672E642F7A7A2D61756469742D636865636B2E636F6E66",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4187",
+        "arch": "c00000b7",
+        "syscall": "35",
+        "success": "yes",
+        "exit": "0",
+        "ppid": "127010",
+        "pid": "127015",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "75",
+        "command": "rm",
+        "exe": "/usr/bin/rm",
+        "key": "sshd_config",
+        "cwd": "/home/ubuntu",
+        "directory": {
+          "name": "/etc/ssh/sshd_config.d/",
+          "inode": "1339",
+          "mode": "040755"
+        },
+        "file": {
+          "name": "/etc/ssh/sshd_config.d/zz-audit-check.conf",
+          "inode": "7628",
+          "mode": "0100640"
+        }
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:21:00.121+0000",
+    "rule": {
+      "level": 5,
+      "description": "auditd: system time or timezone changed by date (/usr/bin/date)",
+      "id": "100104",
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_config"
+      ],
+      "tsc": [
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566860.8714901",
+    "full_log": "type=SYSCALL msg=audit(1796566858.842:4188): arch=c00000b7 syscall=112 success=yes exit=0 a0=0 a1=ffffd23534c0 a2=3b9ac9ff a3=0 items=0 ppid=127010 pid=127017 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=75 comm=\"date\" exe=\"/usr/bin/date\" subj=unconfined key=\"time_change\"\u001dARCH=aarch64 SYSCALL=clock_settime AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=TIME_INJOFFSET msg=audit(1796566858.842:4188): sec=-1 nsec=155783733 type=PROCTITLE msg=audit(1796566858.842:4188): proctitle=64617465002D73004031373936353636383538",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4188",
+        "arch": "c00000b7",
+        "syscall": "112",
+        "success": "yes",
+        "exit": "0",
+        "ppid": "127010",
+        "pid": "127017",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "75",
+        "command": "date",
+        "exe": "/usr/bin/date",
+        "key": "time_change"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:21:00.121+0000",
+    "rule": {
+      "level": 8,
+      "description": "auditd: kernel module loaded or removed by modprobe (/usr/bin/kmod)",
+      "id": "100105",
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_config"
+      ],
+      "tsc": [
+        "CC6.8",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566860.8716126",
+    "full_log": "type=SYSCALL msg=audit(1796566858.037:4189): arch=c00000b7 syscall=273 success=yes exit=0 a0=3 a1=c20d9980ff70 a2=4 a3=28b52ffd00000000 items=0 ppid=127010 pid=127018 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=75 comm=\"modprobe\" exe=\"/usr/bin/kmod\" subj=unconfined key=\"modules\"\u001dARCH=aarch64 SYSCALL=finit_module AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=KERN_MODULE msg=audit(1796566858.037:4189): name=\"dummy\" type=PROCTITLE msg=audit(1796566858.037:4189): proctitle=6D6F6470726F62650064756D6D79",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4189",
+        "arch": "c00000b7",
+        "syscall": "273",
+        "success": "yes",
+        "exit": "0",
+        "ppid": "127010",
+        "pid": "127018",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "75",
+        "command": "modprobe",
+        "exe": "/usr/bin/kmod",
+        "key": "modules"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:21:00.123+0000",
+    "rule": {
+      "level": 8,
+      "description": "auditd: kernel module loaded or removed by modprobe (/usr/bin/kmod)",
+      "id": "100105",
+      "firedtimes": 2,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_config"
+      ],
+      "tsc": [
+        "CC6.8",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566860.8717350",
+    "full_log": "type=SYSCALL msg=audit(1796566858.178:4190): arch=c00000b7 syscall=106 success=yes exit=0 a0=b913c27afcf8 a1=800 a2=0 a3=0 items=0 ppid=127010 pid=127020 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=75 comm=\"modprobe\" exe=\"/usr/bin/kmod\" subj=unconfined key=\"modules\"\u001dARCH=aarch64 SYSCALL=delete_module AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=KERN_MODULE msg=audit(1796566858.178:4190): name=\"dummy\" type=PROCTITLE msg=audit(1796566858.178:4190): proctitle=6D6F6470726F6265002D720064756D6D79",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4190",
+        "arch": "c00000b7",
+        "syscall": "106",
+        "success": "yes",
+        "exit": "0",
+        "ppid": "127010",
+        "pid": "127020",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "75",
+        "command": "modprobe",
+        "exe": "/usr/bin/kmod",
+        "key": "modules"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:07.923+0000",
+    "rule": {
+      "level": 5,
+      "description": "File added to the system.",
+      "id": "554",
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_added",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566927.8765391",
+    "full_log": "File '/etc/group.lock' added\nMode: realtime\n",
+    "syscheck": {
+      "path": "/etc/group.lock",
+      "mode": "realtime",
+      "size_after": "7",
+      "perm_after": "rw-------",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_after": "5a9ff3b18d47dbd07dcd92d0c44e01a6",
+      "sha1_after": "089617fc68c01ed1881b8b8816eb429b46f839af",
+      "sha256_after": "c7dbf042613bfc27ba1f11ed1f69e5f92fff52ade8cf83fc446b2d2876ffe8eb",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_after": "2026-12-06T14:22:07",
+      "inode_after": 7626,
+      "event": "added"
+    },
+    "decoder": {
+      "name": "syscheck_new_entry"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:07.935+0000",
+    "rule": {
+      "level": 5,
+      "description": "File added to the system.",
+      "id": "554",
+      "firedtimes": 2,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_added",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566927.8766065",
+    "full_log": "File '/etc/gshadow.lock' added\nMode: realtime\n",
+    "syscheck": {
+      "path": "/etc/gshadow.lock",
+      "mode": "realtime",
+      "size_after": "7",
+      "perm_after": "rw-------",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_after": "5a9ff3b18d47dbd07dcd92d0c44e01a6",
+      "sha1_after": "089617fc68c01ed1881b8b8816eb429b46f839af",
+      "sha256_after": "c7dbf042613bfc27ba1f11ed1f69e5f92fff52ade8cf83fc446b2d2876ffe8eb",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_after": "2026-12-06T14:22:07",
+      "inode_after": 8126,
+      "event": "added"
+    },
+    "decoder": {
+      "name": "syscheck_new_entry"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:07.943+0000",
+    "rule": {
+      "level": 5,
+      "description": "File added to the system.",
+      "id": "554",
+      "firedtimes": 3,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_added",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566927.8766741",
+    "full_log": "File '/etc/passwd.lock' added\nMode: realtime\n",
+    "syscheck": {
+      "path": "/etc/passwd.lock",
+      "mode": "realtime",
+      "size_after": "7",
+      "perm_after": "rw-------",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_after": "5a9ff3b18d47dbd07dcd92d0c44e01a6",
+      "sha1_after": "089617fc68c01ed1881b8b8816eb429b46f839af",
+      "sha256_after": "c7dbf042613bfc27ba1f11ed1f69e5f92fff52ade8cf83fc446b2d2876ffe8eb",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_after": "2026-12-06T14:22:07",
+      "inode_after": 6176,
+      "event": "added"
+    },
+    "decoder": {
+      "name": "syscheck_new_entry"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:07.983+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566927.8767416",
+    "full_log": "File '/etc/group' modified\nMode: realtime\nChanged attributes: size,inode,mtime,md5,sha1,sha256\nSize changed from '846' to '882'\nOld modification time was: '1796555993', now it is '1796566927'\nOld inode was: '7621', now it is '7618'\nOld md5sum was: 'f7692a58c1aa17deae29772c4857a494'\nNew md5sum is : '0c8e4e68a0080d5827ba2dd57bf1cac0'\nOld sha1sum was: '0680fe7f32d83b1bb2e129daedf1db887c8e392a'\nNew sha1sum is : 'f6cf8fd5575fffb049bec670c2ac9fa55ca392d7'\nOld sha256sum was: '20abcb72a81fdaab9e584c8dcda6d3ce2c9d246e7ec78a49b80e2176f4f15049'\nNew sha256sum is : '46f2ed205e556d178a0332b081aa531a01e44569bc696d4b1378cdbe25347d00'\n",
+    "syscheck": {
+      "path": "/etc/group",
+      "mode": "realtime",
+      "size_before": "846",
+      "size_after": "882",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_before": "f7692a58c1aa17deae29772c4857a494",
+      "md5_after": "0c8e4e68a0080d5827ba2dd57bf1cac0",
+      "sha1_before": "0680fe7f32d83b1bb2e129daedf1db887c8e392a",
+      "sha1_after": "f6cf8fd5575fffb049bec670c2ac9fa55ca392d7",
+      "sha256_before": "20abcb72a81fdaab9e584c8dcda6d3ce2c9d246e7ec78a49b80e2176f4f15049",
+      "sha256_after": "46f2ed205e556d178a0332b081aa531a01e44569bc696d4b1378cdbe25347d00",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_before": "2026-12-06T11:19:53",
+      "mtime_after": "2026-12-06T14:22:07",
+      "inode_before": 7621,
+      "inode_after": 7618,
+      "diff": "21c21\n< sudo:x:27:ubuntu\n---\n> sudo:x:27:ubuntu,soc2-intruder\n62a63\n> soc2-intruder:x:1001:\n",
+      "changed_attributes": [
+        "size",
+        "inode",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:07.991+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 2,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566927.8768787",
+    "full_log": "File '/etc/group-' modified\nMode: realtime\nChanged attributes: size,mtime,md5,sha1,sha256\nSize changed from '882' to '846'\nOld modification time was: '1796555985', now it is '1796555993'\nOld md5sum was: '0c8e4e68a0080d5827ba2dd57bf1cac0'\nNew md5sum is : 'f7692a58c1aa17deae29772c4857a494'\nOld sha1sum was: 'f6cf8fd5575fffb049bec670c2ac9fa55ca392d7'\nNew sha1sum is : '0680fe7f32d83b1bb2e129daedf1db887c8e392a'\nOld sha256sum was: '46f2ed205e556d178a0332b081aa531a01e44569bc696d4b1378cdbe25347d00'\nNew sha256sum is : '20abcb72a81fdaab9e584c8dcda6d3ce2c9d246e7ec78a49b80e2176f4f15049'\n",
+    "syscheck": {
+      "path": "/etc/group-",
+      "mode": "realtime",
+      "size_before": "882",
+      "size_after": "846",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_before": "0c8e4e68a0080d5827ba2dd57bf1cac0",
+      "md5_after": "f7692a58c1aa17deae29772c4857a494",
+      "sha1_before": "f6cf8fd5575fffb049bec670c2ac9fa55ca392d7",
+      "sha1_after": "0680fe7f32d83b1bb2e129daedf1db887c8e392a",
+      "sha256_before": "46f2ed205e556d178a0332b081aa531a01e44569bc696d4b1378cdbe25347d00",
+      "sha256_after": "20abcb72a81fdaab9e584c8dcda6d3ce2c9d246e7ec78a49b80e2176f4f15049",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_before": "2026-12-06T11:19:45",
+      "mtime_after": "2026-12-06T11:19:53",
+      "inode_after": 1320,
+      "diff": "21c21\n< sudo:x:27:ubuntu,soc2-intruder\n---\n> sudo:x:27:ubuntu\n63d62\n< soc2-intruder:x:1001:\n",
+      "changed_attributes": [
+        "size",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:08.003+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 3,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566928.8770113",
+    "full_log": "File '/etc/gshadow' modified\nMode: realtime\nChanged attributes: size,inode,mtime,md5,sha1,sha256\nSize changed from '714' to '746'\nOld modification time was: '1796555993', now it is '1796566927'\nOld inode was: '7622', now it is '7621'\nOld md5sum was: '9898413a34315068e2a4f5c4906111c5'\nNew md5sum is : '5b0c9884c0e2784f4d919ecc53f24528'\nOld sha1sum was: 'd7fc0dc2ffac8ff3820a017e5b94bec35afe00a5'\nNew sha1sum is : '4b9c9a3536edc9ebcb4daeb07da09f6cf74a5689'\nOld sha256sum was: 'c5157fce55caee4c13ec6f85dd812890860ed8de9c69f4fe4bae1e2f7238fff7'\nNew sha256sum is : '42a0c6e242b0a57db1db6cf65f64b603c2fd3f7b8c9a04ef32bad5a59dcbe3fc'\n",
+    "syscheck": {
+      "path": "/etc/gshadow",
+      "mode": "realtime",
+      "size_before": "714",
+      "size_after": "746",
+      "perm_after": "rw-r-----",
+      "uid_after": "0",
+      "gid_after": "42",
+      "md5_before": "9898413a34315068e2a4f5c4906111c5",
+      "md5_after": "5b0c9884c0e2784f4d919ecc53f24528",
+      "sha1_before": "d7fc0dc2ffac8ff3820a017e5b94bec35afe00a5",
+      "sha1_after": "4b9c9a3536edc9ebcb4daeb07da09f6cf74a5689",
+      "sha256_before": "c5157fce55caee4c13ec6f85dd812890860ed8de9c69f4fe4bae1e2f7238fff7",
+      "sha256_after": "42a0c6e242b0a57db1db6cf65f64b603c2fd3f7b8c9a04ef32bad5a59dcbe3fc",
+      "uname_after": "root",
+      "gname_after": "shadow",
+      "mtime_before": "2026-12-06T11:19:53",
+      "mtime_after": "2026-12-06T14:22:07",
+      "inode_before": 7622,
+      "inode_after": 7621,
+      "diff": "21c21\n< sudo:*::ubuntu\n---\n> sudo:*::ubuntu,soc2-intruder\n62a63\n> soc2-intruder:!::\n",
+      "changed_attributes": [
+        "size",
+        "inode",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:08.013+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 4,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566928.8771481",
+    "full_log": "File '/etc/gshadow-' modified\nMode: realtime\nChanged attributes: size,mtime,md5,sha1,sha256\nSize changed from '746' to '714'\nOld modification time was: '1796555985', now it is '1796555993'\nOld md5sum was: '5b0c9884c0e2784f4d919ecc53f24528'\nNew md5sum is : '9898413a34315068e2a4f5c4906111c5'\nOld sha1sum was: '4b9c9a3536edc9ebcb4daeb07da09f6cf74a5689'\nNew sha1sum is : 'd7fc0dc2ffac8ff3820a017e5b94bec35afe00a5'\nOld sha256sum was: '42a0c6e242b0a57db1db6cf65f64b603c2fd3f7b8c9a04ef32bad5a59dcbe3fc'\nNew sha256sum is : 'c5157fce55caee4c13ec6f85dd812890860ed8de9c69f4fe4bae1e2f7238fff7'\n",
+    "syscheck": {
+      "path": "/etc/gshadow-",
+      "mode": "realtime",
+      "size_before": "746",
+      "size_after": "714",
+      "perm_after": "rw-r-----",
+      "uid_after": "0",
+      "gid_after": "42",
+      "md5_before": "5b0c9884c0e2784f4d919ecc53f24528",
+      "md5_after": "9898413a34315068e2a4f5c4906111c5",
+      "sha1_before": "4b9c9a3536edc9ebcb4daeb07da09f6cf74a5689",
+      "sha1_after": "d7fc0dc2ffac8ff3820a017e5b94bec35afe00a5",
+      "sha256_before": "42a0c6e242b0a57db1db6cf65f64b603c2fd3f7b8c9a04ef32bad5a59dcbe3fc",
+      "sha256_after": "c5157fce55caee4c13ec6f85dd812890860ed8de9c69f4fe4bae1e2f7238fff7",
+      "uname_after": "root",
+      "gname_after": "shadow",
+      "mtime_before": "2026-12-06T11:19:45",
+      "mtime_after": "2026-12-06T11:19:53",
+      "inode_after": 568,
+      "diff": "21c21\n< sudo:*::ubuntu,soc2-intruder\n---\n> sudo:*::ubuntu\n63d62\n< soc2-intruder:!::\n",
+      "changed_attributes": [
+        "size",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:08.023+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 5,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566928.8772803",
+    "full_log": "File '/etc/passwd' modified\nMode: realtime\nChanged attributes: size,inode,mtime,md5,sha1,sha256\nSize changed from '1767' to '1824'\nOld modification time was: '1796555993', now it is '1796566927'\nOld inode was: '1321', now it is '30994'\nOld md5sum was: 'c7baf3c6f5fac961f2e57494844981ff'\nNew md5sum is : '25450a60b7273bd9ba7654325e3060da'\nOld sha1sum was: '6a4e4fc6b46215c8a6b6559980ea181d3e6a908d'\nNew sha1sum is : 'e20aca104b32622589b94ca5a4f961d7b699ce1d'\nOld sha256sum was: 'ffbf2da5e3382db05e6dd5250a1282034461ba8845bbeffe5de2047f615fc63f'\nNew sha256sum is : '0919e53541d0aa3026d48723ed0a6feca6a1234518e71d2467df0994c3b1b6a8'\n",
+    "syscheck": {
+      "path": "/etc/passwd",
+      "mode": "realtime",
+      "size_before": "1767",
+      "size_after": "1824",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_before": "c7baf3c6f5fac961f2e57494844981ff",
+      "md5_after": "25450a60b7273bd9ba7654325e3060da",
+      "sha1_before": "6a4e4fc6b46215c8a6b6559980ea181d3e6a908d",
+      "sha1_after": "e20aca104b32622589b94ca5a4f961d7b699ce1d",
+      "sha256_before": "ffbf2da5e3382db05e6dd5250a1282034461ba8845bbeffe5de2047f615fc63f",
+      "sha256_after": "0919e53541d0aa3026d48723ed0a6feca6a1234518e71d2467df0994c3b1b6a8",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_before": "2026-12-06T11:19:53",
+      "mtime_after": "2026-12-06T14:22:07",
+      "inode_before": 1321,
+      "inode_after": 30994,
+      "diff": "34a35\n> soc2-intruder:x:1001:1001::/home/soc2-intruder:/bin/bash\n",
+      "changed_attributes": [
+        "size",
+        "inode",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:08.031+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 6,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566928.8774153",
+    "full_log": "File '/etc/passwd-' modified\nMode: realtime\nChanged attributes: size,mtime,md5,sha1,sha256\nSize changed from '1824' to '1767'\nOld modification time was: '1796555985', now it is '1796555993'\nOld md5sum was: '25450a60b7273bd9ba7654325e3060da'\nNew md5sum is : 'c7baf3c6f5fac961f2e57494844981ff'\nOld sha1sum was: 'e20aca104b32622589b94ca5a4f961d7b699ce1d'\nNew sha1sum is : '6a4e4fc6b46215c8a6b6559980ea181d3e6a908d'\nOld sha256sum was: '0919e53541d0aa3026d48723ed0a6feca6a1234518e71d2467df0994c3b1b6a8'\nNew sha256sum is : 'ffbf2da5e3382db05e6dd5250a1282034461ba8845bbeffe5de2047f615fc63f'\n",
+    "syscheck": {
+      "path": "/etc/passwd-",
+      "mode": "realtime",
+      "size_before": "1824",
+      "size_after": "1767",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_before": "25450a60b7273bd9ba7654325e3060da",
+      "md5_after": "c7baf3c6f5fac961f2e57494844981ff",
+      "sha1_before": "e20aca104b32622589b94ca5a4f961d7b699ce1d",
+      "sha1_after": "6a4e4fc6b46215c8a6b6559980ea181d3e6a908d",
+      "sha256_before": "0919e53541d0aa3026d48723ed0a6feca6a1234518e71d2467df0994c3b1b6a8",
+      "sha256_after": "ffbf2da5e3382db05e6dd5250a1282034461ba8845bbeffe5de2047f615fc63f",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_before": "2026-12-06T11:19:45",
+      "mtime_after": "2026-12-06T11:19:53",
+      "inode_after": 87936,
+      "diff": "35d34\n< soc2-intruder:x:1001:1001::/home/soc2-intruder:/bin/bash\n",
+      "changed_attributes": [
+        "size",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:08.043+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 7,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566928.8775457",
+    "full_log": "File '/etc/shadow' modified\nMode: realtime\nChanged attributes: size,inode,mtime,md5,sha1,sha256\nSize changed from '866' to '899'\nOld modification time was: '1796555993', now it is '1796566927'\nOld inode was: '7618', now it is '1321'\nOld md5sum was: 'd9f05eb0026716212cb2a0b7dc8d8bc6'\nNew md5sum is : '0fa286c809fc641212f2c28d30314516'\nOld sha1sum was: 'b88182d2e323c716585be77b62b2dbb4da5bbbe3'\nNew sha1sum is : 'b74c20e92478031c757a09a7410450b3749e4ad0'\nOld sha256sum was: '56736d861c0b15ce036eb6fb48d77acd13bc00068d0eb41c79092946adcfcce6'\nNew sha256sum is : '77475e08ad6124a53a6239e435860b58b1b44fed358f675aa5430164a197f29a'\n",
+    "syscheck": {
+      "path": "/etc/shadow",
+      "mode": "realtime",
+      "size_before": "866",
+      "size_after": "899",
+      "perm_after": "rw-r-----",
+      "uid_after": "0",
+      "gid_after": "42",
+      "md5_before": "d9f05eb0026716212cb2a0b7dc8d8bc6",
+      "md5_after": "0fa286c809fc641212f2c28d30314516",
+      "sha1_before": "b88182d2e323c716585be77b62b2dbb4da5bbbe3",
+      "sha1_after": "b74c20e92478031c757a09a7410450b3749e4ad0",
+      "sha256_before": "56736d861c0b15ce036eb6fb48d77acd13bc00068d0eb41c79092946adcfcce6",
+      "sha256_after": "77475e08ad6124a53a6239e435860b58b1b44fed358f675aa5430164a197f29a",
+      "uname_after": "root",
+      "gname_after": "shadow",
+      "mtime_before": "2026-12-06T11:19:53",
+      "mtime_after": "2026-12-06T14:22:07",
+      "inode_before": 7618,
+      "inode_after": 1321,
+      "diff": "34a35\n> soc2-intruder:!:20793:1:365:7:::\n",
+      "changed_attributes": [
+        "size",
+        "inode",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:08.057+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 8,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566928.8776781",
+    "full_log": "File '/etc/shadow-' modified\nMode: realtime\nChanged attributes: size,mtime,md5,sha1,sha256\nSize changed from '899' to '866'\nOld modification time was: '1796555985', now it is '1796555993'\nOld md5sum was: '0fa286c809fc641212f2c28d30314516'\nNew md5sum is : 'd9f05eb0026716212cb2a0b7dc8d8bc6'\nOld sha1sum was: 'b74c20e92478031c757a09a7410450b3749e4ad0'\nNew sha1sum is : 'b88182d2e323c716585be77b62b2dbb4da5bbbe3'\nOld sha256sum was: '77475e08ad6124a53a6239e435860b58b1b44fed358f675aa5430164a197f29a'\nNew sha256sum is : '56736d861c0b15ce036eb6fb48d77acd13bc00068d0eb41c79092946adcfcce6'\n",
+    "syscheck": {
+      "path": "/etc/shadow-",
+      "mode": "realtime",
+      "size_before": "899",
+      "size_after": "866",
+      "perm_after": "rw-r-----",
+      "uid_after": "0",
+      "gid_after": "42",
+      "md5_before": "0fa286c809fc641212f2c28d30314516",
+      "md5_after": "d9f05eb0026716212cb2a0b7dc8d8bc6",
+      "sha1_before": "b74c20e92478031c757a09a7410450b3749e4ad0",
+      "sha1_after": "b88182d2e323c716585be77b62b2dbb4da5bbbe3",
+      "sha256_before": "77475e08ad6124a53a6239e435860b58b1b44fed358f675aa5430164a197f29a",
+      "sha256_after": "56736d861c0b15ce036eb6fb48d77acd13bc00068d0eb41c79092946adcfcce6",
+      "uname_after": "root",
+      "gname_after": "shadow",
+      "mtime_before": "2026-12-06T11:19:45",
+      "mtime_after": "2026-12-06T11:19:53",
+      "inode_after": 1319,
+      "diff": "35d34\n< soc2-intruder:!:20793:1:365:7:::\n",
+      "changed_attributes": [
+        "size",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:08.067+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 9,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566928.8778060",
+    "full_log": "File '/etc/subuid' modified\nMode: realtime\nChanged attributes: size,inode,mtime,md5,sha1,sha256\nSize changed from '20' to '47'\nOld modification time was: '1796555993', now it is '1796566927'\nOld inode was: '7623', now it is '7622'\nOld md5sum was: '912170431ea78ea8139735cafa6d9b40'\nNew md5sum is : '5c52c0b390eb5e1b27256ef2c295e542'\nOld sha1sum was: 'e75cd1eb3c09ddc812625a670e049cfb8fc4a4f3'\nNew sha1sum is : '77339141a0477a819d425fc975842a4c17898f7d'\nOld sha256sum was: '25ac6e37e5d790da9c558cb3ad26badf3a731668f3c67257cdb64d8f69462e02'\nNew sha256sum is : 'f0e10de4273ba629a447b114a13d7c30b2ff569cbe470367f6499a465064b8b3'\n",
+    "syscheck": {
+      "path": "/etc/subuid",
+      "mode": "realtime",
+      "size_before": "20",
+      "size_after": "47",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_before": "912170431ea78ea8139735cafa6d9b40",
+      "md5_after": "5c52c0b390eb5e1b27256ef2c295e542",
+      "sha1_before": "e75cd1eb3c09ddc812625a670e049cfb8fc4a4f3",
+      "sha1_after": "77339141a0477a819d425fc975842a4c17898f7d",
+      "sha256_before": "25ac6e37e5d790da9c558cb3ad26badf3a731668f3c67257cdb64d8f69462e02",
+      "sha256_after": "f0e10de4273ba629a447b114a13d7c30b2ff569cbe470367f6499a465064b8b3",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_before": "2026-12-06T11:19:53",
+      "mtime_after": "2026-12-06T14:22:07",
+      "inode_before": 7623,
+      "inode_after": 7622,
+      "diff": "1a2\n> soc2-intruder:165536:65536\n",
+      "changed_attributes": [
+        "size",
+        "inode",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:08.075+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 10,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566928.8779370",
+    "full_log": "File '/etc/subuid-' modified\nMode: realtime\nChanged attributes: size,mtime,md5,sha1,sha256\nSize changed from '47' to '20'\nOld modification time was: '1796555985', now it is '1796555993'\nOld md5sum was: '5c52c0b390eb5e1b27256ef2c295e542'\nNew md5sum is : '912170431ea78ea8139735cafa6d9b40'\nOld sha1sum was: '77339141a0477a819d425fc975842a4c17898f7d'\nNew sha1sum is : 'e75cd1eb3c09ddc812625a670e049cfb8fc4a4f3'\nOld sha256sum was: 'f0e10de4273ba629a447b114a13d7c30b2ff569cbe470367f6499a465064b8b3'\nNew sha256sum is : '25ac6e37e5d790da9c558cb3ad26badf3a731668f3c67257cdb64d8f69462e02'\n",
+    "syscheck": {
+      "path": "/etc/subuid-",
+      "mode": "realtime",
+      "size_before": "47",
+      "size_after": "20",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_before": "5c52c0b390eb5e1b27256ef2c295e542",
+      "md5_after": "912170431ea78ea8139735cafa6d9b40",
+      "sha1_before": "77339141a0477a819d425fc975842a4c17898f7d",
+      "sha1_after": "e75cd1eb3c09ddc812625a670e049cfb8fc4a4f3",
+      "sha256_before": "f0e10de4273ba629a447b114a13d7c30b2ff569cbe470367f6499a465064b8b3",
+      "sha256_after": "25ac6e37e5d790da9c558cb3ad26badf3a731668f3c67257cdb64d8f69462e02",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_before": "2026-12-06T11:19:45",
+      "mtime_after": "2026-12-06T11:19:53",
+      "inode_after": 498,
+      "diff": "2d1\n< soc2-intruder:165536:65536\n",
+      "changed_attributes": [
+        "size",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:08.076+0000",
+    "rule": {
+      "level": 7,
+      "description": "File deleted.",
+      "id": "553",
+      "mitre": {
+        "id": [
+          "T1070.004",
+          "T1485"
+        ],
+        "tactic": [
+          "Defense Evasion",
+          "Impact"
+        ],
+        "technique": [
+          "File Deletion",
+          "Data Destruction"
+        ]
+      },
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_deleted",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566928.8780634",
+    "full_log": "File '/etc/group.lock' deleted\nMode: realtime\n",
+    "syscheck": {
+      "path": "/etc/group.lock",
+      "mode": "realtime",
+      "size_after": "7",
+      "perm_after": "rw-------",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_after": "5a9ff3b18d47dbd07dcd92d0c44e01a6",
+      "sha1_after": "089617fc68c01ed1881b8b8816eb429b46f839af",
+      "sha256_after": "c7dbf042613bfc27ba1f11ed1f69e5f92fff52ade8cf83fc446b2d2876ffe8eb",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_after": "2026-12-06T14:22:07",
+      "inode_after": 7626,
+      "event": "deleted"
+    },
+    "decoder": {
+      "name": "syscheck_deleted"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:08.082+0000",
+    "rule": {
+      "level": 7,
+      "description": "File deleted.",
+      "id": "553",
+      "mitre": {
+        "id": [
+          "T1070.004",
+          "T1485"
+        ],
+        "tactic": [
+          "Defense Evasion",
+          "Impact"
+        ],
+        "technique": [
+          "File Deletion",
+          "Data Destruction"
+        ]
+      },
+      "firedtimes": 2,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_deleted",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566928.8781300",
+    "full_log": "File '/etc/gshadow.lock' deleted\nMode: realtime\n",
+    "syscheck": {
+      "path": "/etc/gshadow.lock",
+      "mode": "realtime",
+      "size_after": "7",
+      "perm_after": "rw-------",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_after": "5a9ff3b18d47dbd07dcd92d0c44e01a6",
+      "sha1_after": "089617fc68c01ed1881b8b8816eb429b46f839af",
+      "sha256_after": "c7dbf042613bfc27ba1f11ed1f69e5f92fff52ade8cf83fc446b2d2876ffe8eb",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_after": "2026-12-06T14:22:07",
+      "inode_after": 8126,
+      "event": "deleted"
+    },
+    "decoder": {
+      "name": "syscheck_deleted"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:08.084+0000",
+    "rule": {
+      "level": 7,
+      "description": "File deleted.",
+      "id": "553",
+      "mitre": {
+        "id": [
+          "T1070.004",
+          "T1485"
+        ],
+        "tactic": [
+          "Defense Evasion",
+          "Impact"
+        ],
+        "technique": [
+          "File Deletion",
+          "Data Destruction"
+        ]
+      },
+      "firedtimes": 3,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_deleted",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566928.8781968",
+    "full_log": "File '/etc/passwd.lock' deleted\nMode: realtime\n",
+    "syscheck": {
+      "path": "/etc/passwd.lock",
+      "mode": "realtime",
+      "size_after": "7",
+      "perm_after": "rw-------",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_after": "5a9ff3b18d47dbd07dcd92d0c44e01a6",
+      "sha1_after": "089617fc68c01ed1881b8b8816eb429b46f839af",
+      "sha256_after": "c7dbf042613bfc27ba1f11ed1f69e5f92fff52ade8cf83fc446b2d2876ffe8eb",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_after": "2026-12-06T14:22:07",
+      "inode_after": 6176,
+      "event": "deleted"
+    },
+    "decoder": {
+      "name": "syscheck_deleted"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:08.109+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 11,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566928.8782635",
+    "full_log": "File '/etc/subgid' modified\nMode: realtime\nChanged attributes: size,inode,mtime,md5,sha1,sha256\nSize changed from '20' to '47'\nOld modification time was: '1796555993', now it is '1796566927'\nOld inode was: '7624', now it is '7623'\nOld md5sum was: '912170431ea78ea8139735cafa6d9b40'\nNew md5sum is : '5c52c0b390eb5e1b27256ef2c295e542'\nOld sha1sum was: 'e75cd1eb3c09ddc812625a670e049cfb8fc4a4f3'\nNew sha1sum is : '77339141a0477a819d425fc975842a4c17898f7d'\nOld sha256sum was: '25ac6e37e5d790da9c558cb3ad26badf3a731668f3c67257cdb64d8f69462e02'\nNew sha256sum is : 'f0e10de4273ba629a447b114a13d7c30b2ff569cbe470367f6499a465064b8b3'\n",
+    "syscheck": {
+      "path": "/etc/subgid",
+      "mode": "realtime",
+      "size_before": "20",
+      "size_after": "47",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_before": "912170431ea78ea8139735cafa6d9b40",
+      "md5_after": "5c52c0b390eb5e1b27256ef2c295e542",
+      "sha1_before": "e75cd1eb3c09ddc812625a670e049cfb8fc4a4f3",
+      "sha1_after": "77339141a0477a819d425fc975842a4c17898f7d",
+      "sha256_before": "25ac6e37e5d790da9c558cb3ad26badf3a731668f3c67257cdb64d8f69462e02",
+      "sha256_after": "f0e10de4273ba629a447b114a13d7c30b2ff569cbe470367f6499a465064b8b3",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_before": "2026-12-06T11:19:53",
+      "mtime_after": "2026-12-06T14:22:07",
+      "inode_before": 7624,
+      "inode_after": 7623,
+      "diff": "1a2\n> soc2-intruder:165536:65536\n",
+      "changed_attributes": [
+        "size",
+        "inode",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:08.117+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 12,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566928.8783945",
+    "full_log": "File '/etc/subgid-' modified\nMode: realtime\nChanged attributes: size,mtime,md5,sha1,sha256\nSize changed from '47' to '20'\nOld modification time was: '1796555985', now it is '1796555993'\nOld md5sum was: '5c52c0b390eb5e1b27256ef2c295e542'\nNew md5sum is : '912170431ea78ea8139735cafa6d9b40'\nOld sha1sum was: '77339141a0477a819d425fc975842a4c17898f7d'\nNew sha1sum is : 'e75cd1eb3c09ddc812625a670e049cfb8fc4a4f3'\nOld sha256sum was: 'f0e10de4273ba629a447b114a13d7c30b2ff569cbe470367f6499a465064b8b3'\nNew sha256sum is : '25ac6e37e5d790da9c558cb3ad26badf3a731668f3c67257cdb64d8f69462e02'\n",
+    "syscheck": {
+      "path": "/etc/subgid-",
+      "mode": "realtime",
+      "size_before": "47",
+      "size_after": "20",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_before": "5c52c0b390eb5e1b27256ef2c295e542",
+      "md5_after": "912170431ea78ea8139735cafa6d9b40",
+      "sha1_before": "77339141a0477a819d425fc975842a4c17898f7d",
+      "sha1_after": "e75cd1eb3c09ddc812625a670e049cfb8fc4a4f3",
+      "sha256_before": "f0e10de4273ba629a447b114a13d7c30b2ff569cbe470367f6499a465064b8b3",
+      "sha256_after": "25ac6e37e5d790da9c558cb3ad26badf3a731668f3c67257cdb64d8f69462e02",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_before": "2026-12-06T11:19:45",
+      "mtime_after": "2026-12-06T11:19:53",
+      "inode_after": 136,
+      "diff": "2d1\n< soc2-intruder:165536:65536\n",
+      "changed_attributes": [
+        "size",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:09.377+0000",
+    "rule": {
+      "level": 8,
+      "description": "New group added to the system.",
+      "id": "5901",
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "syslog",
+        "adduser"
+      ],
+      "pci_dss": [
+        "10.2.7",
+        "10.2.5",
+        "8.1.2"
+      ],
+      "gpg13": [
+        "4.13"
+      ],
+      "gdpr": [
+        "IV_35.7.d",
+        "IV_32.2"
+      ],
+      "hipaa": [
+        "164.312.b",
+        "164.312.a.2.I",
+        "164.312.a.2.II"
+      ],
+      "nist_800_53": [
+        "AU.14",
+        "AC.7",
+        "AC.2",
+        "IA.4"
+      ],
+      "tsc": [
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566929.8786406",
+    "full_log": "2026-12-06T14:22:07.055660+00:00 web1 useradd[127172]: new group: name=soc2-intruder, GID=1001",
+    "predecoder": {
+      "program_name": "useradd",
+      "timestamp": "2026-12-06T14:22:07.055660+00:00"
+    },
+    "decoder": {
+      "name": "useradd"
+    },
+    "location": "/var/log/auth.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:09.380+0000",
+    "rule": {
+      "level": 8,
+      "description": "New user added to the system.",
+      "id": "5902",
+      "mitre": {
+        "id": [
+          "T1136"
+        ],
+        "tactic": [
+          "Persistence"
+        ],
+        "technique": [
+          "Create Account"
+        ]
+      },
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "syslog",
+        "adduser"
+      ],
+      "pci_dss": [
+        "10.2.7",
+        "10.2.5",
+        "8.1.2"
+      ],
+      "gpg13": [
+        "4.13"
+      ],
+      "gdpr": [
+        "IV_35.7.d",
+        "IV_32.2"
+      ],
+      "hipaa": [
+        "164.312.b",
+        "164.312.a.2.I",
+        "164.312.a.2.II"
+      ],
+      "nist_800_53": [
+        "AU.14",
+        "AC.7",
+        "AC.2",
+        "IA.4"
+      ],
+      "tsc": [
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566929.8786896",
+    "full_log": "2026-12-06T14:22:07.055728+00:00 web1 useradd[127172]: new user: name=soc2-intruder, UID=1001, GID=1001, home=/home/soc2-intruder, shell=/bin/bash, from=none",
+    "predecoder": {
+      "program_name": "useradd",
+      "timestamp": "2026-12-06T14:22:07.055728+00:00"
+    },
+    "decoder": {
+      "parent": "useradd",
+      "name": "useradd"
+    },
+    "data": {
+      "dstuser": "soc2-intruder",
+      "uid": "1001",
+      "gid": "1001",
+      "home": "/home/soc2-intruder",
+      "shell": "/bin/bash,"
+    },
+    "location": "/var/log/auth.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:09.477+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: account database changed (/etc/group) by useradd (/usr/sbin/useradd)",
+      "id": "100100",
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_identity"
+      ],
+      "tsc": [
+        "CC6.2",
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566929.8798867",
+    "full_log": "type=SYSCALL msg=audit(1796566927.006:4232): arch=c00000b7 syscall=56 success=yes exit=5 a0=ffffffffffffff9c a1=b4465b6409d0 a2=8902 a3=0 items=1 ppid=127170 pid=127172 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=77 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566927.006:4232): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566927.006:4232): item=0 name=\"/etc/group\" inode=7621 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796566927.006:4232): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4232",
+        "arch": "c00000b7",
+        "syscall": "56",
+        "success": "yes",
+        "exit": "5",
+        "ppid": "127170",
+        "pid": "127172",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "77",
+        "command": "useradd",
+        "exe": "/usr/sbin/useradd",
+        "key": "identity",
+        "cwd": "/home/ubuntu",
+        "file": {
+          "name": "/etc/group",
+          "inode": "7621",
+          "mode": "0100644"
+        },
+        "changed_file": "/etc/group"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:09.482+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: account database changed (/etc/gshadow) by useradd (/usr/sbin/useradd)",
+      "id": "100100",
+      "firedtimes": 2,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_identity"
+      ],
+      "tsc": [
+        "CC6.2",
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566929.8806678",
+    "full_log": "type=SYSCALL msg=audit(1796566927.012:4236): arch=c00000b7 syscall=56 success=yes exit=6 a0=ffffffffffffff9c a1=b4465b640e20 a2=8902 a3=0 items=1 ppid=127170 pid=127172 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=77 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566927.012:4236): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566927.012:4236): item=0 name=\"/etc/gshadow\" inode=7622 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PROCTITLE msg=audit(1796566927.012:4236): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4236",
+        "arch": "c00000b7",
+        "syscall": "56",
+        "success": "yes",
+        "exit": "6",
+        "ppid": "127170",
+        "pid": "127172",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "77",
+        "command": "useradd",
+        "exe": "/usr/sbin/useradd",
+        "key": "identity",
+        "cwd": "/home/ubuntu",
+        "file": {
+          "name": "/etc/gshadow",
+          "inode": "7622",
+          "mode": "0100640"
+        },
+        "changed_file": "/etc/gshadow"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:09.497+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: account database changed (/etc/passwd) by useradd (/usr/sbin/useradd)",
+      "id": "100100",
+      "firedtimes": 3,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_identity"
+      ],
+      "tsc": [
+        "CC6.2",
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566929.8820349",
+    "full_log": "type=SYSCALL msg=audit(1796566927.027:4243): arch=c00000b7 syscall=56 success=yes exit=5 a0=ffffffffffffff9c a1=b4465b640580 a2=8902 a3=0 items=1 ppid=127170 pid=127172 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=77 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566927.027:4243): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566927.027:4243): item=0 name=\"/etc/passwd\" inode=1321 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796566927.027:4243): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4243",
+        "arch": "c00000b7",
+        "syscall": "56",
+        "success": "yes",
+        "exit": "5",
+        "ppid": "127170",
+        "pid": "127172",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "77",
+        "command": "useradd",
+        "exe": "/usr/sbin/useradd",
+        "key": "identity",
+        "cwd": "/home/ubuntu",
+        "file": {
+          "name": "/etc/passwd",
+          "inode": "1321",
+          "mode": "0100644"
+        },
+        "changed_file": "/etc/passwd"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:09.505+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: account database changed (/etc/group) by useradd (/usr/sbin/useradd)",
+      "id": "100100",
+      "firedtimes": 4,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_identity"
+      ],
+      "tsc": [
+        "CC6.2",
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566929.8828138",
+    "full_log": "type=SYSCALL msg=audit(1796566927.031:4247): arch=c00000b7 syscall=56 success=yes exit=6 a0=ffffffffffffff9c a1=b4465b6409d0 a2=8902 a3=0 items=1 ppid=127170 pid=127172 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=77 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566927.031:4247): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566927.031:4247): item=0 name=\"/etc/group\" inode=7621 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796566927.031:4247): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4247",
+        "arch": "c00000b7",
+        "syscall": "56",
+        "success": "yes",
+        "exit": "6",
+        "ppid": "127170",
+        "pid": "127172",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "77",
+        "command": "useradd",
+        "exe": "/usr/sbin/useradd",
+        "key": "identity",
+        "cwd": "/home/ubuntu",
+        "file": {
+          "name": "/etc/group",
+          "inode": "7621",
+          "mode": "0100644"
+        },
+        "changed_file": "/etc/group"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:09.513+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: account database changed (/etc/gshadow) by useradd (/usr/sbin/useradd)",
+      "id": "100100",
+      "firedtimes": 5,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_identity"
+      ],
+      "tsc": [
+        "CC6.2",
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566929.8835949",
+    "full_log": "type=SYSCALL msg=audit(1796566927.036:4251): arch=c00000b7 syscall=56 success=yes exit=7 a0=ffffffffffffff9c a1=b4465b640e20 a2=8902 a3=0 items=1 ppid=127170 pid=127172 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=77 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566927.036:4251): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566927.036:4251): item=0 name=\"/etc/gshadow\" inode=7622 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PROCTITLE msg=audit(1796566927.036:4251): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4251",
+        "arch": "c00000b7",
+        "syscall": "56",
+        "success": "yes",
+        "exit": "7",
+        "ppid": "127170",
+        "pid": "127172",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "77",
+        "command": "useradd",
+        "exe": "/usr/sbin/useradd",
+        "key": "identity",
+        "cwd": "/home/ubuntu",
+        "file": {
+          "name": "/etc/gshadow",
+          "inode": "7622",
+          "mode": "0100640"
+        },
+        "changed_file": "/etc/gshadow"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:09.538+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: account database changed (/etc/shadow) by useradd (/usr/sbin/useradd)",
+      "id": "100100",
+      "firedtimes": 6,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_identity"
+      ],
+      "tsc": [
+        "CC6.2",
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566929.8859349",
+    "full_log": "type=SYSCALL msg=audit(1796566927.051:4263): arch=c00000b7 syscall=56 success=yes exit=10 a0=ffffffffffffff9c a1=b4465b640130 a2=8902 a3=0 items=1 ppid=127170 pid=127172 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=77 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566927.051:4263): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566927.051:4263): item=0 name=\"/etc/shadow\" inode=7618 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PROCTITLE msg=audit(1796566927.051:4263): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4263",
+        "arch": "c00000b7",
+        "syscall": "56",
+        "success": "yes",
+        "exit": "10",
+        "ppid": "127170",
+        "pid": "127172",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "77",
+        "command": "useradd",
+        "exe": "/usr/sbin/useradd",
+        "key": "identity",
+        "cwd": "/home/ubuntu",
+        "file": {
+          "name": "/etc/shadow",
+          "inode": "7618",
+          "mode": "0100640"
+        },
+        "changed_file": "/etc/shadow"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:09.561+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: account database changed (/etc/passwd) by useradd (/usr/sbin/useradd)",
+      "id": "100100",
+      "firedtimes": 7,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_identity"
+      ],
+      "tsc": [
+        "CC6.2",
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566929.8871204",
+    "full_log": "type=SYSCALL msg=audit(1796566927.069:4274): arch=c00000b7 syscall=38 success=yes exit=0 a0=ffffffffffffff9c a1=ffffd12f13c8 a2=ffffffffffffff9c a3=b4465b640580 items=5 ppid=127170 pid=127172 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=77 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=renameat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566927.069:4274): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566927.069:4274): item=0 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.069:4274): item=1 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.069:4274): item=2 name=\"/etc/passwd+\" inode=30994 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.069:4274): item=3 name=\"/etc/passwd\" inode=1321 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.069:4274): item=4 name=\"/etc/passwd\" inode=30994 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796566927.069:4274): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4274",
+        "arch": "c00000b7",
+        "syscall": "38",
+        "success": "yes",
+        "exit": "0",
+        "ppid": "127170",
+        "pid": "127172",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "77",
+        "command": "useradd",
+        "exe": "/usr/sbin/useradd",
+        "key": "identity",
+        "cwd": "/home/ubuntu",
+        "directory": {
+          "name": "/etc/",
+          "inode": "38",
+          "mode": "040755"
+        },
+        "file": {
+          "name": "/etc/",
+          "inode": "38",
+          "mode": "040755"
+        },
+        "changed_file": "/etc/passwd"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:09.576+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: account database changed (/etc/shadow) by useradd (/usr/sbin/useradd)",
+      "id": "100100",
+      "firedtimes": 8,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_identity"
+      ],
+      "tsc": [
+        "CC6.2",
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566929.8884014",
+    "full_log": "type=SYSCALL msg=audit(1796566927.079:4281): arch=c00000b7 syscall=38 success=yes exit=0 a0=ffffffffffffff9c a1=ffffd12f13c8 a2=ffffffffffffff9c a3=b4465b640130 items=5 ppid=127170 pid=127172 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=77 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=renameat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566927.079:4281): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566927.079:4281): item=0 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.079:4281): item=1 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.079:4281): item=2 name=\"/etc/shadow+\" inode=1321 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PATH msg=audit(1796566927.079:4281): item=3 name=\"/etc/shadow\" inode=7618 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PATH msg=audit(1796566927.079:4281): item=4 name=\"/etc/shadow\" inode=1321 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PROCTITLE msg=audit(1796566927.079:4281): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4281",
+        "arch": "c00000b7",
+        "syscall": "38",
+        "success": "yes",
+        "exit": "0",
+        "ppid": "127170",
+        "pid": "127172",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "77",
+        "command": "useradd",
+        "exe": "/usr/sbin/useradd",
+        "key": "identity",
+        "cwd": "/home/ubuntu",
+        "directory": {
+          "name": "/etc/",
+          "inode": "38",
+          "mode": "040755"
+        },
+        "file": {
+          "name": "/etc/",
+          "inode": "38",
+          "mode": "040755"
+        },
+        "changed_file": "/etc/shadow"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:09.590+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: account database changed (/etc/group) by useradd (/usr/sbin/useradd)",
+      "id": "100100",
+      "firedtimes": 9,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_identity"
+      ],
+      "tsc": [
+        "CC6.2",
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566929.8896809",
+    "full_log": "type=SYSCALL msg=audit(1796566927.083:4288): arch=c00000b7 syscall=38 success=yes exit=0 a0=ffffffffffffff9c a1=ffffd12f1398 a2=ffffffffffffff9c a3=b4465b6409d0 items=5 ppid=127170 pid=127172 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=77 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=renameat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566927.083:4288): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566927.083:4288): item=0 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.083:4288): item=1 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.083:4288): item=2 name=\"/etc/group+\" inode=7618 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.083:4288): item=3 name=\"/etc/group\" inode=7621 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.083:4288): item=4 name=\"/etc/group\" inode=7618 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796566927.083:4288): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4288",
+        "arch": "c00000b7",
+        "syscall": "38",
+        "success": "yes",
+        "exit": "0",
+        "ppid": "127170",
+        "pid": "127172",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "77",
+        "command": "useradd",
+        "exe": "/usr/sbin/useradd",
+        "key": "identity",
+        "cwd": "/home/ubuntu",
+        "directory": {
+          "name": "/etc/",
+          "inode": "38",
+          "mode": "040755"
+        },
+        "file": {
+          "name": "/etc/",
+          "inode": "38",
+          "mode": "040755"
+        },
+        "changed_file": "/etc/group"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:09.604+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: account database changed (/etc/gshadow) by useradd (/usr/sbin/useradd)",
+      "id": "100100",
+      "firedtimes": 10,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_identity"
+      ],
+      "tsc": [
+        "CC6.2",
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566929.8909614",
+    "full_log": "type=SYSCALL msg=audit(1796566927.093:4295): arch=c00000b7 syscall=38 success=yes exit=0 a0=ffffffffffffff9c a1=ffffd12f1398 a2=ffffffffffffff9c a3=b4465b640e20 items=5 ppid=127170 pid=127172 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=77 comm=\"useradd\" exe=\"/usr/sbin/useradd\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=renameat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566927.093:4295): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566927.093:4295): item=0 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.093:4295): item=1 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566927.093:4295): item=2 name=\"/etc/gshadow+\" inode=7621 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PATH msg=audit(1796566927.093:4295): item=3 name=\"/etc/gshadow\" inode=7622 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PATH msg=audit(1796566927.093:4295): item=4 name=\"/etc/gshadow\" inode=7621 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PROCTITLE msg=audit(1796566927.093:4295): proctitle=75736572616464002D6D002D73002F62696E2F62617368002D47007375646F00736F63322D696E747275646572",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4295",
+        "arch": "c00000b7",
+        "syscall": "38",
+        "success": "yes",
+        "exit": "0",
+        "ppid": "127170",
+        "pid": "127172",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "77",
+        "command": "useradd",
+        "exe": "/usr/sbin/useradd",
+        "key": "identity",
+        "cwd": "/home/ubuntu",
+        "directory": {
+          "name": "/etc/",
+          "inode": "38",
+          "mode": "040755"
+        },
+        "file": {
+          "name": "/etc/",
+          "inode": "38",
+          "mode": "040755"
+        },
+        "changed_file": "/etc/gshadow"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.099+0000",
+    "rule": {
+      "level": 5,
+      "description": "File added to the system.",
+      "id": "554",
+      "firedtimes": 4,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_added",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.8954784",
+    "full_log": "File '/etc/group.lock' added\nMode: realtime\n",
+    "syscheck": {
+      "path": "/etc/group.lock",
+      "mode": "realtime",
+      "size_after": "7",
+      "perm_after": "rw-------",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_after": "ac6ac89eea02da431ef49ca65bd37eb9",
+      "sha1_after": "0a1c7b1ee57209c2e0b10340eb8dacd002b91739",
+      "sha256_after": "92736bcb49689c8cc22aa458afb9e812b515c81f5cbb55f8910ec43fa70dea72",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_after": "2026-12-06T14:22:14",
+      "inode_after": 30646,
+      "event": "added"
+    },
+    "decoder": {
+      "name": "syscheck_new_entry"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.106+0000",
+    "rule": {
+      "level": 5,
+      "description": "File added to the system.",
+      "id": "554",
+      "firedtimes": 5,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_added",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.8955459",
+    "full_log": "File '/etc/passwd.lock' added\nMode: realtime\n",
+    "syscheck": {
+      "path": "/etc/passwd.lock",
+      "mode": "realtime",
+      "size_after": "7",
+      "perm_after": "rw-------",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_after": "ac6ac89eea02da431ef49ca65bd37eb9",
+      "sha1_after": "0a1c7b1ee57209c2e0b10340eb8dacd002b91739",
+      "sha256_after": "92736bcb49689c8cc22aa458afb9e812b515c81f5cbb55f8910ec43fa70dea72",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_after": "2026-12-06T14:22:14",
+      "inode_after": 25978,
+      "event": "added"
+    },
+    "decoder": {
+      "name": "syscheck_new_entry"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.126+0000",
+    "rule": {
+      "level": 5,
+      "description": "File added to the system.",
+      "id": "554",
+      "firedtimes": 6,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_added",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.8956135",
+    "full_log": "File '/etc/shadow.lock' added\nMode: realtime\n",
+    "syscheck": {
+      "path": "/etc/shadow.lock",
+      "mode": "realtime",
+      "size_after": "7",
+      "perm_after": "rw-------",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_after": "ac6ac89eea02da431ef49ca65bd37eb9",
+      "sha1_after": "0a1c7b1ee57209c2e0b10340eb8dacd002b91739",
+      "sha256_after": "92736bcb49689c8cc22aa458afb9e812b515c81f5cbb55f8910ec43fa70dea72",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_after": "2026-12-06T14:22:14",
+      "inode_after": 26265,
+      "event": "added"
+    },
+    "decoder": {
+      "name": "syscheck_new_entry"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.143+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 13,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.8956811",
+    "full_log": "File '/etc/group' modified\nMode: realtime\nChanged attributes: size,inode,mtime,md5,sha1,sha256\nSize changed from '882' to '846'\nOld modification time was: '1796566927', now it is '1796566934'\nOld inode was: '7618', now it is '1321'\nOld md5sum was: '0c8e4e68a0080d5827ba2dd57bf1cac0'\nNew md5sum is : 'f7692a58c1aa17deae29772c4857a494'\nOld sha1sum was: 'f6cf8fd5575fffb049bec670c2ac9fa55ca392d7'\nNew sha1sum is : '0680fe7f32d83b1bb2e129daedf1db887c8e392a'\nOld sha256sum was: '46f2ed205e556d178a0332b081aa531a01e44569bc696d4b1378cdbe25347d00'\nNew sha256sum is : '20abcb72a81fdaab9e584c8dcda6d3ce2c9d246e7ec78a49b80e2176f4f15049'\n",
+    "syscheck": {
+      "path": "/etc/group",
+      "mode": "realtime",
+      "size_before": "882",
+      "size_after": "846",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_before": "0c8e4e68a0080d5827ba2dd57bf1cac0",
+      "md5_after": "f7692a58c1aa17deae29772c4857a494",
+      "sha1_before": "f6cf8fd5575fffb049bec670c2ac9fa55ca392d7",
+      "sha1_after": "0680fe7f32d83b1bb2e129daedf1db887c8e392a",
+      "sha256_before": "46f2ed205e556d178a0332b081aa531a01e44569bc696d4b1378cdbe25347d00",
+      "sha256_after": "20abcb72a81fdaab9e584c8dcda6d3ce2c9d246e7ec78a49b80e2176f4f15049",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_before": "2026-12-06T14:22:07",
+      "mtime_after": "2026-12-06T14:22:14",
+      "inode_before": 7618,
+      "inode_after": 1321,
+      "diff": "21c21\n< sudo:x:27:ubuntu,soc2-intruder\n---\n> sudo:x:27:ubuntu\n63d62\n< soc2-intruder:x:1001:\n",
+      "changed_attributes": [
+        "size",
+        "inode",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.152+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 14,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.8958182",
+    "full_log": "File '/etc/group-' modified\nMode: realtime\nChanged attributes: size,mtime,md5,sha1,sha256\nSize changed from '846' to '882'\nOld modification time was: '1796555993', now it is '1796566927'\nOld md5sum was: 'f7692a58c1aa17deae29772c4857a494'\nNew md5sum is : '0c8e4e68a0080d5827ba2dd57bf1cac0'\nOld sha1sum was: '0680fe7f32d83b1bb2e129daedf1db887c8e392a'\nNew sha1sum is : 'f6cf8fd5575fffb049bec670c2ac9fa55ca392d7'\nOld sha256sum was: '20abcb72a81fdaab9e584c8dcda6d3ce2c9d246e7ec78a49b80e2176f4f15049'\nNew sha256sum is : '46f2ed205e556d178a0332b081aa531a01e44569bc696d4b1378cdbe25347d00'\n",
+    "syscheck": {
+      "path": "/etc/group-",
+      "mode": "realtime",
+      "size_before": "846",
+      "size_after": "882",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_before": "f7692a58c1aa17deae29772c4857a494",
+      "md5_after": "0c8e4e68a0080d5827ba2dd57bf1cac0",
+      "sha1_before": "0680fe7f32d83b1bb2e129daedf1db887c8e392a",
+      "sha1_after": "f6cf8fd5575fffb049bec670c2ac9fa55ca392d7",
+      "sha256_before": "20abcb72a81fdaab9e584c8dcda6d3ce2c9d246e7ec78a49b80e2176f4f15049",
+      "sha256_after": "46f2ed205e556d178a0332b081aa531a01e44569bc696d4b1378cdbe25347d00",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_before": "2026-12-06T11:19:53",
+      "mtime_after": "2026-12-06T14:22:07",
+      "inode_after": 1320,
+      "diff": "21c21\n< sudo:x:27:ubuntu\n---\n> sudo:x:27:ubuntu,soc2-intruder\n62a63\n> soc2-intruder:x:1001:\n",
+      "changed_attributes": [
+        "size",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_deleted"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.153+0000",
+    "rule": {
+      "level": 7,
+      "description": "File deleted.",
+      "id": "553",
+      "mitre": {
+        "id": [
+          "T1070.004",
+          "T1485"
+        ],
+        "tactic": [
+          "Defense Evasion",
+          "Impact"
+        ],
+        "technique": [
+          "File Deletion",
+          "Data Destruction"
+        ]
+      },
+      "firedtimes": 4,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_deleted",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.8959508",
+    "full_log": "File '/etc/group.lock' deleted\nMode: realtime\n",
+    "syscheck": {
+      "path": "/etc/group.lock",
+      "mode": "realtime",
+      "size_after": "7",
+      "perm_after": "rw-------",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_after": "ac6ac89eea02da431ef49ca65bd37eb9",
+      "sha1_after": "0a1c7b1ee57209c2e0b10340eb8dacd002b91739",
+      "sha256_after": "92736bcb49689c8cc22aa458afb9e812b515c81f5cbb55f8910ec43fa70dea72",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_after": "2026-12-06T14:22:14",
+      "inode_after": 30646,
+      "event": "deleted"
+    },
+    "decoder": {
+      "name": "syscheck_deleted"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.160+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 15,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.8960175",
+    "full_log": "File '/etc/gshadow-' modified\nMode: realtime\nChanged attributes: size,mtime,md5,sha1,sha256\nSize changed from '714' to '746'\nOld modification time was: '1796555993', now it is '1796566927'\nOld md5sum was: '9898413a34315068e2a4f5c4906111c5'\nNew md5sum is : '5b0c9884c0e2784f4d919ecc53f24528'\nOld sha1sum was: 'd7fc0dc2ffac8ff3820a017e5b94bec35afe00a5'\nNew sha1sum is : '4b9c9a3536edc9ebcb4daeb07da09f6cf74a5689'\nOld sha256sum was: 'c5157fce55caee4c13ec6f85dd812890860ed8de9c69f4fe4bae1e2f7238fff7'\nNew sha256sum is : '42a0c6e242b0a57db1db6cf65f64b603c2fd3f7b8c9a04ef32bad5a59dcbe3fc'\n",
+    "syscheck": {
+      "path": "/etc/gshadow-",
+      "mode": "realtime",
+      "size_before": "714",
+      "size_after": "746",
+      "perm_after": "rw-r-----",
+      "uid_after": "0",
+      "gid_after": "42",
+      "md5_before": "9898413a34315068e2a4f5c4906111c5",
+      "md5_after": "5b0c9884c0e2784f4d919ecc53f24528",
+      "sha1_before": "d7fc0dc2ffac8ff3820a017e5b94bec35afe00a5",
+      "sha1_after": "4b9c9a3536edc9ebcb4daeb07da09f6cf74a5689",
+      "sha256_before": "c5157fce55caee4c13ec6f85dd812890860ed8de9c69f4fe4bae1e2f7238fff7",
+      "sha256_after": "42a0c6e242b0a57db1db6cf65f64b603c2fd3f7b8c9a04ef32bad5a59dcbe3fc",
+      "uname_after": "root",
+      "gname_after": "shadow",
+      "mtime_before": "2026-12-06T11:19:53",
+      "mtime_after": "2026-12-06T14:22:07",
+      "inode_after": 568,
+      "diff": "21c21\n< sudo:*::ubuntu\n---\n> sudo:*::ubuntu,soc2-intruder\n62a63\n> soc2-intruder:!::\n",
+      "changed_attributes": [
+        "size",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.168+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 16,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.8961497",
+    "full_log": "File '/etc/passwd' modified\nMode: realtime\nChanged attributes: size,inode,mtime,md5,sha1,sha256\nSize changed from '1824' to '1767'\nOld modification time was: '1796566927', now it is '1796566934'\nOld inode was: '30994', now it is '6176'\nOld md5sum was: '25450a60b7273bd9ba7654325e3060da'\nNew md5sum is : 'c7baf3c6f5fac961f2e57494844981ff'\nOld sha1sum was: 'e20aca104b32622589b94ca5a4f961d7b699ce1d'\nNew sha1sum is : '6a4e4fc6b46215c8a6b6559980ea181d3e6a908d'\nOld sha256sum was: '0919e53541d0aa3026d48723ed0a6feca6a1234518e71d2467df0994c3b1b6a8'\nNew sha256sum is : 'ffbf2da5e3382db05e6dd5250a1282034461ba8845bbeffe5de2047f615fc63f'\n",
+    "syscheck": {
+      "path": "/etc/passwd",
+      "mode": "realtime",
+      "size_before": "1824",
+      "size_after": "1767",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_before": "25450a60b7273bd9ba7654325e3060da",
+      "md5_after": "c7baf3c6f5fac961f2e57494844981ff",
+      "sha1_before": "e20aca104b32622589b94ca5a4f961d7b699ce1d",
+      "sha1_after": "6a4e4fc6b46215c8a6b6559980ea181d3e6a908d",
+      "sha256_before": "0919e53541d0aa3026d48723ed0a6feca6a1234518e71d2467df0994c3b1b6a8",
+      "sha256_after": "ffbf2da5e3382db05e6dd5250a1282034461ba8845bbeffe5de2047f615fc63f",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_before": "2026-12-06T14:22:07",
+      "mtime_after": "2026-12-06T14:22:14",
+      "inode_before": 30994,
+      "inode_after": 6176,
+      "diff": "35d34\n< soc2-intruder:x:1001:1001::/home/soc2-intruder:/bin/bash\n",
+      "changed_attributes": [
+        "size",
+        "inode",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.175+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 17,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.8962846",
+    "full_log": "File '/etc/passwd-' modified\nMode: realtime\nChanged attributes: size,mtime,md5,sha1,sha256\nSize changed from '1767' to '1824'\nOld modification time was: '1796555993', now it is '1796566927'\nOld md5sum was: 'c7baf3c6f5fac961f2e57494844981ff'\nNew md5sum is : '25450a60b7273bd9ba7654325e3060da'\nOld sha1sum was: '6a4e4fc6b46215c8a6b6559980ea181d3e6a908d'\nNew sha1sum is : 'e20aca104b32622589b94ca5a4f961d7b699ce1d'\nOld sha256sum was: 'ffbf2da5e3382db05e6dd5250a1282034461ba8845bbeffe5de2047f615fc63f'\nNew sha256sum is : '0919e53541d0aa3026d48723ed0a6feca6a1234518e71d2467df0994c3b1b6a8'\n",
+    "syscheck": {
+      "path": "/etc/passwd-",
+      "mode": "realtime",
+      "size_before": "1767",
+      "size_after": "1824",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_before": "c7baf3c6f5fac961f2e57494844981ff",
+      "md5_after": "25450a60b7273bd9ba7654325e3060da",
+      "sha1_before": "6a4e4fc6b46215c8a6b6559980ea181d3e6a908d",
+      "sha1_after": "e20aca104b32622589b94ca5a4f961d7b699ce1d",
+      "sha256_before": "ffbf2da5e3382db05e6dd5250a1282034461ba8845bbeffe5de2047f615fc63f",
+      "sha256_after": "0919e53541d0aa3026d48723ed0a6feca6a1234518e71d2467df0994c3b1b6a8",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_before": "2026-12-06T11:19:53",
+      "mtime_after": "2026-12-06T14:22:07",
+      "inode_after": 87936,
+      "diff": "34a35\n> soc2-intruder:x:1001:1001::/home/soc2-intruder:/bin/bash\n",
+      "changed_attributes": [
+        "size",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.176+0000",
+    "rule": {
+      "level": 7,
+      "description": "File deleted.",
+      "id": "553",
+      "mitre": {
+        "id": [
+          "T1070.004",
+          "T1485"
+        ],
+        "tactic": [
+          "Defense Evasion",
+          "Impact"
+        ],
+        "technique": [
+          "File Deletion",
+          "Data Destruction"
+        ]
+      },
+      "firedtimes": 5,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_deleted",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.8964150",
+    "full_log": "File '/etc/passwd.lock' deleted\nMode: realtime\n",
+    "syscheck": {
+      "path": "/etc/passwd.lock",
+      "mode": "realtime",
+      "size_after": "7",
+      "perm_after": "rw-------",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_after": "ac6ac89eea02da431ef49ca65bd37eb9",
+      "sha1_after": "0a1c7b1ee57209c2e0b10340eb8dacd002b91739",
+      "sha256_after": "92736bcb49689c8cc22aa458afb9e812b515c81f5cbb55f8910ec43fa70dea72",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_after": "2026-12-06T14:22:14",
+      "inode_after": 25978,
+      "event": "deleted"
+    },
+    "decoder": {
+      "name": "syscheck_deleted"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.184+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 18,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.8964818",
+    "full_log": "File '/etc/shadow' modified\nMode: realtime\nChanged attributes: size,inode,mtime,md5,sha1,sha256\nSize changed from '899' to '866'\nOld modification time was: '1796566927', now it is '1796566934'\nOld inode was: '1321', now it is '7624'\nOld md5sum was: '0fa286c809fc641212f2c28d30314516'\nNew md5sum is : 'd9f05eb0026716212cb2a0b7dc8d8bc6'\nOld sha1sum was: 'b74c20e92478031c757a09a7410450b3749e4ad0'\nNew sha1sum is : 'b88182d2e323c716585be77b62b2dbb4da5bbbe3'\nOld sha256sum was: '77475e08ad6124a53a6239e435860b58b1b44fed358f675aa5430164a197f29a'\nNew sha256sum is : '56736d861c0b15ce036eb6fb48d77acd13bc00068d0eb41c79092946adcfcce6'\n",
+    "syscheck": {
+      "path": "/etc/shadow",
+      "mode": "realtime",
+      "size_before": "899",
+      "size_after": "866",
+      "perm_after": "rw-r-----",
+      "uid_after": "0",
+      "gid_after": "42",
+      "md5_before": "0fa286c809fc641212f2c28d30314516",
+      "md5_after": "d9f05eb0026716212cb2a0b7dc8d8bc6",
+      "sha1_before": "b74c20e92478031c757a09a7410450b3749e4ad0",
+      "sha1_after": "b88182d2e323c716585be77b62b2dbb4da5bbbe3",
+      "sha256_before": "77475e08ad6124a53a6239e435860b58b1b44fed358f675aa5430164a197f29a",
+      "sha256_after": "56736d861c0b15ce036eb6fb48d77acd13bc00068d0eb41c79092946adcfcce6",
+      "uname_after": "root",
+      "gname_after": "shadow",
+      "mtime_before": "2026-12-06T14:22:07",
+      "mtime_after": "2026-12-06T14:22:14",
+      "inode_before": 1321,
+      "inode_after": 7624,
+      "diff": "35d34\n< soc2-intruder:!:20793:1:365:7:::\n",
+      "changed_attributes": [
+        "size",
+        "inode",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.192+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 19,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.8966142",
+    "full_log": "File '/etc/shadow-' modified\nMode: realtime\nChanged attributes: size,mtime,md5,sha1,sha256\nSize changed from '866' to '899'\nOld modification time was: '1796555993', now it is '1796566927'\nOld md5sum was: 'd9f05eb0026716212cb2a0b7dc8d8bc6'\nNew md5sum is : '0fa286c809fc641212f2c28d30314516'\nOld sha1sum was: 'b88182d2e323c716585be77b62b2dbb4da5bbbe3'\nNew sha1sum is : 'b74c20e92478031c757a09a7410450b3749e4ad0'\nOld sha256sum was: '56736d861c0b15ce036eb6fb48d77acd13bc00068d0eb41c79092946adcfcce6'\nNew sha256sum is : '77475e08ad6124a53a6239e435860b58b1b44fed358f675aa5430164a197f29a'\n",
+    "syscheck": {
+      "path": "/etc/shadow-",
+      "mode": "realtime",
+      "size_before": "866",
+      "size_after": "899",
+      "perm_after": "rw-r-----",
+      "uid_after": "0",
+      "gid_after": "42",
+      "md5_before": "d9f05eb0026716212cb2a0b7dc8d8bc6",
+      "md5_after": "0fa286c809fc641212f2c28d30314516",
+      "sha1_before": "b88182d2e323c716585be77b62b2dbb4da5bbbe3",
+      "sha1_after": "b74c20e92478031c757a09a7410450b3749e4ad0",
+      "sha256_before": "56736d861c0b15ce036eb6fb48d77acd13bc00068d0eb41c79092946adcfcce6",
+      "sha256_after": "77475e08ad6124a53a6239e435860b58b1b44fed358f675aa5430164a197f29a",
+      "uname_after": "root",
+      "gname_after": "shadow",
+      "mtime_before": "2026-12-06T11:19:53",
+      "mtime_after": "2026-12-06T14:22:07",
+      "inode_after": 1319,
+      "diff": "34a35\n> soc2-intruder:!:20793:1:365:7:::\n",
+      "changed_attributes": [
+        "size",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.193+0000",
+    "rule": {
+      "level": 7,
+      "description": "File deleted.",
+      "id": "553",
+      "mitre": {
+        "id": [
+          "T1070.004",
+          "T1485"
+        ],
+        "tactic": [
+          "Defense Evasion",
+          "Impact"
+        ],
+        "technique": [
+          "File Deletion",
+          "Data Destruction"
+        ]
+      },
+      "firedtimes": 6,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_deleted",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.8967421",
+    "full_log": "File '/etc/shadow.lock' deleted\nMode: realtime\n",
+    "syscheck": {
+      "path": "/etc/shadow.lock",
+      "mode": "realtime",
+      "size_after": "7",
+      "perm_after": "rw-------",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_after": "ac6ac89eea02da431ef49ca65bd37eb9",
+      "sha1_after": "0a1c7b1ee57209c2e0b10340eb8dacd002b91739",
+      "sha256_after": "92736bcb49689c8cc22aa458afb9e812b515c81f5cbb55f8910ec43fa70dea72",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_after": "2026-12-06T14:22:14",
+      "inode_after": 26265,
+      "event": "deleted"
+    },
+    "decoder": {
+      "name": "syscheck_deleted"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.203+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 20,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.8968089",
+    "full_log": "File '/etc/gshadow' modified\nMode: realtime\nChanged attributes: size,inode,mtime,md5,sha1,sha256\nSize changed from '746' to '714'\nOld modification time was: '1796566927', now it is '1796566934'\nOld inode was: '7621', now it is '7618'\nOld md5sum was: '5b0c9884c0e2784f4d919ecc53f24528'\nNew md5sum is : '9898413a34315068e2a4f5c4906111c5'\nOld sha1sum was: '4b9c9a3536edc9ebcb4daeb07da09f6cf74a5689'\nNew sha1sum is : 'd7fc0dc2ffac8ff3820a017e5b94bec35afe00a5'\nOld sha256sum was: '42a0c6e242b0a57db1db6cf65f64b603c2fd3f7b8c9a04ef32bad5a59dcbe3fc'\nNew sha256sum is : 'c5157fce55caee4c13ec6f85dd812890860ed8de9c69f4fe4bae1e2f7238fff7'\n",
+    "syscheck": {
+      "path": "/etc/gshadow",
+      "mode": "realtime",
+      "size_before": "746",
+      "size_after": "714",
+      "perm_after": "rw-r-----",
+      "uid_after": "0",
+      "gid_after": "42",
+      "md5_before": "5b0c9884c0e2784f4d919ecc53f24528",
+      "md5_after": "9898413a34315068e2a4f5c4906111c5",
+      "sha1_before": "4b9c9a3536edc9ebcb4daeb07da09f6cf74a5689",
+      "sha1_after": "d7fc0dc2ffac8ff3820a017e5b94bec35afe00a5",
+      "sha256_before": "42a0c6e242b0a57db1db6cf65f64b603c2fd3f7b8c9a04ef32bad5a59dcbe3fc",
+      "sha256_after": "c5157fce55caee4c13ec6f85dd812890860ed8de9c69f4fe4bae1e2f7238fff7",
+      "uname_after": "root",
+      "gname_after": "shadow",
+      "mtime_before": "2026-12-06T14:22:07",
+      "mtime_after": "2026-12-06T14:22:14",
+      "inode_before": 7621,
+      "inode_after": 7618,
+      "diff": "21c21\n< sudo:*::ubuntu,soc2-intruder\n---\n> sudo:*::ubuntu\n63d62\n< soc2-intruder:!::\n",
+      "changed_attributes": [
+        "size",
+        "inode",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.224+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 21,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.8969457",
+    "full_log": "File '/etc/subgid' modified\nMode: realtime\nChanged attributes: size,inode,mtime,md5,sha1,sha256\nSize changed from '47' to '20'\nOld modification time was: '1796566927', now it is '1796566934'\nOld inode was: '7623', now it is '7622'\nOld md5sum was: '5c52c0b390eb5e1b27256ef2c295e542'\nNew md5sum is : '912170431ea78ea8139735cafa6d9b40'\nOld sha1sum was: '77339141a0477a819d425fc975842a4c17898f7d'\nNew sha1sum is : 'e75cd1eb3c09ddc812625a670e049cfb8fc4a4f3'\nOld sha256sum was: 'f0e10de4273ba629a447b114a13d7c30b2ff569cbe470367f6499a465064b8b3'\nNew sha256sum is : '25ac6e37e5d790da9c558cb3ad26badf3a731668f3c67257cdb64d8f69462e02'\n",
+    "syscheck": {
+      "path": "/etc/subgid",
+      "mode": "realtime",
+      "size_before": "47",
+      "size_after": "20",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_before": "5c52c0b390eb5e1b27256ef2c295e542",
+      "md5_after": "912170431ea78ea8139735cafa6d9b40",
+      "sha1_before": "77339141a0477a819d425fc975842a4c17898f7d",
+      "sha1_after": "e75cd1eb3c09ddc812625a670e049cfb8fc4a4f3",
+      "sha256_before": "f0e10de4273ba629a447b114a13d7c30b2ff569cbe470367f6499a465064b8b3",
+      "sha256_after": "25ac6e37e5d790da9c558cb3ad26badf3a731668f3c67257cdb64d8f69462e02",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_before": "2026-12-06T14:22:07",
+      "mtime_after": "2026-12-06T14:22:14",
+      "inode_before": 7623,
+      "inode_after": 7622,
+      "diff": "2d1\n< soc2-intruder:165536:65536\n",
+      "changed_attributes": [
+        "size",
+        "inode",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.231+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 22,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.8970767",
+    "full_log": "File '/etc/subgid-' modified\nMode: realtime\nChanged attributes: size,mtime,md5,sha1,sha256\nSize changed from '20' to '47'\nOld modification time was: '1796555993', now it is '1796566927'\nOld md5sum was: '912170431ea78ea8139735cafa6d9b40'\nNew md5sum is : '5c52c0b390eb5e1b27256ef2c295e542'\nOld sha1sum was: 'e75cd1eb3c09ddc812625a670e049cfb8fc4a4f3'\nNew sha1sum is : '77339141a0477a819d425fc975842a4c17898f7d'\nOld sha256sum was: '25ac6e37e5d790da9c558cb3ad26badf3a731668f3c67257cdb64d8f69462e02'\nNew sha256sum is : 'f0e10de4273ba629a447b114a13d7c30b2ff569cbe470367f6499a465064b8b3'\n",
+    "syscheck": {
+      "path": "/etc/subgid-",
+      "mode": "realtime",
+      "size_before": "20",
+      "size_after": "47",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_before": "912170431ea78ea8139735cafa6d9b40",
+      "md5_after": "5c52c0b390eb5e1b27256ef2c295e542",
+      "sha1_before": "e75cd1eb3c09ddc812625a670e049cfb8fc4a4f3",
+      "sha1_after": "77339141a0477a819d425fc975842a4c17898f7d",
+      "sha256_before": "25ac6e37e5d790da9c558cb3ad26badf3a731668f3c67257cdb64d8f69462e02",
+      "sha256_after": "f0e10de4273ba629a447b114a13d7c30b2ff569cbe470367f6499a465064b8b3",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_before": "2026-12-06T11:19:53",
+      "mtime_after": "2026-12-06T14:22:07",
+      "inode_after": 136,
+      "diff": "1a2\n> soc2-intruder:165536:65536\n",
+      "changed_attributes": [
+        "size",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.238+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 23,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.8972031",
+    "full_log": "File '/etc/subuid' modified\nMode: realtime\nChanged attributes: size,inode,mtime,md5,sha1,sha256\nSize changed from '47' to '20'\nOld modification time was: '1796566927', now it is '1796566934'\nOld inode was: '7622', now it is '7621'\nOld md5sum was: '5c52c0b390eb5e1b27256ef2c295e542'\nNew md5sum is : '912170431ea78ea8139735cafa6d9b40'\nOld sha1sum was: '77339141a0477a819d425fc975842a4c17898f7d'\nNew sha1sum is : 'e75cd1eb3c09ddc812625a670e049cfb8fc4a4f3'\nOld sha256sum was: 'f0e10de4273ba629a447b114a13d7c30b2ff569cbe470367f6499a465064b8b3'\nNew sha256sum is : '25ac6e37e5d790da9c558cb3ad26badf3a731668f3c67257cdb64d8f69462e02'\n",
+    "syscheck": {
+      "path": "/etc/subuid",
+      "mode": "realtime",
+      "size_before": "47",
+      "size_after": "20",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_before": "5c52c0b390eb5e1b27256ef2c295e542",
+      "md5_after": "912170431ea78ea8139735cafa6d9b40",
+      "sha1_before": "77339141a0477a819d425fc975842a4c17898f7d",
+      "sha1_after": "e75cd1eb3c09ddc812625a670e049cfb8fc4a4f3",
+      "sha256_before": "f0e10de4273ba629a447b114a13d7c30b2ff569cbe470367f6499a465064b8b3",
+      "sha256_after": "25ac6e37e5d790da9c558cb3ad26badf3a731668f3c67257cdb64d8f69462e02",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_before": "2026-12-06T14:22:07",
+      "mtime_after": "2026-12-06T14:22:14",
+      "inode_before": 7622,
+      "inode_after": 7621,
+      "diff": "2d1\n< soc2-intruder:165536:65536\n",
+      "changed_attributes": [
+        "size",
+        "inode",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.246+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 24,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.8973341",
+    "full_log": "File '/etc/subuid-' modified\nMode: realtime\nChanged attributes: size,mtime,md5,sha1,sha256\nSize changed from '20' to '47'\nOld modification time was: '1796555993', now it is '1796566927'\nOld md5sum was: '912170431ea78ea8139735cafa6d9b40'\nNew md5sum is : '5c52c0b390eb5e1b27256ef2c295e542'\nOld sha1sum was: 'e75cd1eb3c09ddc812625a670e049cfb8fc4a4f3'\nNew sha1sum is : '77339141a0477a819d425fc975842a4c17898f7d'\nOld sha256sum was: '25ac6e37e5d790da9c558cb3ad26badf3a731668f3c67257cdb64d8f69462e02'\nNew sha256sum is : 'f0e10de4273ba629a447b114a13d7c30b2ff569cbe470367f6499a465064b8b3'\n",
+    "syscheck": {
+      "path": "/etc/subuid-",
+      "mode": "realtime",
+      "size_before": "20",
+      "size_after": "47",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_before": "912170431ea78ea8139735cafa6d9b40",
+      "md5_after": "5c52c0b390eb5e1b27256ef2c295e542",
+      "sha1_before": "e75cd1eb3c09ddc812625a670e049cfb8fc4a4f3",
+      "sha1_after": "77339141a0477a819d425fc975842a4c17898f7d",
+      "sha256_before": "25ac6e37e5d790da9c558cb3ad26badf3a731668f3c67257cdb64d8f69462e02",
+      "sha256_after": "f0e10de4273ba629a447b114a13d7c30b2ff569cbe470367f6499a465064b8b3",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_before": "2026-12-06T11:19:53",
+      "mtime_after": "2026-12-06T14:22:07",
+      "inode_after": 498,
+      "diff": "1a2\n> soc2-intruder:165536:65536\n",
+      "changed_attributes": [
+        "size",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.491+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: account database changed (/etc/passwd) by userdel (/usr/sbin/userdel)",
+      "id": "100100",
+      "firedtimes": 11,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_identity"
+      ],
+      "tsc": [
+        "CC6.2",
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.8989440",
+    "full_log": "type=SYSCALL msg=audit(1796566934.220:4336): arch=c00000b7 syscall=56 success=yes exit=5 a0=ffffffffffffff9c a1=c1d988f30f50 a2=8902 a3=0 items=1 ppid=127257 pid=127258 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=79 comm=\"userdel\" exe=\"/usr/sbin/userdel\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566934.220:4336): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566934.220:4336): item=0 name=\"/etc/passwd\" inode=30994 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796566934.220:4336): proctitle=7573657264656C002D7200736F63322D696E747275646572",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4336",
+        "arch": "c00000b7",
+        "syscall": "56",
+        "success": "yes",
+        "exit": "5",
+        "ppid": "127257",
+        "pid": "127258",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "79",
+        "command": "userdel",
+        "exe": "/usr/sbin/userdel",
+        "key": "identity",
+        "cwd": "/home/ubuntu",
+        "file": {
+          "name": "/etc/passwd",
+          "inode": "30994",
+          "mode": "0100644"
+        },
+        "changed_file": "/etc/passwd"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.499+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: account database changed (/etc/shadow) by userdel (/usr/sbin/userdel)",
+      "id": "100100",
+      "firedtimes": 12,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_identity"
+      ],
+      "tsc": [
+        "CC6.2",
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.8997083",
+    "full_log": "type=SYSCALL msg=audit(1796566934.222:4340): arch=c00000b7 syscall=56 success=yes exit=6 a0=ffffffffffffff9c a1=c1d988f313a0 a2=8902 a3=0 items=1 ppid=127257 pid=127258 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=79 comm=\"userdel\" exe=\"/usr/sbin/userdel\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566934.222:4340): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566934.222:4340): item=0 name=\"/etc/shadow\" inode=1321 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PROCTITLE msg=audit(1796566934.222:4340): proctitle=7573657264656C002D7200736F63322D696E747275646572",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4340",
+        "arch": "c00000b7",
+        "syscall": "56",
+        "success": "yes",
+        "exit": "6",
+        "ppid": "127257",
+        "pid": "127258",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "79",
+        "command": "userdel",
+        "exe": "/usr/sbin/userdel",
+        "key": "identity",
+        "cwd": "/home/ubuntu",
+        "file": {
+          "name": "/etc/shadow",
+          "inode": "1321",
+          "mode": "0100640"
+        },
+        "changed_file": "/etc/shadow"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.507+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: account database changed (/etc/group) by userdel (/usr/sbin/userdel)",
+      "id": "100100",
+      "firedtimes": 13,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_identity"
+      ],
+      "tsc": [
+        "CC6.2",
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.9004714",
+    "full_log": "type=SYSCALL msg=audit(1796566934.225:4344): arch=c00000b7 syscall=56 success=yes exit=7 a0=ffffffffffffff9c a1=c1d988f306b0 a2=8902 a3=0 items=1 ppid=127257 pid=127258 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=79 comm=\"userdel\" exe=\"/usr/sbin/userdel\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566934.225:4344): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566934.225:4344): item=0 name=\"/etc/group\" inode=7618 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796566934.225:4344): proctitle=7573657264656C002D7200736F63322D696E747275646572",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4344",
+        "arch": "c00000b7",
+        "syscall": "56",
+        "success": "yes",
+        "exit": "7",
+        "ppid": "127257",
+        "pid": "127258",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "79",
+        "command": "userdel",
+        "exe": "/usr/sbin/userdel",
+        "key": "identity",
+        "cwd": "/home/ubuntu",
+        "file": {
+          "name": "/etc/group",
+          "inode": "7618",
+          "mode": "0100644"
+        },
+        "changed_file": "/etc/group"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.515+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: account database changed (/etc/gshadow) by userdel (/usr/sbin/userdel)",
+      "id": "100100",
+      "firedtimes": 14,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_identity"
+      ],
+      "tsc": [
+        "CC6.2",
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.9012364",
+    "full_log": "type=SYSCALL msg=audit(1796566934.256:4348): arch=c00000b7 syscall=56 success=yes exit=8 a0=ffffffffffffff9c a1=c1d988f317f0 a2=8902 a3=0 items=1 ppid=127257 pid=127258 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=79 comm=\"userdel\" exe=\"/usr/sbin/userdel\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566934.256:4348): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566934.256:4348): item=0 name=\"/etc/gshadow\" inode=7621 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PROCTITLE msg=audit(1796566934.256:4348): proctitle=7573657264656C002D7200736F63322D696E747275646572",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4348",
+        "arch": "c00000b7",
+        "syscall": "56",
+        "success": "yes",
+        "exit": "8",
+        "ppid": "127257",
+        "pid": "127258",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "79",
+        "command": "userdel",
+        "exe": "/usr/sbin/userdel",
+        "key": "identity",
+        "cwd": "/home/ubuntu",
+        "file": {
+          "name": "/etc/gshadow",
+          "inode": "7621",
+          "mode": "0100640"
+        },
+        "changed_file": "/etc/gshadow"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.559+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: account database changed (/etc/passwd) by userdel (/usr/sbin/userdel)",
+      "id": "100100",
+      "firedtimes": 15,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_identity"
+      ],
+      "tsc": [
+        "CC6.2",
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.9039171",
+    "full_log": "type=SYSCALL msg=audit(1796566934.272:4369): arch=c00000b7 syscall=38 success=yes exit=0 a0=ffffffffffffff9c a1=ffffc491e498 a2=ffffffffffffff9c a3=c1d988f30f50 items=5 ppid=127257 pid=127258 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=79 comm=\"userdel\" exe=\"/usr/sbin/userdel\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=renameat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566934.272:4369): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566934.272:4369): item=0 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566934.272:4369): item=1 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566934.272:4369): item=2 name=\"/etc/passwd+\" inode=6176 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566934.272:4369): item=3 name=\"/etc/passwd\" inode=30994 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566934.272:4369): item=4 name=\"/etc/passwd\" inode=6176 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796566934.272:4369): proctitle=7573657264656C002D7200736F63322D696E747275646572",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4369",
+        "arch": "c00000b7",
+        "syscall": "38",
+        "success": "yes",
+        "exit": "0",
+        "ppid": "127257",
+        "pid": "127258",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "79",
+        "command": "userdel",
+        "exe": "/usr/sbin/userdel",
+        "key": "identity",
+        "cwd": "/home/ubuntu",
+        "directory": {
+          "name": "/etc/",
+          "inode": "38",
+          "mode": "040755"
+        },
+        "file": {
+          "name": "/etc/",
+          "inode": "38",
+          "mode": "040755"
+        },
+        "changed_file": "/etc/passwd"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.575+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: account database changed (/etc/shadow) by userdel (/usr/sbin/userdel)",
+      "id": "100100",
+      "firedtimes": 16,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_identity"
+      ],
+      "tsc": [
+        "CC6.2",
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.9053602",
+    "full_log": "type=SYSCALL msg=audit(1796566934.276:4377): arch=c00000b7 syscall=38 success=yes exit=0 a0=ffffffffffffff9c a1=ffffc491e498 a2=ffffffffffffff9c a3=c1d988f313a0 items=5 ppid=127257 pid=127258 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=79 comm=\"userdel\" exe=\"/usr/sbin/userdel\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=renameat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566934.276:4377): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566934.276:4377): item=0 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566934.276:4377): item=1 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566934.276:4377): item=2 name=\"/etc/shadow+\" inode=7624 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PATH msg=audit(1796566934.276:4377): item=3 name=\"/etc/shadow\" inode=1321 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PATH msg=audit(1796566934.276:4377): item=4 name=\"/etc/shadow\" inode=7624 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PROCTITLE msg=audit(1796566934.276:4377): proctitle=7573657264656C002D7200736F63322D696E747275646572",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4377",
+        "arch": "c00000b7",
+        "syscall": "38",
+        "success": "yes",
+        "exit": "0",
+        "ppid": "127257",
+        "pid": "127258",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "79",
+        "command": "userdel",
+        "exe": "/usr/sbin/userdel",
+        "key": "identity",
+        "cwd": "/home/ubuntu",
+        "directory": {
+          "name": "/etc/",
+          "inode": "38",
+          "mode": "040755"
+        },
+        "file": {
+          "name": "/etc/",
+          "inode": "38",
+          "mode": "040755"
+        },
+        "changed_file": "/etc/shadow"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.597+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: account database changed (/etc/group) by userdel (/usr/sbin/userdel)",
+      "id": "100100",
+      "firedtimes": 17,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_identity"
+      ],
+      "tsc": [
+        "CC6.2",
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.9069931",
+    "full_log": "type=SYSCALL msg=audit(1796566934.281:4385): arch=c00000b7 syscall=38 success=yes exit=0 a0=ffffffffffffff9c a1=ffffc491e498 a2=ffffffffffffff9c a3=c1d988f306b0 items=5 ppid=127257 pid=127258 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=79 comm=\"userdel\" exe=\"/usr/sbin/userdel\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=renameat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566934.281:4385): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566934.281:4385): item=0 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566934.281:4385): item=1 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566934.281:4385): item=2 name=\"/etc/group+\" inode=1321 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566934.281:4385): item=3 name=\"/etc/group\" inode=7618 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566934.281:4385): item=4 name=\"/etc/group\" inode=1321 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796566934.281:4385): proctitle=7573657264656C002D7200736F63322D696E747275646572",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4385",
+        "arch": "c00000b7",
+        "syscall": "38",
+        "success": "yes",
+        "exit": "0",
+        "ppid": "127257",
+        "pid": "127258",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "79",
+        "command": "userdel",
+        "exe": "/usr/sbin/userdel",
+        "key": "identity",
+        "cwd": "/home/ubuntu",
+        "directory": {
+          "name": "/etc/",
+          "inode": "38",
+          "mode": "040755"
+        },
+        "file": {
+          "name": "/etc/",
+          "inode": "38",
+          "mode": "040755"
+        },
+        "changed_file": "/etc/group"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.608+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: account database changed (/etc/gshadow) by userdel (/usr/sbin/userdel)",
+      "id": "100100",
+      "firedtimes": 18,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_identity"
+      ],
+      "tsc": [
+        "CC6.2",
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.9082442",
+    "full_log": "type=SYSCALL msg=audit(1796566934.286:4393): arch=c00000b7 syscall=38 success=yes exit=0 a0=ffffffffffffff9c a1=ffffc491e498 a2=ffffffffffffff9c a3=c1d988f317f0 items=5 ppid=127257 pid=127258 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=79 comm=\"userdel\" exe=\"/usr/sbin/userdel\" subj=unconfined key=\"identity\"\u001dARCH=aarch64 SYSCALL=renameat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566934.286:4393): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566934.286:4393): item=0 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566934.286:4393): item=1 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566934.286:4393): item=2 name=\"/etc/gshadow+\" inode=7618 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PATH msg=audit(1796566934.286:4393): item=3 name=\"/etc/gshadow\" inode=7621 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PATH msg=audit(1796566934.286:4393): item=4 name=\"/etc/gshadow\" inode=7618 dev=08:01 mode=0100640 ouid=0 ogid=42 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"shadow\" type=PROCTITLE msg=audit(1796566934.286:4393): proctitle=7573657264656C002D7200736F63322D696E747275646572",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4393",
+        "arch": "c00000b7",
+        "syscall": "38",
+        "success": "yes",
+        "exit": "0",
+        "ppid": "127257",
+        "pid": "127258",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "79",
+        "command": "userdel",
+        "exe": "/usr/sbin/userdel",
+        "key": "identity",
+        "cwd": "/home/ubuntu",
+        "directory": {
+          "name": "/etc/",
+          "inode": "38",
+          "mode": "040755"
+        },
+        "file": {
+          "name": "/etc/",
+          "inode": "38",
+          "mode": "040755"
+        },
+        "changed_file": "/etc/gshadow"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:15.981+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 25,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566935.9115738",
+    "full_log": "File '/etc/hosts' modified\nMode: realtime\nChanged attributes: size,mtime,md5,sha1,sha256\nSize changed from '535' to '565'\nOld modification time was: '1796555985', now it is '1796566935'\nOld md5sum was: 'b360168e9bdff8716ad41f09a723c478'\nNew md5sum is : '1c7b6fd20bd3309db4fbc8201f591946'\nOld sha1sum was: '0a558a89d887dd83f20b1808138903adfad8f83a'\nNew sha1sum is : 'b624bab39310867bcd2d5ab03fa6f203c15edf12'\nOld sha256sum was: '2b7825fa7b4f23e1ba9e9483cdecb9818a89ecf9b4ece9c76ce5e5fd4845dc68'\nNew sha256sum is : 'f1480e21ee04e3ad557cece2e6cff8c9cf08a1b5879df67d510733b6d382908e'\n",
+    "syscheck": {
+      "path": "/etc/hosts",
+      "mode": "realtime",
+      "size_before": "535",
+      "size_after": "565",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_before": "b360168e9bdff8716ad41f09a723c478",
+      "md5_after": "1c7b6fd20bd3309db4fbc8201f591946",
+      "sha1_before": "0a558a89d887dd83f20b1808138903adfad8f83a",
+      "sha1_after": "b624bab39310867bcd2d5ab03fa6f203c15edf12",
+      "sha256_before": "2b7825fa7b4f23e1ba9e9483cdecb9818a89ecf9b4ece9c76ce5e5fd4845dc68",
+      "sha256_after": "f1480e21ee04e3ad557cece2e6cff8c9cf08a1b5879df67d510733b6d382908e",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_before": "2026-12-06T11:19:45",
+      "mtime_after": "2026-12-06T14:22:15",
+      "inode_after": 569,
+      "diff": "15a16\n> # soc2-tamper-test 1796566935\n",
+      "changed_attributes": [
+        "size",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:17.596+0000",
+    "rule": {
+      "level": 5,
+      "description": "auditd: hostname or network config changed (/etc/hosts) by bash (/usr/bin/bash)",
+      "id": "100106",
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_config"
+      ],
+      "tsc": [
+        "CC8.1"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566937.9136494",
+    "full_log": "type=SYSCALL msg=audit(1796566935.121:4441): arch=c00000b7 syscall=56 success=yes exit=3 a0=ffffffffffffff9c a1=c3fbddd4ddc0 a2=441 a3=1b6 items=2 ppid=127393 pid=127395 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=81 comm=\"bash\" exe=\"/usr/bin/bash\" subj=unconfined key=\"system_locale\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566935.121:4441): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566935.121:4441): item=0 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566935.121:4441): item=1 name=\"/etc/hosts\" inode=569 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796566935.121:4441): proctitle=62617368002D63006563686F20272320736F63322D74616D7065722D74657374203137393635363639333527203E3E202F6574632F686F737473",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4441",
+        "arch": "c00000b7",
+        "syscall": "56",
+        "success": "yes",
+        "exit": "3",
+        "ppid": "127393",
+        "pid": "127395",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "81",
+        "command": "bash",
+        "exe": "/usr/bin/bash",
+        "key": "system_locale",
+        "cwd": "/home/ubuntu",
+        "directory": {
+          "name": "/etc/",
+          "inode": "38",
+          "mode": "040755"
+        },
+        "file": {
+          "name": "/etc/hosts",
+          "inode": "569",
+          "mode": "0100644"
+        },
+        "changed_file": "/etc/hosts"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:23.193+0000",
+    "rule": {
+      "level": 7,
+      "description": "Integrity checksum changed.",
+      "id": "550",
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ],
+        "technique": [
+          "Stored Data Manipulation"
+        ]
+      },
+      "firedtimes": 26,
+      "mail": false,
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "pci_dss": [
+        "11.5"
+      ],
+      "gpg13": [
+        "4.11"
+      ],
+      "gdpr": [
+        "II_5.1.f"
+      ],
+      "hipaa": [
+        "164.312.c.1",
+        "164.312.c.2"
+      ],
+      "nist_800_53": [
+        "SI.7"
+      ],
+      "tsc": [
+        "PI1.4",
+        "PI1.5",
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566943.9144624",
+    "full_log": "File '/etc/hosts' modified\nMode: realtime\nChanged attributes: size,inode,mtime,md5,sha1,sha256\nSize changed from '565' to '535'\nOld modification time was: '1796566935', now it is '1796566942'\nOld inode was: '569', now it is '7623'\nOld md5sum was: '1c7b6fd20bd3309db4fbc8201f591946'\nNew md5sum is : 'b360168e9bdff8716ad41f09a723c478'\nOld sha1sum was: 'b624bab39310867bcd2d5ab03fa6f203c15edf12'\nNew sha1sum is : '0a558a89d887dd83f20b1808138903adfad8f83a'\nOld sha256sum was: 'f1480e21ee04e3ad557cece2e6cff8c9cf08a1b5879df67d510733b6d382908e'\nNew sha256sum is : '2b7825fa7b4f23e1ba9e9483cdecb9818a89ecf9b4ece9c76ce5e5fd4845dc68'\n",
+    "syscheck": {
+      "path": "/etc/hosts",
+      "mode": "realtime",
+      "size_before": "565",
+      "size_after": "535",
+      "perm_after": "rw-r--r--",
+      "uid_after": "0",
+      "gid_after": "0",
+      "md5_before": "1c7b6fd20bd3309db4fbc8201f591946",
+      "md5_after": "b360168e9bdff8716ad41f09a723c478",
+      "sha1_before": "b624bab39310867bcd2d5ab03fa6f203c15edf12",
+      "sha1_after": "0a558a89d887dd83f20b1808138903adfad8f83a",
+      "sha256_before": "f1480e21ee04e3ad557cece2e6cff8c9cf08a1b5879df67d510733b6d382908e",
+      "sha256_after": "2b7825fa7b4f23e1ba9e9483cdecb9818a89ecf9b4ece9c76ce5e5fd4845dc68",
+      "uname_after": "root",
+      "gname_after": "root",
+      "mtime_before": "2026-12-06T14:22:15",
+      "mtime_after": "2026-12-06T14:22:22",
+      "inode_before": 569,
+      "inode_after": 7623,
+      "diff": "16d15\n< # soc2-tamper-test 1796566935\n",
+      "changed_attributes": [
+        "size",
+        "inode",
+        "mtime",
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "event": "modified"
+    },
+    "decoder": {
+      "name": "syscheck_integrity_changed"
+    },
+    "location": "syscheck"
+  },
+  {
+    "timestamp": "2026-12-06T14:22:23.683+0000",
+    "rule": {
+      "level": 5,
+      "description": "auditd: hostname or network config changed (/etc/hosts) by sed (/usr/bin/sed)",
+      "id": "100106",
+      "firedtimes": 2,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_config"
+      ],
+      "tsc": [
+        "CC8.1"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796566943.9156867",
+    "full_log": "type=SYSCALL msg=audit(1796566942.305:4460): arch=c00000b7 syscall=38 success=yes exit=0 a0=ffffffffffffff9c a1=bdb401f16890 a2=ffffffffffffff9c a3=ffffc0c3ae4d items=5 ppid=127448 pid=127450 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=82 comm=\"sed\" exe=\"/usr/bin/sed\" subj=unconfined key=\"system_locale\"\u001dARCH=aarch64 SYSCALL=renameat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796566942.305:4460): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796566942.305:4460): item=0 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566942.305:4460): item=1 name=\"/etc/\" inode=38 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566942.305:4460): item=2 name=\"/etc/sed1PO9zA\" inode=7623 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566942.305:4460): item=3 name=\"/etc/hosts\" inode=569 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796566942.305:4460): item=4 name=\"/etc/hosts\" inode=7623 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796566942.305:4460): proctitle=736564002D69002F5E2320736F63322D74616D7065722D74657374202F64002F6574632F686F737473",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4460",
+        "arch": "c00000b7",
+        "syscall": "38",
+        "success": "yes",
+        "exit": "0",
+        "ppid": "127448",
+        "pid": "127450",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "82",
+        "command": "sed",
+        "exe": "/usr/bin/sed",
+        "key": "system_locale",
+        "cwd": "/home/ubuntu",
+        "directory": {
+          "name": "/etc/",
+          "inode": "38",
+          "mode": "040755"
+        },
+        "file": {
+          "name": "/etc/",
+          "inode": "38",
+          "mode": "040755"
+        },
+        "changed_file": "/etc/hosts"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:24:54.879+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: sudo rules changed (/etc/sudoers.d/zz-audit-check) by touch (/usr/bin/touch)",
+      "id": "100101",
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_privilege"
+      ],
+      "tsc": [
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796567094.9387498",
+    "full_log": "type=SYSCALL msg=audit(1796567092.797:4943): arch=c00000b7 syscall=56 success=yes exit=3 a0=ffffffffffffff9c a1=ffffec2a2db1 a2=941 a3=1b6 items=2 ppid=206294 pid=206295 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=114 comm=\"touch\" exe=\"/usr/bin/touch\" subj=unconfined key=\"scope\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796567092.797:4943): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796567092.797:4943): item=0 name=\"/etc/sudoers.d/\" inode=1273 dev=08:01 mode=040750 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796567092.797:4943): item=1 name=\"/etc/sudoers.d/zz-audit-check\" inode=569 dev=08:01 mode=0100640 ouid=0 ogid=0 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796567092.797:4943): proctitle=746F756368002F6574632F7375646F6572732E642F7A7A2D61756469742D636865636B",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4943",
+        "arch": "c00000b7",
+        "syscall": "56",
+        "success": "yes",
+        "exit": "3",
+        "ppid": "206294",
+        "pid": "206295",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "114",
+        "command": "touch",
+        "exe": "/usr/bin/touch",
+        "key": "scope",
+        "cwd": "/home/ubuntu",
+        "directory": {
+          "name": "/etc/sudoers.d/",
+          "inode": "1273",
+          "mode": "040750"
+        },
+        "file": {
+          "name": "/etc/sudoers.d/zz-audit-check",
+          "inode": "569",
+          "mode": "0100640"
+        },
+        "changed_file": "/etc/sudoers.d/zz-audit-check"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:24:54.882+0000",
+    "rule": {
+      "level": 10,
+      "description": "auditd: sudo rules changed (/etc/sudoers.d/zz-audit-check) by rm (/usr/bin/rm)",
+      "id": "100101",
+      "firedtimes": 2,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_privilege"
+      ],
+      "tsc": [
+        "CC6.3",
+        "CC7.2"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796567094.9389494",
+    "full_log": "type=SYSCALL msg=audit(1796567092.798:4944): arch=c00000b7 syscall=35 success=yes exit=0 a0=ffffff9c a1=c72b13105140 a2=0 a3=0 items=2 ppid=206294 pid=206296 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=114 comm=\"rm\" exe=\"/usr/bin/rm\" subj=unconfined key=\"scope\"\u001dARCH=aarch64 SYSCALL=unlinkat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796567092.798:4944): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796567092.798:4944): item=0 name=\"/etc/sudoers.d/\" inode=1273 dev=08:01 mode=040750 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796567092.798:4944): item=1 name=\"/etc/sudoers.d/zz-audit-check\" inode=569 dev=08:01 mode=0100640 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796567092.798:4944): proctitle=726D002D66002F6574632F7375646F6572732E642F7A7A2D61756469742D636865636B",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4944",
+        "arch": "c00000b7",
+        "syscall": "35",
+        "success": "yes",
+        "exit": "0",
+        "ppid": "206294",
+        "pid": "206296",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "114",
+        "command": "rm",
+        "exe": "/usr/bin/rm",
+        "key": "scope",
+        "cwd": "/home/ubuntu",
+        "directory": {
+          "name": "/etc/sudoers.d/",
+          "inode": "1273",
+          "mode": "040750"
+        },
+        "file": {
+          "name": "/etc/sudoers.d/zz-audit-check",
+          "inode": "569",
+          "mode": "0100640"
+        },
+        "changed_file": "/etc/sudoers.d/zz-audit-check"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:24:54.885+0000",
+    "rule": {
+      "level": 8,
+      "description": "auditd: SSH server configuration changed (/etc/ssh/sshd_config.d/zz-audit-check.conf) by touch (/usr/bin/touch)",
+      "id": "100103",
+      "firedtimes": 1,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_config"
+      ],
+      "tsc": [
+        "CC7.1",
+        "CC8.1"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796567094.9391462",
+    "full_log": "type=SYSCALL msg=audit(1796567092.799:4945): arch=c00000b7 syscall=56 success=yes exit=3 a0=ffffffffffffff9c a1=ffffd6f24da4 a2=941 a3=1b6 items=2 ppid=206294 pid=206297 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=114 comm=\"touch\" exe=\"/usr/bin/touch\" subj=unconfined key=\"sshd_config\"\u001dARCH=aarch64 SYSCALL=openat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796567092.799:4945): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796567092.799:4945): item=0 name=\"/etc/ssh/sshd_config.d/\" inode=1339 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796567092.799:4945): item=1 name=\"/etc/ssh/sshd_config.d/zz-audit-check.conf\" inode=569 dev=08:01 mode=0100640 ouid=0 ogid=0 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796567092.799:4945): proctitle=746F756368002F6574632F7373682F737368645F636F6E6669672E642F7A7A2D61756469742D636865636B2E636F6E66",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4945",
+        "arch": "c00000b7",
+        "syscall": "56",
+        "success": "yes",
+        "exit": "3",
+        "ppid": "206294",
+        "pid": "206297",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "114",
+        "command": "touch",
+        "exe": "/usr/bin/touch",
+        "key": "sshd_config",
+        "cwd": "/home/ubuntu",
+        "directory": {
+          "name": "/etc/ssh/sshd_config.d/",
+          "inode": "1339",
+          "mode": "040755"
+        },
+        "file": {
+          "name": "/etc/ssh/sshd_config.d/zz-audit-check.conf",
+          "inode": "569",
+          "mode": "0100640"
+        },
+        "changed_file": "/etc/ssh/sshd_config.d/zz-audit-check.conf"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
+  },
+  {
+    "timestamp": "2026-12-06T14:24:54.886+0000",
+    "rule": {
+      "level": 8,
+      "description": "auditd: SSH server configuration changed (/etc/ssh/sshd_config.d/zz-audit-check.conf) by rm (/usr/bin/rm)",
+      "id": "100103",
+      "firedtimes": 2,
+      "mail": false,
+      "groups": [
+        "local",
+        "audit",
+        "soc2",
+        "audit_config"
+      ],
+      "tsc": [
+        "CC7.1",
+        "CC8.1"
+      ]
+    },
+    "agent": {
+      "id": "001",
+      "name": "web1",
+      "ip": "192.168.252.3"
+    },
+    "manager": {
+      "name": "wazuh"
+    },
+    "id": "1796567094.9393574",
+    "full_log": "type=SYSCALL msg=audit(1796567092.800:4946): arch=c00000b7 syscall=35 success=yes exit=0 a0=ffffff9c a1=b85a2543e140 a2=0 a3=0 items=2 ppid=206294 pid=206298 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=114 comm=\"rm\" exe=\"/usr/bin/rm\" subj=unconfined key=\"sshd_config\"\u001dARCH=aarch64 SYSCALL=unlinkat AUID=\"ubuntu\" UID=\"root\" GID=\"root\" EUID=\"root\" SUID=\"root\" FSUID=\"root\" EGID=\"root\" SGID=\"root\" FSGID=\"root\" type=CWD msg=audit(1796567092.800:4946): cwd=\"/home/ubuntu\" type=PATH msg=audit(1796567092.800:4946): item=0 name=\"/etc/ssh/sshd_config.d/\" inode=1339 dev=08:01 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PATH msg=audit(1796567092.800:4946): item=1 name=\"/etc/ssh/sshd_config.d/zz-audit-check.conf\" inode=569 dev=08:01 mode=0100640 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0\u001dOUID=\"root\" OGID=\"root\" type=PROCTITLE msg=audit(1796567092.800:4946): proctitle=726D002D66002F6574632F7373682F737368645F636F6E6669672E642F7A7A2D61756469742D636865636B2E636F6E66",
+    "decoder": {
+      "parent": "auditd",
+      "name": "auditd"
+    },
+    "data": {
+      "audit": {
+        "type": "SYSCALL",
+        "id": "4946",
+        "arch": "c00000b7",
+        "syscall": "35",
+        "success": "yes",
+        "exit": "0",
+        "ppid": "206294",
+        "pid": "206298",
+        "auid": "1000",
+        "uid": "0",
+        "gid": "0",
+        "euid": "0",
+        "suid": "0",
+        "fsuid": "0",
+        "egid": "0",
+        "sgid": "0",
+        "fsgid": "0",
+        "tty": "(none)",
+        "session": "114",
+        "command": "rm",
+        "exe": "/usr/bin/rm",
+        "key": "sshd_config",
+        "cwd": "/home/ubuntu",
+        "directory": {
+          "name": "/etc/ssh/sshd_config.d/",
+          "inode": "1339",
+          "mode": "040755"
+        },
+        "file": {
+          "name": "/etc/ssh/sshd_config.d/zz-audit-check.conf",
+          "inode": "569",
+          "mode": "0100640"
+        },
+        "changed_file": "/etc/ssh/sshd_config.d/zz-audit-check.conf"
+      }
+    },
+    "location": "/var/log/audit/audit.log"
   }
 ]

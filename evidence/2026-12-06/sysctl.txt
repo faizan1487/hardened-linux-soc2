@@ -1,4 +1,4 @@
-# Collected: 2026-12-06T11:21:31Z
+# Collected: 2026-12-06T14:25:19Z
 # Host: web1
 # Command: sysctl -a 2>/dev/null | grep -E '^(net.ipv4.(ip_forward|tcp_syncookies|conf.all.(rp_filter|accept_redirects|send_redirects|accept_source_route|log_martians))|kernel.(randomize_va_space|kptr_restrict|dmesg_restrict|yama.ptrace_scope)|fs.(suid_dumpable|protected_(hard|sym)links)) '
 

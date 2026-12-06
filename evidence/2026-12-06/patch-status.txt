@@ -1,4 +1,4 @@
-# Collected: 2026-12-06T11:21:31Z
+# Collected: 2026-12-06T14:25:19Z
 # Host: web1
 # Command: lsb_release -ds; uname -r; echo; echo '--- pending updates (simulated)'; apt-get -s -o Debug::NoLocking=1 upgrade 2>/dev/null | grep -c '^Inst' || true; apt-get -s -o Debug::NoLocking=1 upgrade 2>/dev/null | grep '^Inst' | grep -i security || echo 'no pending security updates'; echo; echo '--- unattended-upgrades'; systemctl is-enabled unattended-upgrades; cat /etc/apt/apt.conf.d/20auto-upgrades; echo; tail -n 20 /var/log/unattended-upgrades/unattended-upgrades.log 2>/dev/null || echo 'no unattended-upgrades log yet'; echo; test -f /var/run/reboot-required && echo 'REBOOT REQUIRED' || echo 'no reboot required'
 

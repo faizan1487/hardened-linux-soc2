@@ -1,20 +1,20 @@
-46	level 10	rule 100100	auditd: account database changed (/etc/group) by /usr/sbin/useradd
-4	level 10	rule 100101	auditd: sudo rules changed () by 
+64	level 10	rule 100100	auditd: account database changed (/etc/gshadow) by userdel (/usr/sbin/userdel)
+9	level 10	rule 100101	auditd: sudo rules changed (/etc/sudoers.d/zz-audit-check) by rm (/usr/bin/rm)
 3	level 10	rule 100120	fail2ban banned 192.168.252.4 (jail: sshd)
 1	level 10	rule 5712	sshd: brute force trying to get access to the system. Non existent user.
 1	level 10	rule 80703	Auditd: Daemon End.
 1	level 9	rule 19011	CIS Ubuntu Linux 24.04 LTS Benchmark v1.0.0.: Ensure suspicious packets are logged.: Status changed from passed to failed
-4	level 8	rule 100103	auditd: SSH server configuration changed ()
-7	level 8	rule 100105	auditd: kernel module loaded or removed by 
-2	level 8	rule 5901	New group added to the system.
-2	level 8	rule 5902	New user added to the system.
-102	level 7	rule 19007	CIS Ubuntu Linux 24.04 LTS Benchmark v1.0.0.: Ensure unused filesystems kernel modules are not available.
+8	level 8	rule 100103	auditd: SSH server configuration changed (/etc/ssh/sshd_config.d/zz-audit-check.conf) by rm (/usr/bin/rm)
+9	level 8	rule 100105	auditd: kernel module loaded or removed by modprobe (/usr/bin/kmod)
+3	level 8	rule 5901	New group added to the system.
+3	level 8	rule 5902	New user added to the system.
+102	level 7	rule 19007	CIS Ubuntu Linux 24.04 LTS Benchmark v1.0.0.: Ensure filesystem integrity is regularly checked.
 152	level 7	rule 2902	New dpkg (Debian Package) installed.
 238	level 7	rule 2904	Dpkg (Debian Package) half configured.
-360	level 7	rule 550	Integrity checksum changed.
-217	level 7	rule 553	File deleted.
-4	level 5	rule 100104	auditd: system time or timezone changed by 
-14	level 5	rule 100106	auditd: hostname or network config changed (/etc/hosts)
-4	level 5	rule 19003	SCA summary: CIS Ubuntu Linux 24.04 LTS Benchmark v1.0.0.: Score less than 80% (62)
-236	level 5	rule 554	File added to the system.
+386	level 7	rule 550	Integrity checksum changed.
+223	level 7	rule 553	File deleted.
+5	level 5	rule 100104	auditd: system time or timezone changed by date (/usr/bin/date)
+16	level 5	rule 100106	auditd: hostname or network config changed (/etc/hosts) by sed (/usr/bin/sed)
+4	level 5	rule 19003	SCA summary: CIS Ubuntu Linux 24.04 LTS Benchmark v1.0.0.: Score less than 80% (63)
+242	level 5	rule 554	File added to the system.
 22	level 5	rule 5710	sshd: Attempt to login using a non-existent user

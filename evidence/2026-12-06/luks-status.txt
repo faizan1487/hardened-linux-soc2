@@ -1,4 +1,4 @@
-# Collected: 2026-12-06T11:21:31Z
+# Collected: 2026-12-06T14:25:19Z
 # Host: web1
 # Command: cryptsetup status srvdata; echo; cryptsetup luksDump /var/lib/luks/data.img | grep -Ev '^\s+(Salt|Digest):'; echo; findmnt /srv/data; echo; grep srvdata /etc/crypttab; echo; ls -l /etc/luks-keys/
 
