@@ -1,0 +1,4 @@
+---
+# Example only. scripts/vault-init.sh creates the real vault.yml with random values and encrypts it.
+vault_wazuh_enrollment_password: "change-me"
+vault_luks_recovery_passphrase: "change-me"

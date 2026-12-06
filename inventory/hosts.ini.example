@@ -1,0 +1,16 @@
+# Example only. scripts/gen-inventory.sh writes the real inventory/hosts.ini from the VM IPs.
+[wazuh_manager]
+wazuh ansible_host=192.168.64.10
+
+[targets]
+web1 ansible_host=192.168.64.11
+
+[attackers]
+attacker ansible_host=192.168.64.12
+
+[all:vars]
+ansible_user=ubuntu
+ansible_ssh_private_key_file=/path/to/hardened-linux-soc2/.lab/id_ed25519
+lab_profile=lite
+admin_ip=192.168.64.1
+attacker_ip=192.168.64.12
