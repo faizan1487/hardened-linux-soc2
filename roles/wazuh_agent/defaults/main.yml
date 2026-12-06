@@ -1,0 +1,17 @@
+---
+wazuh_agent_fim_directories:
+  - { path: /etc, options: 'realtime="yes" check_all="yes" report_changes="yes"' }
+  - { path: /usr/bin, options: 'realtime="yes" check_all="yes"' }
+  - { path: /srv/data, options: 'realtime="yes" check_all="yes"' }
+
+# Never send the content of these files to the manager, even though /etc has report_changes on.
+wazuh_agent_fim_nodiff_regex: '^/etc/g?shadow-?$|^/etc/luks-keys/|^/etc/ssh/ssh_host_.*_key$|^/etc/sudoers'
+
+wazuh_agent_log_files:
+  - { format: syslog, path: /var/log/auth.log }
+  - { format: syslog, path: /var/log/syslog }
+  - { format: syslog, path: /var/log/dpkg.log }
+  - { format: syslog, path: /var/log/fail2ban.log }
+  - { format: audit, path: /var/log/audit/audit.log }
+  - { format: apache, path: /var/log/nginx/access.log }
+  - { format: syslog, path: /var/log/nginx/error.log }

@@ -1,0 +1,14 @@
+---
+galaxy_info:
+  role_name: wazuh_agent
+  namespace: lab
+  author: Faizan Ahmed
+  description: "Wazuh agent with enrollment password, FIM and log monitoring"
+  license: MIT
+  min_ansible_version: "2.15"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - noble
+dependencies:
+  - role: wazuh_repo

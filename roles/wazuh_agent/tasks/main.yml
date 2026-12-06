@@ -1,0 +1,53 @@
+---
+- name: Install wazuh-agent
+  ansible.builtin.apt:
+    name: "wazuh-agent={{ wazuh_version }}-1"
+    state: present
+    update_cache: true
+
+- name: Hold wazuh-agent at the manager's version
+  ansible.builtin.dpkg_selections:
+    name: wazuh-agent
+    selection: hold
+
+- name: Write the enrollment password
+  ansible.builtin.copy:
+    dest: /var/ossec/etc/authd.pass
+    content: "{{ wazuh_enrollment_password }}\n"
+    owner: root
+    group: wazuh
+    mode: "0640"
+  no_log: true
+  notify: Restart wazuh-agent
+
+- name: Configure the agent (manager address, FIM, logs)
+  ansible.builtin.template:
+    src: ossec.conf.j2
+    dest: /var/ossec/etc/ossec.conf
+    owner: root
+    group: wazuh
+    mode: "0640"
+  notify: Restart wazuh-agent
+
+- name: Enable and start wazuh-agent
+  ansible.builtin.systemd_service:
+    name: wazuh-agent
+    enabled: true
+    state: started
+
+- name: Apply config changes before checking registration
+  ansible.builtin.meta: flush_handlers
+
+- name: Wait until the agent has enrolled with the manager
+  ansible.builtin.wait_for:
+    path: /var/ossec/etc/client.keys
+    search_regex: " {{ inventory_hostname }} "
+    timeout: 180
+
+- name: Wait until the agent is connected
+  ansible.builtin.command: grep -q "^status='connected'" /var/ossec/var/run/wazuh-agentd.state
+  register: wazuh_agent_state
+  until: wazuh_agent_state.rc == 0
+  retries: 24
+  delay: 5
+  changed_when: false
