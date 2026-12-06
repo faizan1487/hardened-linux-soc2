@@ -1,7 +1,8 @@
 <!-- {{ ansible_managed }} -->
-<!-- Example line: 2026-12-06 10:00:00,123 fail2ban.actions [1234]: NOTICE  [sshd] Ban 192.168.64.7 -->
+<!-- Line: 2026-12-06 10:38:59,590 fail2ban.actions [44404]: NOTICE  [sshd] Ban 192.168.252.4
+     Wazuh's pre-decoder takes "fail2ban.actions" as the hostname, so decoders see only "[44404]: NOTICE ...". -->
 <decoder name="fail2ban">
-  <prematch type="pcre2">fail2ban\.actions\s+\[\d+\]:\s+NOTICE</prematch>
+  <prematch type="pcre2">NOTICE\s+\[\S+\]\s+(?:Ban|Unban)\s</prematch>
 </decoder>
 
 <decoder name="fail2ban-action">
