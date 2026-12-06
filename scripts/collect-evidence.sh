@@ -81,7 +81,7 @@ echo "    wazuh-sca-score.json ($(jq -r '.score_percent' "$dir/wazuh-sca-score.j
 log "Exporting the last 24 hours of web1 alerts (level 5 and above)"
 since="$(on wazuh "date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%S")"
 alerts_since "$since" '.agent.name=="web1" and .rule.level >= 5' | jq -s '.' > "$dir/recent-alerts.json"
-jq -r 'group_by(.rule.id) | map({id: .[0].rule.id, level: .[0].rule.level, count: length, description: .[0].rule.description})
+jq -r 'group_by(.rule.id) | map({id: .[0].rule.id, level: .[0].rule.level, count: length, description: .[-1].rule.description})
        | sort_by(-.level) | .[] | "\(.count)\tlevel \(.level)\trule \(.id)\t\(.description)"' \
   "$dir/recent-alerts.json" > "$dir/recent-alerts-summary.txt"
 echo "    recent-alerts.json ($(jq length "$dir/recent-alerts.json") alerts), recent-alerts-summary.txt"
