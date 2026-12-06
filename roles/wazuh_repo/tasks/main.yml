@@ -7,8 +7,17 @@
     group: root
     mode: "0644"
 
+- name: Remove the old one-line repository file, if an earlier run made one
+  ansible.builtin.file:
+    path: /etc/apt/sources.list.d/wazuh.list
+    state: absent
+
 - name: Add the Wazuh apt repository
-  ansible.builtin.apt_repository:
-    repo: deb [signed-by=/etc/apt/keyrings/wazuh.asc] https://packages.wazuh.com/4.x/apt/ stable main
-    filename: wazuh
+  ansible.builtin.deb822_repository:
+    name: wazuh
+    types: deb
+    uris: https://packages.wazuh.com/4.x/apt/
+    suites: stable
+    components: main
+    signed_by: /etc/apt/keyrings/wazuh.asc
     state: present
