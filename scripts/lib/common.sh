@@ -66,10 +66,11 @@ manager_now() {
 }
 
 # Print alerts from alerts.json newer than $1 that match the jq filter $2.
+# Lines are parsed one by one so a half-written last line is skipped.
 alerts_since() {
   local since="$1" filter="$2"
   manager_exec "cat /var/ossec/logs/alerts/alerts.json" \
-    | jq -c --arg since "$since" "select(.timestamp >= \$since) | select($filter)"
+    | jq -cR --arg since "$since" "fromjson? | select(.timestamp >= \$since) | select($filter)"
 }
 
 # Wait up to $3 seconds for at least one alert matching $2 newer than $1.
