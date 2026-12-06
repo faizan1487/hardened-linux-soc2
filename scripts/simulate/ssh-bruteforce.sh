@@ -5,12 +5,12 @@
 # shellcheck source=lib.sh
 source "$(dirname "$0")/lib.sh"
 
-WEB1_IP="$(vm_ip web1)"
-ATTACKER_IP="$(vm_ip attacker)"
+WEB1_IP="$(host_ip web1)"
+ATTACKER_IP="$(host_ip attacker)"
 since="$(manager_now)"
 
 log "SSH brute force: attacker ($ATTACKER_IP) -> web1 ($WEB1_IP), 20 attempts"
-multipass exec attacker -- bash -c "
+on attacker "
   for i in \$(seq 1 20); do
     timeout 6 ssh -o BatchMode=yes -o PubkeyAuthentication=no -o StrictHostKeyChecking=no \
       -o UserKnownHostsFile=/dev/null -o ConnectTimeout=4 -o LogLevel=ERROR \
@@ -26,7 +26,7 @@ grep -q "$ATTACKER_IP" "$SIM_OUT/ssh-bruteforce-fail2ban.txt" || die "fail2ban d
 ok "fail2ban banned $ATTACKER_IP"
 
 log "Confirming the attacker can no longer reach SSH"
-if multipass exec attacker -- nc -z -w 3 "$WEB1_IP" 22 2>/dev/null; then
+if on attacker "nc -z -w 3 $WEB1_IP 22" 2>/dev/null; then
   warn "Port 22 still answers from the attacker"
 else
   ok "Port 22 is blocked for the attacker"

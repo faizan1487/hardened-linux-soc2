@@ -34,10 +34,21 @@ vm_exists() {
   multipass info "$1" >/dev/null 2>&1
 }
 
-# Run a command as root on a VM.
+# IP of a lab host, from the generated inventory (falls back to asking Multipass).
+host_ip() {
+  local ip
+  ip="$(awk -v h="$1" '$1 == h { for (i = 2; i <= NF; i++) if ($i ~ /^ansible_host=/) { sub(/^ansible_host=/, "", $i); print $i } }' \
+    "$REPO_ROOT/inventory/hosts.ini" 2>/dev/null)"
+  [[ -n "$ip" ]] || ip="$(vm_ip "$1")"
+  echo "$ip"
+}
+
+# Run a command as root on a VM over SSH with the lab key. (multipass exec hangs intermittently.)
 on() {
   local vm="$1"; shift
-  multipass exec "$vm" -- sudo bash -c "$*"
+  ssh -n -i "$LAB_DIR/id_ed25519" -o BatchMode=yes -o ConnectTimeout=10 -o ServerAliveInterval=15 \
+    -o UserKnownHostsFile="$LAB_DIR/known_hosts" -o StrictHostKeyChecking=accept-new -o LogLevel=ERROR \
+    "ubuntu@$(host_ip "$vm")" "sudo bash -c $(printf '%q' "$*")"
 }
 
 # Run a command inside the Wazuh manager, wherever it lives for this profile.
