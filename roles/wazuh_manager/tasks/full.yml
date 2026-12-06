@@ -1,0 +1,71 @@
+---
+# Full profile: the official wazuh-docker single-node stack (manager + indexer + dashboard).
+# Built as an option for a 16 GB machine. It was not run in this lab; see the README limits.
+- name: Install Docker and git
+  ansible.builtin.apt:
+    name:
+      - docker.io
+      - docker-compose-v2
+      - git
+      - jq
+    state: present
+    update_cache: true
+
+- name: Raise vm.max_map_count for the indexer
+  ansible.posix.sysctl:
+    name: vm.max_map_count
+    value: "262144"
+    sysctl_file: /etc/sysctl.d/60-wazuh-indexer.conf
+    state: present
+    reload: true
+
+- name: Check out wazuh-docker at the pinned version
+  ansible.builtin.git:
+    repo: https://github.com/wazuh/wazuh-docker.git
+    dest: "{{ wazuh_manager_docker_dir }}"
+    version: "v{{ wazuh_version }}"
+    depth: 1
+    force: false
+
+- name: Generate the indexer TLS certificates once
+  ansible.builtin.command: docker compose -f generate-indexer-certs.yml run --rm generator
+  args:
+    chdir: "{{ wazuh_manager_docker_dir }}/single-node"
+    creates: "{{ wazuh_manager_docker_dir }}/single-node/config/wazuh_indexer_ssl_certs/root-ca.pem"
+
+- name: Require the enrollment password for new agents
+  ansible.builtin.replace:
+    path: "{{ wazuh_manager_docker_dir }}/single-node/config/wazuh_cluster/wazuh_manager.conf"
+    regexp: "<use_password>no</use_password>"
+    replace: "<use_password>yes</use_password>"
+  notify: Restart wazuh stack
+
+- name: Create the folder for lab files
+  ansible.builtin.file:
+    path: "{{ wazuh_manager_docker_dir }}/single-node/lab"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Write the lab files that the compose override mounts
+  ansible.builtin.template:
+    src: "{{ item.src }}"
+    dest: "{{ wazuh_manager_docker_dir }}/single-node/{{ item.dest }}"
+    owner: root
+    group: root
+    mode: "{{ item.mode }}"
+  loop:
+    - { src: local_rules.xml.j2, dest: lab/local_rules.xml, mode: "0644" }
+    - { src: local_decoder.xml.j2, dest: lab/local_decoder.xml, mode: "0644" }
+    - { src: authd.pass.j2, dest: lab/authd.pass, mode: "0640" }
+    - { src: docker-compose.override.yml.j2, dest: docker-compose.override.yml, mode: "0644" }
+  no_log: "{{ item.src == 'authd.pass.j2' }}"
+  notify: Restart wazuh stack
+
+- name: Start the stack
+  ansible.builtin.command: docker compose up -d
+  args:
+    chdir: "{{ wazuh_manager_docker_dir }}/single-node"
+  register: wazuh_manager_compose_up
+  changed_when: "'Started' in wazuh_manager_compose_up.stderr or 'Created' in wazuh_manager_compose_up.stderr"

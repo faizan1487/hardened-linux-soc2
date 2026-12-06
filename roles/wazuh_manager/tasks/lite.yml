@@ -1,0 +1,65 @@
+---
+- name: Install wazuh-manager and jq
+  ansible.builtin.apt:
+    name:
+      - "wazuh-manager={{ wazuh_version }}-1"
+      - jq
+    state: present
+    update_cache: true
+
+- name: Hold wazuh-manager at the pinned version
+  ansible.builtin.dpkg_selections:
+    name: wazuh-manager
+    selection: hold
+
+- name: Require the enrollment password for new agents
+  ansible.builtin.replace:
+    path: /var/ossec/etc/ossec.conf
+    regexp: "<use_password>no</use_password>"
+    replace: "<use_password>yes</use_password>"
+  notify: Restart wazuh-manager
+
+# Lite mode has no indexer: turn off the parts that need one, so they don't waste RAM and fill the log.
+- name: Turn off modules that need the Wazuh indexer
+  ansible.builtin.replace:
+    path: /var/ossec/etc/ossec.conf
+    regexp: "(<{{ item }}>\\s*<enabled>)yes(</enabled>)"
+    replace: "\\g<1>no\\g<2>"
+  loop:
+    - vulnerability-detection
+    - indexer
+  notify: Restart wazuh-manager
+
+- name: Write the enrollment password
+  ansible.builtin.copy:
+    dest: /var/ossec/etc/authd.pass
+    content: "{{ wazuh_enrollment_password }}\n"
+    owner: root
+    group: wazuh
+    mode: "0640"
+  no_log: true
+  notify: Restart wazuh-manager
+
+- name: Install the lab's custom rules
+  ansible.builtin.template:
+    src: local_rules.xml.j2
+    dest: /var/ossec/etc/rules/local_rules.xml
+    owner: wazuh
+    group: wazuh
+    mode: "0660"
+  notify: Restart wazuh-manager
+
+- name: Install the lab's custom decoders
+  ansible.builtin.template:
+    src: local_decoder.xml.j2
+    dest: /var/ossec/etc/decoders/local_decoder.xml
+    owner: wazuh
+    group: wazuh
+    mode: "0660"
+  notify: Restart wazuh-manager
+
+- name: Enable and start wazuh-manager
+  ansible.builtin.systemd_service:
+    name: wazuh-manager
+    enabled: true
+    state: started

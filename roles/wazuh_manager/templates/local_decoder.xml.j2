@@ -1,0 +1,11 @@
+<!-- {{ ansible_managed }} -->
+<!-- Example line: 2026-12-06 10:00:00,123 fail2ban.actions [1234]: NOTICE  [sshd] Ban 192.168.64.7 -->
+<decoder name="fail2ban">
+  <prematch type="pcre2">fail2ban\.actions\s+\[\d+\]:\s+NOTICE</prematch>
+</decoder>
+
+<decoder name="fail2ban-action">
+  <parent>fail2ban</parent>
+  <regex type="pcre2">\[(\S+)\]\s+(Ban|Unban)\s+(\S+)</regex>
+  <order>extra_data,action,srcip</order>
+</decoder>

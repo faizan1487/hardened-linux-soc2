@@ -1,0 +1,13 @@
+---
+galaxy_info:
+  role_name: wazuh_repo
+  namespace: lab
+  author: Faizan Ahmed
+  description: "Adds the official Wazuh 4.x apt repository"
+  license: MIT
+  min_ansible_version: "2.15"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - noble
+dependencies: []

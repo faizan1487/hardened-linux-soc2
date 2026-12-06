@@ -1,0 +1,11 @@
+---
+- name: Restart wazuh-manager
+  ansible.builtin.systemd_service:
+    name: wazuh-manager
+    state: restarted
+
+- name: Restart wazuh stack
+  ansible.builtin.command: docker compose up -d --force-recreate wazuh.manager
+  args:
+    chdir: "{{ wazuh_manager_docker_dir }}/single-node"
+  changed_when: true

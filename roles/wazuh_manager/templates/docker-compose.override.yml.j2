@@ -1,0 +1,10 @@
+# {{ ansible_managed }}
+services:
+  wazuh.manager:
+    volumes:
+      - ./lab/local_rules.xml:/var/ossec/etc/rules/local_rules.xml:ro
+      - ./lab/local_decoder.xml:/var/ossec/etc/decoders/local_decoder.xml:ro
+      - ./lab/authd.pass:/var/ossec/etc/authd.pass:ro
+  wazuh.indexer:
+    environment:
+      - "OPENSEARCH_JAVA_OPTS=-Xms{{ wazuh_manager_indexer_heap }} -Xmx{{ wazuh_manager_indexer_heap }}"

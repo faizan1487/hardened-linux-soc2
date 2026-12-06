@@ -1,0 +1,8 @@
+---
+- name: Install the manager with apt (lite profile)
+  ansible.builtin.import_tasks: lite.yml
+  when: lab_profile | default('lite') == 'lite'
+
+- name: Run the single-node Docker stack (full profile)
+  ansible.builtin.import_tasks: full.yml
+  when: lab_profile | default('lite') == 'full'
