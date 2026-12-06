@@ -1,5 +1,7 @@
 # hardened-linux-soc2
 
+**Lynis 59 → 83 · 3/3 attacks detected · idempotent (second run `changed=0`)**
+
 Hardened Ubuntu servers, managed with Ansible, monitored with Wazuh, and mapped to SOC 2 controls, with evidence
 for each one. The whole lab runs on a laptop with Multipass VMs and costs nothing.
 
@@ -145,6 +147,8 @@ No secrets are in the repo. `make lab-up` creates a random vault password (`.vau
   - The `full` profile adds the indexer and dashboard and needs **16 GB of RAM**. It is included, but it was not run
     here because the Mac used has 8 GB.
   - The full profile keeps wazuh-docker's default dashboard credentials. Change them before any use outside the lab.
+  - The patched auditd decoder that names the changed file in alerts 100100–100107 is installed by the lite tasks
+    only. On the full profile those alerts show the parent folder (for example `/etc/`) instead of the file.
 - **Lite also means no CVE scan.** Wazuh vulnerability detection needs the indexer, so it is turned off in lite mode.
 - **Patching was triggered once by hand.** The configured `unattended-upgrade` job was run once during the demo
   instead of waiting for its daily timer, and web1 was rebooted for the new kernel. `/srv/data` unlocked and mounted
