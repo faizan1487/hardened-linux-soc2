@@ -11,6 +11,11 @@
       - apt-listchanges
       - chrony
       - libpam-pwquality
+      - libpam-tmpdir
+      - acct
+      - sysstat
+      - debsums
+      - apt-show-versions
     state: present
     update_cache: true
     cache_valid_time: 3600

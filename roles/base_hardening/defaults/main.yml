@@ -86,3 +86,23 @@ base_hardening_sysctl:
   fs.suid_dumpable: 0
   fs.protected_hardlinks: 1
   fs.protected_symlinks: 1
+  fs.protected_fifos: 2
+  fs.protected_regular: 2
+  kernel.core_uses_pid: 1
+  kernel.sysrq: 0
+  dev.tty.ldisc_autoload: 0
+  net.core.bpf_jit_harden: 2
+
+# Kernel modules that can never load (CIS 1.1.1 filesystems, 3.2 network protocols, USB storage)
+base_hardening_blocked_modules:
+  - cramfs
+  - freevxfs
+  - hfs
+  - hfsplus
+  - jffs2
+  - udf
+  - usb-storage
+  - dccp
+  - sctp
+  - rds
+  - tipc

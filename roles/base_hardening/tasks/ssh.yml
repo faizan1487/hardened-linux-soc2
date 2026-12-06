@@ -3,7 +3,9 @@
   ansible.builtin.copy:
     dest: "{{ item }}"
     content: |
-      Authorized use only. All activity on this system is logged and monitored.
+      WARNING: This is a private system. Access is restricted to authorized users only.
+      All activity is logged, monitored and audited. Unauthorized access is prohibited
+      and may lead to criminal prosecution and legal action.
     owner: root
     group: root
     mode: "0644"

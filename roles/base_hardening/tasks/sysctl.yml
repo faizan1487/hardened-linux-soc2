@@ -7,3 +7,31 @@
     state: present
     reload: true
   loop: "{{ base_hardening_sysctl | dict2items }}"
+
+- name: Block kernel modules the server does not need
+  ansible.builtin.copy:
+    dest: /etc/modprobe.d/60-hardening.conf
+    content: |
+      # Managed by Ansible (hardened-linux-soc2)
+      {% for mod in base_hardening_blocked_modules %}
+      install {{ mod }} /bin/false
+      blacklist {{ mod }}
+      {% endfor %}
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Turn on sysstat data collection
+  ansible.builtin.lineinfile:
+    path: /etc/default/sysstat
+    regexp: "^ENABLED="
+    line: 'ENABLED="true"'
+
+- name: Enable process accounting and sysstat
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    enabled: true
+    state: started
+  loop:
+    - acct
+    - sysstat
