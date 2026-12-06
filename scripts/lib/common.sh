@@ -80,13 +80,11 @@ free_disk_gb() {
   df -g "$HOME" | awk 'NR==2 {print $4}'
 }
 
-# Free + inactive + speculative memory, in MB. A rough "available" figure for macOS.
+# Memory macOS could give to new VMs, in MB, from memory_pressure's "free percentage"
+# (it counts purgeable and file-backed pages, which vm_stat's free count leaves out).
 free_mem_mb() {
-  local page
-  page="$(sysctl -n hw.pagesize)"
-  vm_stat | awk -v p="$page" '
-    /Pages free/        {f=$3}
-    /Pages inactive/    {i=$3}
-    /Pages speculative/ {s=$3}
-    END {gsub(/\./,"",f); gsub(/\./,"",i); gsub(/\./,"",s); print int((f+i+s)*p/1048576)}'
+  local pct total
+  pct="$(memory_pressure | awk -F': ' '/free percentage/ {gsub(/%/,"",$2); print $2}')"
+  total="$(sysctl -n hw.memsize)"
+  echo $(( total * pct / 100 / 1048576 ))
 }
